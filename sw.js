@@ -1,5 +1,5 @@
 // Cache hors ligne. Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'the-jar-v3';
+const VERSION = 'the-jar-v4';
 const FICHIERS = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/jar.css',

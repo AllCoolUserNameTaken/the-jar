@@ -1,7 +1,7 @@
 // The jar — données des souvenirs scellés. Seul point d'accès au stockage des souvenirs.
 // Un bocal par an : le bocal de l'année A reçoit les dépôts jusqu'au 30/12/A à 23:59 et s'ouvre
 // le 31/12/A à 00:00 (heure du téléphone). Les dépôts faits à partir du 31/12 vont dans le bocal A+1.
-// Le premier bocal est celui de 2027 (il reçoit aussi les dépôts de fin 2026).
+// Le premier bocal est celui de 2026 (il s'ouvre le 31/12/2026).
 //
 // Règle : tant qu'un bocal est scellé, aucune fonction de ce module ne renvoie le contenu de ses
 // souvenirs (texte, photos, vidéos). L'écran ne reçoit que des métadonnées.
@@ -10,7 +10,7 @@
 import { put, get, del, all, byIndex, kvGet, kvSet } from './db.js';
 import { uid, dkey } from './util.js';
 
-export const PREMIERE_ANNEE = 2027;
+export const PREMIERE_ANNEE = 2026;
 export const UNDO_MS = 8000;
 export const MAX_VIDEO = 32 * 1024 * 1024;
 export const MAX_PX = 2000;
@@ -93,6 +93,15 @@ async function supprimer(r) {
   const { media } = decoder(r.scelle);
   for (const m of media) await del('jarMedias', m.id);
   await del('jar', r.id);
+}
+
+// Le premier bocal était d'abord celui de 2027 : les souvenirs déposés avant le 31/12/2026
+// (y compris ceux d'une ancienne sauvegarde restaurée) passent dans le bocal 2026.
+export async function rangerAnciens() {
+  const limite = ouverture(2026).getTime();
+  for (const r of await byIndex('jar', 'annee', 2027)) {
+    if (r.at < limite) await put('jar', { ...r, annee: 2026 });
+  }
 }
 
 // ---------- ce qui est visible à tout moment : métadonnées seulement ----------

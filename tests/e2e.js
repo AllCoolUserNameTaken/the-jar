@@ -19,8 +19,15 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
 (async () => {
   // ---------- Phase 1 : 10/12/2026, bocal 2027 scellé ----------
   await phase(new Date(2026, 11, 10, 14, 0), async (p) => {
-    ok(await p.textContent('.jar-h2') === 'Bocal 2027', 'bocal courant = 2027');
-    ok((await p.textContent('[data-cd]')).includes('385 j'), 'compte à rebours : ' + (await p.textContent('.jar-cd')));
+    // un souvenir déposé avec l'ancienne règle (bocal 2027) passe dans le bocal 2026
+    const idb = (fn) => p.evaluate(`new Promise((res) => { const r = indexedDB.open('the-jar'); r.onsuccess = () => { const t = r.result.transaction('jar', 'readwrite'); const os = t.objectStore('jar'); const out = (${fn})(os); t.oncomplete = () => res(out && out.result); }; })`);
+    await idb(`(os) => os.put({ id: 'ancien', at: new Date(2026, 11, 1).getTime(), date: '2026-12-01', annee: 2027, avecMedia: false, scelle: btoa('{"texte":"x","media":[]}') })`);
+    await p.reload(); await p.waitForSelector('[data-fig] svg');
+    ok((await idb(`(os) => os.get('ancien')`)).annee === 2026, 'ancien dépôt rangé dans le bocal 2026');
+    await idb(`(os) => os.delete('ancien')`);
+    await p.reload(); await p.waitForSelector('[data-fig] svg');
+    ok(await p.textContent('.jar-h2') === 'Bocal 2026', 'bocal courant = 2026');
+    ok((await p.textContent('[data-cd]')).includes('20 j'), 'compte à rebours : ' + (await p.textContent('.jar-cd')));
     // dépôt texte puis annulation
     await p.fill('#jar-txt', 'Premier souvenir secret');
     await p.click('[data-act=add]');
@@ -44,7 +51,7 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     ok(late.startsWith('Trop tard'), 'annulation après 8 s refusée : ' + late);
     const img = d.medias.find((m) => m.type === 'image');
     ok(img && img.dims[0] === 2000 && img.dims[1] === 1333, `photo réduite à ${img?.dims} (${Math.round(img?.size / 1024)} Ko)`);
-    ok(d.jar[0].annee === 2027 && d.medias.every((m) => m.souvenir === d.jar[0].id), 'souvenir dans le bocal 2027, médias liés');
+    ok(d.jar[0].annee === 2026 && d.medias.every((m) => m.souvenir === d.jar[0].id), 'souvenir dans le bocal 2026, médias liés');
     // deux dépôts de plus, texte seul
     // vocal de ~2 s joint au deuxième souvenir
     await p.click('[data-act=rec]');
@@ -58,7 +65,7 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     ok(await p.textContent('[data-today]') === '3', 'compteur du jour = 3');
     // scellement
     ok(!JSON.stringify(await dump(p)).match(/secret|plage|Troisi/), 'aucun texte en clair dans IndexedDB');
-    ok((await J(p, `try { await J.lireSouvenirs(2027); return 'lu'; } catch (e) { return e.name; }`)) === 'Scelle', 'lireSouvenirs refusé');
+    ok((await J(p, `try { await J.lireSouvenirs(2026); return 'lu'; } catch (e) { return e.name; }`)) === 'Scelle', 'lireSouvenirs refusé');
     ok((await J(p, `try { await J.urlMedia('${img.id}'); return 'lu'; } catch (e) { return e.name; }`)) === 'Scelle', 'urlMedia refusé');
     ok((await J(p, `try { await J.retirer('${d.jar[0].id}'); return 'ok'; } catch (e) { return e.name; }`)) === 'Scelle', 'retirer refusé');
     ok(await p.locator('[data-act=open], [data-act=reread]').count() === 0, 'pas de bouton Ouvrir');
@@ -88,8 +95,8 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
   });
 
   // ---------- Phase 3 : 31/12/2027, ouverture ----------
-  await phase(new Date(2027, 11, 31, 0, 0, 5), async (p) => {
-    ok(await p.textContent('.jar-h2') === 'Bocal 2028', 'nouveau bocal courant = 2028');
+  await phase(new Date(2026, 11, 31, 0, 0, 5), async (p) => {
+    ok(await p.textContent('.jar-h2') === 'Bocal 2027', 'nouveau bocal courant = 2027');
     await p.waitForSelector('[data-act=open]');
     await p.screenshot({ path: S + '/3-jour-j.png' });
     await p.evaluate(() => window.scrollTo(0, 99999));
@@ -120,8 +127,8 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     ok(await p.locator('[data-act=open]').count() === 0, 'après ouverture : « Relire » à la place');
     // dépôt du 31/12 → bocal 2028
     await p.fill('#jar-txt', 'Réveillon'); await p.click('[data-act=add]'); await p.waitForSelector('.jar-undo.show');
-    ok((await dump(p)).jar.find((r) => r.annee === 2028), 'dépôt du 31/12 → bocal 2028');
-    ok((await J(p, `try { await J.lireSouvenirs(2028); return 'lu'; } catch (e) { return e.name; }`)) === 'Scelle', 'bocal 2028 scellé');
+    ok((await dump(p)).jar.find((r) => r.annee === 2027), 'dépôt du 31/12 → bocal 2027');
+    ok((await J(p, `try { await J.lireSouvenirs(2027); return 'lu'; } catch (e) { return e.name; }`)) === 'Scelle', 'bocal 2027 scellé');
     await p.screenshot({ path: S + '/5-apres.png', fullPage: true });
   });
   console.log(fails ? `\n${fails} échec(s)` : '\nTout est passé');

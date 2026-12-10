@@ -5,7 +5,7 @@ Un bocal de souvenirs. On y glisse un texte, des photos, des vidéos ou des voca
 PWA en HTML, CSS et JavaScript simples (modules ES), sans framework ni compilation. Tout reste sur le téléphone (IndexedDB).
 
 ## Règles
-- Un bocal par an. Le bocal de l’année A reçoit les dépôts jusqu’au 30/12/A à 23:59 et s’ouvre le 31/12/A à 00:00, heure du téléphone. Les dépôts faits à partir du 31/12 vont dans le bocal A+1. Le premier bocal est celui de 2027.
+- Un bocal par an. Le bocal de l’année A reçoit les dépôts jusqu’au 30/12/A à 23:59 et s’ouvre le 31/12/A à 00:00, heure du téléphone. Les dépôts faits à partir du 31/12 vont dans le bocal A+1. Le premier bocal est celui de 2026 (ouverture le 31/12/2026).
 - Annulation possible dans les 8 s qui suivent un dépôt, puis plus rien.
 - Photos réduites à 2000 px (JPEG 0,86), vidéos limitées à 32 Mo, vocaux enregistrés dans l’app (5 min max).
 - Après l’ouverture : relecture à volonté, « Retirer ce souvenir » en deux appuis.

@@ -65,6 +65,7 @@ export async function render(view) {
   let undoTimer = null, undoTick = null;
   let anneeAffichee = null;
   let rec = null;           // enregistrement vocal en cours : { mr, stream, t0, tick, stop }
+  await J.rangerAnciens();
   const brouillon = await kvGet('jarBrouillon', '');
 
   view.innerHTML = `
@@ -224,6 +225,7 @@ export async function render(view) {
     saveMsg.dataset.busy = '1';
     try {
       const r = await importer(f, (i, n) => { saveMsg.textContent = `Restauration ${i}/${n}…`; });
+      await J.rangerAnciens();
       saveMsg.textContent = r.nouveaux ? `${pluriel(r.nouveaux, 'souvenir')} restauré${r.nouveaux > 1 ? 's' : ''}.` : 'Tout était déjà sur ce téléphone.';
       await dessiner();
     } catch (err) {
