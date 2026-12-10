@@ -1,13 +1,13 @@
 # The jar
 
-Un bocal de souvenirs. On y glisse un texte, des photos ou des vidéos ; le bocal reste scellé jusqu’au 31 décembre, puis s’ouvre et les souvenirs défilent un par un.
+Un bocal de souvenirs. On y glisse un texte, des photos, des vidéos ou des vocaux ; le bocal reste scellé jusqu’au 31 décembre, puis s’ouvre et les souvenirs défilent un par un.
 
 PWA en HTML, CSS et JavaScript simples (modules ES), sans framework ni compilation. Tout reste sur le téléphone (IndexedDB).
 
 ## Règles
 - Un bocal par an. Le bocal de l’année A reçoit les dépôts jusqu’au 30/12/A à 23:59 et s’ouvre le 31/12/A à 00:00, heure du téléphone. Les dépôts faits à partir du 31/12 vont dans le bocal A+1. Le premier bocal est celui de 2027.
 - Annulation possible dans les 8 s qui suivent un dépôt, puis plus rien.
-- Photos réduites à 2000 px (JPEG 0,86), vidéos limitées à 32 Mo.
+- Photos réduites à 2000 px (JPEG 0,86), vidéos limitées à 32 Mo, vocaux enregistrés dans l’app (5 min max).
 - Après l’ouverture : relecture à volonté, « Retirer ce souvenir » en deux appuis.
 - Sauvegarde : un .zip (sans compression) avec tous les bocaux ; la restauration fusionne sans rien effacer.
 

@@ -61,7 +61,7 @@ export async function reduirePhoto(file) {
 }
 
 // ---------- dépôt ----------
-// fichiers : [{ blob, type: 'image' | 'video' }] déjà préparés
+// fichiers : [{ blob, type: 'image' | 'video' | 'audio' }] déjà préparés
 export async function deposer(texte, fichiers = []) {
   const at = Date.now();
   const id = uid();

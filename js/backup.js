@@ -6,7 +6,7 @@ import { all, put, get, kvGet, kvSet } from './db.js';
 
 const FORMAT = 1;
 const MANIFESTE = 'the-jar.json';
-const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' };
+const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'audio/webm': 'weba', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3' };
 
 // ---------- CRC32 ----------
 const TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -123,7 +123,7 @@ export async function importer(file, onProgres) {
   // Médias d'abord, puis les souvenirs qui les référencent
   for (const { fichier, mime, ...rest } of m.medias) {
     onProgres?.(++i, m.medias.length);
-    if (typeof rest.id !== 'string' || !ids.has(rest.souvenir) || !['image', 'video'].includes(rest.type)) continue;
+    if (typeof rest.id !== 'string' || !ids.has(rest.souvenir) || !['image', 'video', 'audio'].includes(rest.type)) continue;
     if (await get('jarMedias', rest.id)) continue;
     const blob = await lire(fichier, mime);
     if (!blob) continue;

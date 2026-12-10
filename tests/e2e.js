@@ -6,7 +6,7 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) fails++; };
 
 async function phase(time, fn) {
-  const ctx = await chromium.launchPersistentContext(S + '/profile', { ...devices['iPhone 13'], acceptDownloads: true });
+  const ctx = await chromium.launchPersistentContext(S + '/profile', { ...devices['Pixel 7'], acceptDownloads: true, permissions: ['microphone'], args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   await ctx.clock.install({ time });
   const p = ctx.pages()[0] || await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -46,6 +46,14 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     ok(img && img.dims[0] === 2000 && img.dims[1] === 1333, `photo réduite à ${img?.dims} (${Math.round(img?.size / 1024)} Ko)`);
     ok(d.jar[0].annee === 2027 && d.medias.every((m) => m.souvenir === d.jar[0].id), 'souvenir dans le bocal 2027, médias liés');
     // deux dépôts de plus, texte seul
+    // vocal de ~2 s joint au deuxième souvenir
+    await p.click('[data-act=rec]');
+    await p.waitForSelector('.jar-rec.on');
+    ok(await p.locator('[data-act=add]').isDisabled(), 'dépôt bloqué pendant l’enregistrement');
+    await p.waitForTimeout(2000);
+    await p.click('[data-act=rec]');
+    await p.waitForSelector('.jar-th-ic');
+    ok((await p.textContent('.jar-th')).includes('vocal'), 'miniature du vocal : ' + await p.textContent('.jar-th'));
     for (const t of ['Deuxième, à la plage', 'Troisième']) { await p.fill('#jar-txt', t); await p.click('[data-act=add]'); await p.waitForSelector('.jar-undo.show'); await p.clock.fastForward(1000); }
     ok(await p.textContent('[data-today]') === '3', 'compteur du jour = 3');
     // scellement
@@ -73,7 +81,7 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     await p.setInputFiles('[data-restore]', S + '/backup.zip');
     await p.waitForFunction(() => /restauré/.test(document.querySelector('[data-savemsg]').textContent));
     ok((await p.textContent('[data-savemsg]')).includes('3 souvenirs'), await p.textContent('[data-savemsg]'));
-    ok((await dump(p)).medias.length === 2, '2 médias restaurés');
+    ok((await dump(p)).medias.length === 3, '3 médias restaurés (photo, vidéo, vocal)');
     await p.setInputFiles('[data-restore]', S + '/backup.zip');
     await p.waitForFunction(() => /déjà/.test(document.querySelector('[data-savemsg]').textContent));
     ok(true, 'restauration en double : rien de dupliqué');
@@ -101,6 +109,9 @@ const dump = (p) => p.evaluate(() => new Promise((res) => { const r = indexedDB.
     ok((await p.textContent('.jar-slip small')).includes('Semaine 50'), await p.textContent('.jar-slip small'));
     await p.screenshot({ path: S + '/4-lecteur.png' });
     await p.click('[data-r=next]'); ok((await p.textContent('.jar-slip p')).includes('plage'), 'suivant : ordre chronologique');
+    const aud = await p.evaluate(() => new Promise((r) => { const a = document.querySelector('.jar-media audio'); if (!a) return r('absent'); const f = () => r(a.readyState); if (a.readyState >= 1) f(); else a.onloadedmetadata = f; setTimeout(() => r('timeout ' + a.error?.message), 4000); }));
+    ok(aud >= 1, 'vocal lisible dans le lecteur (readyState ' + aud + ')');
+    await p.screenshot({ path: S + '/4b-vocal.png' });
     await p.keyboard.press('ArrowRight'); ok((await p.textContent('.jar-slip p')) === 'Troisième', 'flèche droite');
     await p.click('[data-r=del]'); ok((await p.textContent('[data-r=del]')).includes('Confirmer'), 'retirer : demande confirmation');
     await p.click('[data-r=del]'); await p.waitForFunction(() => document.querySelector('.jar-nav span')?.textContent === '2 / 2'); ok((await dump(p)).jar.length === 2, 'souvenir retiré (lecteur et stockage)');

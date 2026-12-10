@@ -29,3 +29,4 @@ h3 { font-size: 1.05rem; margin-bottom: 6px; }
 textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); color: var(--ink); resize: vertical; }
 #toasts { position: fixed; left: 0; right: 0; top: calc(12px + var(--safe-t)); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 100; pointer-events: none; }
 .toast { background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .92rem; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: calc(100% - 32px); }
+[hidden] { display: none !important; }

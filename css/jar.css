@@ -53,3 +53,6 @@
 .jar-nav .btn[data-r=prev], .jar-nav .btn[data-r=next] { width: 56px; font-size: 1.4rem; }
 @media (prefers-reduced-motion: reduce) { .jar-lid, .jar-undo { transition: none; } .jar-slip { animation: none; } }
 .jar-hero .jar-svg { margin-top: 40px; }
+.jar-rec.on { background: #d64545; border-color: #d64545; color: #fff; font-variant-numeric: tabular-nums; }
+.jar-th-ic { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; }
+.jar-media audio { width: 100%; display: block; }

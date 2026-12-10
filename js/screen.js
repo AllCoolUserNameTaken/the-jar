@@ -54,6 +54,8 @@ function compteARebours(annee) {
   if (ms <= 0) return null;
   return { j: Math.floor(ms / 864e5), h: Math.floor((ms % 864e5) / 36e5), m: Math.floor((ms % 36e5) / 6e4) };
 }
+const MAX_VOCAL = 300; // secondes
+const duree = (s) => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
 const fmtCompte = (cd) => `${cd.j} j ${pad(cd.h)} h ${pad(cd.m)} min`;
 
 export async function render(view) {
@@ -62,6 +64,7 @@ export async function render(view) {
   let dernier = null;       // { id, at, texte, fichiers }
   let undoTimer = null, undoTick = null;
   let anneeAffichee = null;
+  let rec = null;           // enregistrement vocal en cours : { mr, stream, t0, tick, stop }
   const brouillon = await kvGet('jarBrouillon', '');
 
   view.innerHTML = `
@@ -77,6 +80,7 @@ export async function render(view) {
         <div class="jar-thumbs" data-thumbs></div>
         <div class="row-btns mt">
           <label class="btn jar-pick">📷 Photo / vidéo<input type="file" accept="image/*,video/*" multiple data-pick></label>
+          <button class="btn jar-rec" data-act="rec" ${window.MediaRecorder && navigator.mediaDevices?.getUserMedia ? '' : 'hidden'}>🎙️ Vocal</button>
           <button class="btn primary" data-act="add" disabled>Glisser dans le bocal</button>
         </div>
         <p class="small muted jar-hint" data-hint aria-live="polite"></p>
@@ -99,7 +103,46 @@ export async function render(view) {
   const hint = $('[data-hint]', view);
   const saveMsg = $('[data-savemsg]', view);
 
-  const majBouton = () => { $('[data-act=add]', view).disabled = occupe || (!txt.value.trim() && !fichiers.length); };
+  const majBouton = () => { $('[data-act=add]', view).disabled = occupe || !!rec || (!txt.value.trim() && !fichiers.length); };
+
+  // ---------- vocal ----------
+  const boutonRec = () => $('[data-act=rec]', view);
+  async function demarrerVocal() {
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { hint.textContent = e.name === 'NotAllowedError' ? 'Micro refusé. Autorise-le dans les réglages du site pour enregistrer un vocal.' : 'Impossible d’utiliser le micro.'; return; }
+    const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm'].find((t) => MediaRecorder.isTypeSupported?.(t));
+    const mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 64000 } : undefined);
+    const morceaux = [];
+    mr.ondataavailable = (e) => { if (e.data.size) morceaux.push(e.data); };
+    const t0 = Date.now();
+    rec = { mr, stream, t0 };
+    mr.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      clearInterval(rec?.tick); clearTimeout(rec?.limite);
+      const d = (Date.now() - t0) / 1000;
+      const annule = rec?.annule;
+      rec = null;
+      const b = boutonRec(); if (b) { b.classList.remove('on'); b.textContent = '🎙️ Vocal'; }
+      if (!annule && morceaux.length && d >= 0.5) {
+        const blob = new Blob(morceaux, { type: (mr.mimeType || type || 'audio/webm').split(';')[0] });
+        fichiers.push({ file: blob, type: 'audio', url: URL.createObjectURL(blob), duree: d });
+        dessinerMiniatures();
+        hint.textContent = '';
+      }
+      majBouton();
+    };
+    mr.start(1000);
+    const b = boutonRec();
+    b.classList.add('on');
+    const maj = () => { b.textContent = `⏹ Arrêter ${duree((Date.now() - t0) / 1000)} / ${duree(MAX_VOCAL)}`; };
+    maj();
+    rec.tick = setInterval(maj, 500);
+    rec.limite = setTimeout(() => { if (rec?.mr === mr) { mr.stop(); hint.textContent = 'Vocal limité à 5 minutes.'; } }, MAX_VOCAL * 1000);
+    hint.textContent = 'Enregistrement… Appuie sur Arrêter quand tu as fini.';
+    majBouton();
+  }
+  const arreterVocal = (annule = false) => { if (rec && rec.mr.state !== 'inactive') { rec.annule = annule; rec.mr.stop(); } };
 
   const majSauvegarde = async () => {
     const t = await kvGet('derniereSauvegarde', null);
@@ -140,7 +183,7 @@ export async function render(view) {
   };
 
   const dessinerMiniatures = () => {
-    $('[data-thumbs]', view).innerHTML = fichiers.map((f, i) => `<div class="jar-th">${f.type === 'video' ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span>vidéo</span>` : `<img src="${f.url}" alt="">`}<button type="button" data-act="rm" data-i="${i}" aria-label="Retirer ce fichier">×</button></div>`).join('');
+    $('[data-thumbs]', view).innerHTML = fichiers.map((f, i) => `<div class="jar-th">${f.type === 'audio' ? `<span class="jar-th-ic" aria-hidden="true">🎙️</span><span>vocal ${duree(f.duree)}</span>` : f.type === 'video' ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span>vidéo</span>` : `<img src="${f.url}" alt="">`}<button type="button" data-act="rm" data-i="${i}" aria-label="Retirer ce fichier">×</button></div>`).join('');
   };
 
   const fermerUndo = (restaure = false) => {
@@ -193,6 +236,8 @@ export async function render(view) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act;
+
+    if (act === 'rec') { if (rec) arreterVocal(); else await demarrerVocal(); return; }
 
     if (act === 'rm') { const i = +b.dataset.i; URL.revokeObjectURL(fichiers[i].url); fichiers.splice(i, 1); dessinerMiniatures(); majBouton(); }
 
@@ -311,7 +356,7 @@ export async function render(view) {
       armer = false;
       el.innerHTML = `
         <div class="jar-slip" style="background:${J.PALETTE[h % J.PALETTE.length]};transform:rotate(${(h % 5) - 2}deg)">
-          <div class="jar-media">${(n.media || []).map((m) => (m.type === 'video' ? `<video controls playsinline preload="metadata" data-jm="${esc(m.id)}"></video>` : `<img alt="" data-jm="${esc(m.id)}">`)).join('')}</div>
+          <div class="jar-media">${(n.media || []).map((m) => (m.type === 'video' ? `<video controls playsinline preload="metadata" data-jm="${esc(m.id)}"></video>` : m.type === 'audio' ? `<audio controls preload="metadata" data-jm="${esc(m.id)}"></audio>` : `<img alt="" data-jm="${esc(m.id)}">`)).join('')}</div>
           ${n.texte ? `<p class="hand">${esc(n.texte)}</p>` : ''}
           <small>Semaine ${isoWeek(new Date(n.at))} — ${fmtQuand(n.at)}</small>
         </div>
@@ -327,7 +372,7 @@ export async function render(view) {
     };
     document.addEventListener('keydown', clavier);
     let x0 = null;
-    el.addEventListener('touchstart', (e) => { x0 = e.target.closest('video') ? null : e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchstart', (e) => { x0 = e.target.closest('video, audio') ? null : e.touches[0].clientX; }, { passive: true });
     el.addEventListener('touchend', (e) => {
       if (x0 == null) return;
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
@@ -368,5 +413,5 @@ export async function render(view) {
   await dessiner();
   majBouton();
   majSauvegarde();
-  return () => { clearInterval(cdTimer); clearTimeout(undoTimer); clearInterval(undoTick); document.removeEventListener('visibilitychange', auRetour); fichiers.forEach((f) => URL.revokeObjectURL(f.url)); };
+  return () => { arreterVocal(true); clearInterval(cdTimer); clearTimeout(undoTimer); clearInterval(undoTick); document.removeEventListener('visibilitychange', auRetour); fichiers.forEach((f) => URL.revokeObjectURL(f.url)); };
 }
