@@ -86,7 +86,7 @@ export async function render(view) {
     <section data-anciens></section>
     <section class="card jar-save">
       <h3>Sauvegarde</h3>
-      <p class="small muted">Un fichier .zip avec tous les bocaux, photos et vidéos. Le texte des souvenirs n’y apparaît pas en clair. À garder hors du téléphone (iCloud Drive, ordinateur…).</p>
+      <p class="small muted">Un fichier .zip avec tous les bocaux, photos et vidéos. Le texte des souvenirs n’y apparaît pas en clair. À garder hors du téléphone (Google Drive, ordinateur…).</p>
       <div class="row-btns mt">
         <button class="btn" data-act="export">Exporter</button>
         <label class="btn jar-pick">Restaurer<input type="file" accept=".zip,application/zip" data-restore></label>

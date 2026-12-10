@@ -27,5 +27,10 @@ python3 -m http.server 8765
 ```
 Test de bout en bout (Playwright, horloge simulée du 10/12/2026 au 31/12/2027) : `node tests/e2e.js` avec le serveur lancé. Il attend `photo.jpg`, `clip.webm` et `big.mp4` dans le dossier indiqué par `S` en haut du script.
 
-## Installer sur iPhone
-Héberger le dossier en HTTPS (GitHub Pages, Netlify…), l’ouvrir dans Safari, puis Partager → « Sur l’écran d’accueil ». L’installation est importante : iOS peut effacer les données d’un site non installé après quelques semaines sans visite.
+## Installer
+En ligne : https://allcoolusernametaken.github.io/the-jar/
+
+- **Android (Chrome)** : ouvrir l’adresse, menu ⋮ → « Installer l’application » (ou « Ajouter à l’écran d’accueil »).
+- **iPhone (Safari)** : Partager → « Sur l’écran d’accueil ». iOS peut effacer les données d’un site non installé après quelques semaines sans visite.
+
+Les souvenirs sont dans les données du navigateur : « Effacer les données du site » ou désinstaller le navigateur les supprime. Exporter une sauvegarde régulièrement.
