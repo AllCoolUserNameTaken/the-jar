@@ -133,11 +133,12 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <div class="cols">
 <div><h3>Incohérences relevées</h3>
 <ol class="todo">
+<li><b>Globes givrés XII et XXXVII</b> : le tambour et les vis ne s’y verront pas à travers le verre. Rien ne change pour le montage.</li>
 <li><b>Nombre de globes</b> : 48 lus dans le cahier (I à XLVIII), plus XLIX et L vides, soit 50 numéros. Vous en annonciez 40 le 16/12, et les croquis du 15/12 en comptent 60 (35 + 25).</li>
 <li><b>Diamètres</b> : il n’y a aucun Ø300. Le cahier donne 34, 35, 40 et 45 cm. J’ai rangé les deux Ø340 (IX et X) avec les Ø350, sous la même coupelle R175.</li>
 <li><b>Ouvertures</b> : de 113 à 185 mm, et non de 170 à 185 comme sur les croquis. Les 8 petites ouvertures demandent le petit tambour.</li>
 <li><b>Ouverture intérieure ou extérieure ?</b> Si vous avez mesuré le diamètre extérieur du col, le passage réel est plus petit d’environ deux épaisseurs de verre (8 mm). Cela change le choix du tambour pour les ouvertures de 160 à 170.</li>
-<li><b>Annotations « 2 Fr » (XII) et « FR » (XXXVII)</b> : je ne sais pas ce qu’elles veulent dire. Fêlé ? Fragile ? Autre ?</li>
+<li><b>« 2 Fr » (XII)</b> : « Fr » veut dire finition givrée (frosted), comme le XXXVII. Que signifie le « 2 » ? Deux globes givrés, ou autre chose ?</li>
 <li><b>Chiffres raturés</b> : la transcription est à valider ligne par ligne, surtout pour les ouvertures, dont dépend le tambour.</li>
 </ol></div>
 <div><h3>Mesures à prendre</h3>
@@ -179,7 +180,7 @@ const known=GLOBES.filter(g=>g.D);
 const rowsData=GLOBES.map(g=>{if(!g.D)return{g};const dD=G.drumFor(g.A),Rc=cupFor(g.D),f=G.fit(g.D,g.A,Rc);return{g,dD,Rc,play:g.A-dD,reach:G.screwReach(g.D,g.A,dD),gap:Math.max(f.gapEdge,f.gapRim)}});
 document.getElementById('cahierTitle').textContent=known.length+' globes lus dans le cahier, 2 numéros vides';
 document.getElementById('gtab').innerHTML=rowsData.map(r=>{const g=r.g;if(!g.D)return`<tr><td class="r">${esc(g.n)}</td><td class="r">?</td><td class="r">?</td><td></td><td></td><td></td><td></td><td></td><td class="r">ligne vide dans le cahier</td></tr>`;
-const warn=r.play<5||!!g.note;return`<tr><td${warn?' class="r"':''}><b>${esc(g.n)}</b></td><td>${g.D}</td><td>${g.A}</td><td>Ø${r.dD}</td><td${r.play<5?' class="r"':''}>${f1(r.play)}</td><td>${f1(r.reach)}</td><td>R${r.Rc}</td><td>${f1(r.gap)}</td><td${g.note?' class="r"':''}>${esc(g.note)}</td></tr>`}).join('');
+const warn=r.play<5||(!!g.note&&!g.frosted);return`<tr><td${warn?' class="r"':''}><b>${esc(g.n)}</b></td><td>${g.D}</td><td>${g.A}</td><td>Ø${r.dD}</td><td${r.play<5?' class="r"':''}>${f1(r.play)}</td><td>${f1(r.reach)}</td><td>R${r.Rc}</td><td>${f1(r.gap)}</td><td${g.note&&!g.frosted?' class="r"':''}>${esc(g.note)}</td></tr>`}).join('');
 const cnt=k=>known.filter(k).length;
 const nSmall=cnt(g=>g.A<140),n175=cnt(g=>g.D<380),n210=known.length-n175;
 document.getElementById('kpis').innerHTML=[[known.length,'globes lus (+2 vides)'],[n175+' / '+n210,'coupelles R175 / R210'],[(known.length-nSmall)+' / '+nSmall,'tambours Ø155 / Ø110'],[f1(Math.max(...rowsData.filter(r=>r.g.D).map(r=>r.gap)))+' mm','jour maximal sous la coupelle']].map(k=>`<div><b class="big">${k[0]}</b><span>${k[1]}</span></div>`).join('');

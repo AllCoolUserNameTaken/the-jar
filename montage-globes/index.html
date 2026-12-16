@@ -133,11 +133,12 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <div class="cols">
 <div><h3>Incohérences relevées</h3>
 <ol class="todo">
+<li><b>Globes givrés XII et XXXVII</b> : le tambour et les vis ne s’y verront pas à travers le verre. Rien ne change pour le montage.</li>
 <li><b>Nombre de globes</b> : 48 lus dans le cahier (I à XLVIII), plus XLIX et L vides, soit 50 numéros. Vous en annonciez 40 le 16/12, et les croquis du 15/12 en comptent 60 (35 + 25).</li>
 <li><b>Diamètres</b> : il n’y a aucun Ø300. Le cahier donne 34, 35, 40 et 45 cm. J’ai rangé les deux Ø340 (IX et X) avec les Ø350, sous la même coupelle R175.</li>
 <li><b>Ouvertures</b> : de 113 à 185 mm, et non de 170 à 185 comme sur les croquis. Les 8 petites ouvertures demandent le petit tambour.</li>
 <li><b>Ouverture intérieure ou extérieure ?</b> Si vous avez mesuré le diamètre extérieur du col, le passage réel est plus petit d’environ deux épaisseurs de verre (8 mm). Cela change le choix du tambour pour les ouvertures de 160 à 170.</li>
-<li><b>Annotations « 2 Fr » (XII) et « FR » (XXXVII)</b> : je ne sais pas ce qu’elles veulent dire. Fêlé ? Fragile ? Autre ?</li>
+<li><b>« 2 Fr » (XII)</b> : « Fr » veut dire finition givrée (frosted), comme le XXXVII. Que signifie le « 2 » ? Deux globes givrés, ou autre chose ?</li>
 <li><b>Chiffres raturés</b> : la transcription est à valider ligne par ligne, surtout pour les ouvertures, dont dépend le tambour.</li>
 </ol></div>
 <div><h3>Mesures à prendre</h3>
@@ -285,10 +286,10 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 })(this);
 </script>
 <script>/* Cahier des globes — transcription du 16/12/2026 (à valider par Max).
-   Ø globe et Ø ouverture en mm (le cahier est en cm). note = annotation du cahier. */
+   Ø globe et Ø ouverture en mm (le cahier est en cm). note = annotation du cahier. « Fr » = finition givrée (frosted), confirmé par Max le 16/12. */
 (function (root) {
   const raw = `I 35 17.3|II 35 17.5|III 35 12.4|IV 35 12|V 45 16.7|VI 45 16.8|VII 45 17.6|VIII 40 16.5|IX 34 12.5|X 34 12.5|XI 35 16.8|XII 45 17.8 2 Fr|XIII 40 17.5|XIV 35 18|XV 35 17.5|XVI 40 16|XVII 45 16.5|XVIII 35 16.5|XIX 35 16.5|XX 45 17|XXI 40 17.6|XXII 35 12|XXIII 35 16.3|XXIV 40 17.6|XXV 45 17|XXVI 35 12|XXVII 45 17|XXVIII 35 11.3|XXIX 45 16.7|XXX 35 12|XXXI 40 18|XXXII 40 18|XXXIII 35 17.6|XXXIV 35 17.6|XXXV 35 16|XXXVI 35 16.4|XXXVII 40 18.5 FR|XXXVIII 35 17|XXXIX 45 17.4|XL 45 16.8|XLI 40 16.3|XLII 40 18|XLIII 45 17.5|XLIV 40 17.8|XLV 40 16.5|XLVI 35 17|XLVII 35 17|XLVIII 45 17|XLIX ? ?|L ? ?`;
-  const L = raw.split('|').map(s => { const p = s.split(' '); return { n: p[0], D: p[1] === '?' ? null : +p[1] * 10, A: p[2] === '?' ? null : +p[2] * 10, note: p.slice(3).join(' ') }; });
+  const L = raw.split('|').map(s => { const p = s.split(' '); return { n: p[0], D: p[1] === '?' ? null : +p[1] * 10, A: p[2] === '?' ? null : +p[2] * 10, note: p.slice(3).join(' ') }; }).map(g => /fr/i.test(g.note) ? Object.assign(g, { frosted: true, note: 'Givré (frosted)' + (g.note.startsWith('2') ? ' — « 2 » à préciser' : '') }) : g);
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.GLOBES = L;
 })(this);
 </script>
@@ -669,7 +670,7 @@ const known=GLOBES.filter(g=>g.D);
 const rowsData=GLOBES.map(g=>{if(!g.D)return{g};const dD=G.drumFor(g.A),Rc=cupFor(g.D),f=G.fit(g.D,g.A,Rc);return{g,dD,Rc,play:g.A-dD,reach:G.screwReach(g.D,g.A,dD),gap:Math.max(f.gapEdge,f.gapRim)}});
 document.getElementById('cahierTitle').textContent=known.length+' globes lus dans le cahier, 2 numéros vides';
 document.getElementById('gtab').innerHTML=rowsData.map(r=>{const g=r.g;if(!g.D)return`<tr><td class="r">${esc(g.n)}</td><td class="r">?</td><td class="r">?</td><td></td><td></td><td></td><td></td><td></td><td class="r">ligne vide dans le cahier</td></tr>`;
-const warn=r.play<5||!!g.note;return`<tr><td${warn?' class="r"':''}><b>${esc(g.n)}</b></td><td>${g.D}</td><td>${g.A}</td><td>Ø${r.dD}</td><td${r.play<5?' class="r"':''}>${f1(r.play)}</td><td>${f1(r.reach)}</td><td>R${r.Rc}</td><td>${f1(r.gap)}</td><td${g.note?' class="r"':''}>${esc(g.note)}</td></tr>`}).join('');
+const warn=r.play<5||(!!g.note&&!g.frosted);return`<tr><td${warn?' class="r"':''}><b>${esc(g.n)}</b></td><td>${g.D}</td><td>${g.A}</td><td>Ø${r.dD}</td><td${r.play<5?' class="r"':''}>${f1(r.play)}</td><td>${f1(r.reach)}</td><td>R${r.Rc}</td><td>${f1(r.gap)}</td><td${g.note&&!g.frosted?' class="r"':''}>${esc(g.note)}</td></tr>`}).join('');
 const cnt=k=>known.filter(k).length;
 const nSmall=cnt(g=>g.A<140),n175=cnt(g=>g.D<380),n210=known.length-n175;
 document.getElementById('kpis').innerHTML=[[known.length,'globes lus (+2 vides)'],[n175+' / '+n210,'coupelles R175 / R210'],[(known.length-nSmall)+' / '+nSmall,'tambours Ø155 / Ø110'],[f1(Math.max(...rowsData.filter(r=>r.g.D).map(r=>r.gap)))+' mm','jour maximal sous la coupelle']].map(k=>`<div><b class="big">${k[0]}</b><span>${k[1]}</span></div>`).join('');
