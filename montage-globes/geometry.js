@@ -11,13 +11,13 @@
   };
   const P = {
     glassT: { v: 4, s: 'Q' },                       // épaisseur du verre
-    opening: { v: 180, min: 170, max: 185, s: 'C' }, // ouverture du globe
+    opening: { v: 170, min: 113, max: 185, s: 'C' }, // ouverture du globe
     coupelle: { D: { v: 200, s: 'C' }, t: { v: 1.0, s: 'P' }, hole: { v: 10.5, s: 'P' } },
     // tambour (le « disque » des croquis) : Ø165 × 25, ouvert en haut, fond percé
-    disque: { D: { v: 165, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 1.5, s: 'P' }, hole: { v: 10.5, s: 'P' },
+    disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 1.5, s: 'P' }, hole: { v: 10.5, s: 'P' },
               zTop: { v: 0, s: 'P' }, vent: { n: 12, r: 50, d: 6, s: 'Q' },
               boss: { w: 10, h: 10, e: 6, s: 'P' }, nScrews: { v: 4, s: 'C' } },
-    vis: { d: { v: 5, s: 'P' }, L: { v: 30, s: 'P' }, head: { v: 10, s: 'P' }, headH: { v: 4, s: 'P' },
+    vis: { d: { v: 5, s: 'P' }, L: { v: 35, s: 'P' }, Lsmall: { v: 25, s: 'P' }, head: { v: 10, s: 'P' }, headH: { v: 4, s: 'P' },
            z: { v: -8, s: 'P' } },
     douille: { D: { v: 40, s: 'C' }, L: { v: 75, s: 'C' } },          // 100 − 25 du croquis
     tige: { d: { v: 10, s: 'C' }, above: { v: 50, s: 'C' }, below: { v: 10, s: 'P' } }, // 100 − anneau 50
@@ -72,21 +72,23 @@
   function innerR(g, z) { const Ri = g.R - g.tw, h = z - g.center; return sq(Ri * Ri - h * h); }
 
   /* Liste des pièces positionnées pour un montage (globe Dg + coupelle de rayon Rc) */
-  function assembly(Dg, Rc, A, nS) {
-    A = A || P.opening.v; nS = nS || P.disque.nScrews.v;
+  function drumFor(A) { return A < 140 ? P.disque.Dsmall.v : P.disque.D.v; }
+  function screwL(dD) { return dD < 140 ? P.vis.Lsmall.v : P.vis.L.v; }
+  function assembly(Dg, Rc, A, nS, dD) {
+    A = A || P.opening.v; nS = nS || P.disque.nScrews.v; dD = dD || drumFor(A);
     const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc);
-    const dq = P.disque, v = P.vis, rD = dq.D.v / 2, t = dq.t.v, zT = dq.zTop.v, zB = zT - dq.H.v, bs = dq.boss;
+    const dq = P.disque, v = P.vis, VL = screwL(dD), rD = dD / 2, t = dq.t.v, zT = dq.zTop.v, zB = zT - dq.H.v, bs = dq.boss;
     const parts = [];
     parts.push({ id: 'globe', kind: 'lathe', mat: 'glass', pts: globeProfile(g) });
     parts.push({ id: 'coupelle', kind: 'lathe', mat: 'brass', pts: coupelleProfile(ft) });
     parts.push({ id: 'disque', kind: 'lathe', mat: 'brass', pts: [[dq.hole.v / 2, zB], [rD, zB], [rD, zT], [rD - t, zT], [rD - t, zB + t], [dq.hole.v / 2, zB + t]] });
-    for (let k = 0; k < dq.vent.n; k++) parts.push({ id: 'disque', kind: 'dot', ang: k * 2 * Math.PI / dq.vent.n + Math.PI / dq.vent.n, r: dq.vent.r, d: dq.vent.d, z: zB });
+    for (let k = 0; k < dq.vent.n; k++) parts.push({ id: 'disque', kind: 'dot', ang: k * 2 * Math.PI / dq.vent.n + Math.PI / dq.vent.n, r: rD * 0.62, d: dq.vent.d, z: zB });
     const tip = innerR(g, v.z.v);
     for (let k = 0; k < nS; k++) {
       const ang = k * 2 * Math.PI / nS;
       parts.push({ id: 'disque', kind: 'box', mat: 'brass2', ang, r0: rD - t - bs.e, r1: rD - t, w: bs.w, z0: v.z.v - bs.h / 2, z1: v.z.v + bs.h / 2 });
-      parts.push({ id: 'vis', kind: 'rod', mat: 'brass2', ang, r0: tip - v.L.v, r1: tip, d: v.d.v, z: v.z.v });
-      parts.push({ id: 'vis', kind: 'rod', mat: 'brass2', ang, r0: tip - v.L.v - v.headH.v, r1: tip - v.L.v, d: v.head.v, z: v.z.v, knurl: true });
+      parts.push({ id: 'vis', kind: 'rod', mat: 'brass2', ang, r0: tip - VL, r1: tip, d: v.d.v, z: v.z.v });
+      parts.push({ id: 'vis', kind: 'rod', mat: 'brass2', ang, r0: tip - VL - v.headH.v, r1: tip - VL, d: v.head.v, z: v.z.v, knurl: true });
     }
     const dl = P.douille;
     parts.push({ id: 'douille', kind: 'lathe', mat: 'brass', pts: [[0, zB], [dl.D.v / 2 - 1, zB], [dl.D.v / 2, zB - 2], [dl.D.v / 2, zB - dl.L.v], [dl.D.v / 2 - 1.5, zB - dl.L.v], [dl.D.v / 2 - 1.5, zB - 3], [0, zB - 3]] });
@@ -103,12 +105,12 @@
     for (let i = 0; i <= n; i++) { const f = (Math.PI / 2) * i / n; rp.push([(ro.D.v / 2) * Math.sin(f), zR + ro.H.v - ro.H.v * Math.cos(f)]); }
     rp.push([0, zR + ro.H.v]);
     parts.push({ id: 'rosace', kind: 'lathe', mat: 'brass', pts: [[0, zR]].concat(rp) });
-    return { g, ft, parts, tip, zTop: zR + ro.H.v, zBottom: g.bottom, zTigeTop: zTt, zTigeBot: zTb, zDrumBot: zB };
+    return { g, ft, parts, tip, dD, VL, zTop: zR + ro.H.v, zBottom: g.bottom, zTigeTop: zTt, zTigeBot: zTb, zDrumBot: zB };
   }
 
   /* Course de vis nécessaire : du tambour au verre, à la hauteur des vis */
-  function screwReach(Dg, A) { const g = globe(Dg, A, P.glassT.v); return innerR(g, P.vis.z.v) - P.disque.D.v / 2; }
+  function screwReach(Dg, A, dD) { dD = dD || drumFor(A); const g = globe(Dg, A, P.glassT.v); return innerR(g, P.vis.z.v) - dD / 2; }
 
-  const G = { S, P, globe, fit, innerR, assembly, globeProfile, coupelleProfile, screwReach };
+  const G = { S, P, globe, fit, innerR, drumFor, screwL, assembly, globeProfile, coupelleProfile, screwReach };
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(this);

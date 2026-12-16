@@ -3,6 +3,7 @@ const fs = require('fs'), path = require('path'), G = require('./geometry.js'), 
 const here = __dirname;
 let html = fs.readFileSync(path.join(here, 'page.src.html'), 'utf8');
 html = html.replace('/*GEOMETRY*/', () => fs.readFileSync(path.join(here, 'geometry.js'), 'utf8'))
+           .replace('/*GLOBES*/', () => fs.readFileSync(path.join(here, 'globes.js'), 'utf8'))
            .replace('/*DRAWINGS*/', () => fs.readFileSync(path.join(here, 'drawings.js'), 'utf8'));
 fs.writeFileSync(path.join(here, 'index.html'), html);
 fs.mkdirSync(path.join(here, 'dessins'), { recursive: true });
@@ -21,11 +22,11 @@ function stl(name, tris) { const L = ['solid ' + name]; for (const t of tris) { 
   L.push(` facet normal ${n.join(' ')}`, '  outer loop', ...t.map(p => `   vertex ${p.map(x => x.toFixed(4)).join(' ')}`), '  endloop', ' endfacet'); }
   L.push('endsolid ' + name); return L.join('\n'); }
 fs.mkdirSync(path.join(here, 'stl'), { recursive: true });
-for (const Dg of [300, 400]) { const a = G.assembly(Dg, Dg / 2); const cp = a.parts.find(p => p.id === 'coupelle');
-  fs.writeFileSync(path.join(here, 'stl', 'coupelle-' + Dg + '.stl'), stl('coupelle_' + Dg, latheTris(cp.pts, 180))); }
-{ const a = G.assembly(300, 150); let tris = [];
+for (const R of [175, 210]) { const a = G.assembly(2 * R, R, 170); const cp = a.parts.find(p => p.id === 'coupelle');
+  fs.writeFileSync(path.join(here, 'stl', 'coupelle-R' + R + '.stl'), stl('coupelle_R' + R, latheTris(cp.pts, 180))); }
+for (const [dD, A] of [[155, 170], [110, 120]]) { const a = G.assembly(350, 175, A, 4, dD); let tris = [];
   for (const p of a.parts) { if (p.id !== 'disque') continue;
     if (p.kind === 'lathe') tris = tris.concat(latheTris(p.pts, 180));
     else if (p.kind === 'box') tris = tris.concat(boxTris(p.r0, p.r1, -p.w / 2, p.w / 2, p.z0, p.z1, p.ang)); }
-  fs.writeFileSync(path.join(here, 'stl', 'tambour-griffes.stl'), stl('disque', tris)); }
+  fs.writeFileSync(path.join(here, 'stl', 'tambour-' + dD + '.stl'), stl('tambour_' + dD, tris)); }
 console.log('ok', (html.length / 1024).toFixed(0) + ' Ko');

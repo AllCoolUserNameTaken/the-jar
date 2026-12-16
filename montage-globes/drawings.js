@@ -1,6 +1,7 @@
 /* Planches techniques SVG (projection ISO-E / 1er dièdre). Dépend de geometry.js (G). */
 (function (root) {
   const G = root.G || (typeof require !== 'undefined' ? require('./geometry.js') : null);
+  const GL = (root.GLOBES || (typeof require !== 'undefined' ? require('./globes.js') : [])).filter(g => g.D);
   const { P } = G;
   const TAG = { C: '[C]', P: '[P]', Q: '[?]', K: '[=]' };
   const f1 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
@@ -46,7 +47,7 @@
     const T = (x, y, s, a, cls, extra) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${(s).toFixed(2)}" text-anchor="${a || 'start'}" class="${cls || ''}" ${extra || ''}>${esc(s === undefined ? '' : '')}</text>`;
     const text = (x, y, size, str, anchor, cls, rot) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${size.toFixed(2)}" text-anchor="${anchor || 'start'}" class="${cls || 'tx'}"${rot ? ` transform="rotate(${rot} ${x.toFixed(2)} ${y.toFixed(2)})"` : ''}>${esc(str)}</text>`;
     void T;
-    svg += text(fs, fs * 1.6, fs * 1.35, o.title, 'start', 'tt');
+    const tsz = Math.min(1.35, (totalW * 0.66) / (o.title.length * 0.56 * fs)); svg += text(fs, fs * 1.6, fs * tsz, o.title, 'start', 'tt');
     svg += text(fs, fs * 3.1, fs * 0.95, o.titleEn, 'start', 'en');
     svg += text(totalW - fs, fs * 1.6, fs * 0.9, 'AVANT-PROJET — NE PAS FABRIQUER', 'end', 'warn');
     svg += text(totalW - fs, fs * 3.1, fs * 0.8, 'PRELIMINARY — NOT FOR PRODUCTION', 'end', 'warn');
@@ -123,9 +124,9 @@
   const shiftPts = (pts, dz) => pts.map(p => [p[0], p[1] + dz]);
 
   /* ---------- planches pièces ---------- */
-  function coupelleSheet(Dg, A) {
-    A = A || P.opening.v;
-    const R = Dg / 2, ft = G.fit(Dg, A, R), pts = G.coupelleProfile(ft), zmin = Math.min.apply(null, pts.map(p => p[1]));
+  function coupelleSheet(R, forTxt, A) {
+    A = A || P.opening.v; const Dg = 2 * R;
+    const ft = G.fit(Dg, A, R), pts = G.coupelleProfile(ft), zmin = Math.min.apply(null, pts.map(p => p[1]));
     const pr = shiftPts(pts, -zmin), t = P.coupelle.t.v, r1 = P.coupelle.D.v / 2, r0 = P.coupelle.hole.v / 2;
     const h = Math.max.apply(null, pr.map(p => p[1]));
     const lv = latheViews(pr, 'brass');
@@ -133,14 +134,14 @@
       dim([-r1, 0], [r1, 0], -h * 0.45, lab('Ø' + P.coupelle.D.v, 'C')),
       dim([r1, 0], [r1, h], -18, lab('H ' + f1(h), 'K')),
       dim([-r0, h], [r0, h], 14, lab('Ø' + f1(P.coupelle.hole.v) + ' (M10)', 'P')),
-      note(-r1, h + 40, lab('R bombage intérieur / inner dome radius R' + f1(R), 'K') + ' = rayon du globe Ø' + Dg, { size: 0.8 }),
+      note(-r1, h + 40, lab('R bombage intérieur / inner dome radius R' + f1(R), 'P') + ' — ' + forTxt, { size: 0.8 }),
       note(-r1, h + 31, lab('Épaisseur / thickness ' + f1(t), 'P') + ' — flèche / sag ' + f1(ft.fleche) + ' [=]', { size: 0.8 })
     ];
     const top = [circ(0, 0, r1, 'brass'), circ(0, 0, r1 - 10, 'hidden'), circ(0, 0, r0, 'outline'), axisH(-r1, r1), line([0, -r1 - 4], [0, r1 + 4], 'axis')];
     const topDims = [dim([-r1, 0], [r1, 0], -r1 - 10, lab('Ø' + P.coupelle.D.v, 'C')), note(-(r1 - 10) * 0.7, -(r1 - 10) * 0.75, 'zone d’appui verre / glass contact zone (Ø' + A + '–' + P.coupelle.D.v + ')', { size: 0.7 })];
     return sheet({
-      id: 'coupelle-' + Dg, title: 'Coupelle bombée pour globe Ø' + Dg + ' — À FABRIQUER',
-      titleEn: 'Domed cup for Ø' + Dg + ' globe — TO BE MANUFACTURED (spinning / repoussage)',
+      id: 'coupelle-R' + R, title: 'Coupelle bombée R' + f1(R) + ' (' + forTxt + ') — À FABRIQUER',
+      titleEn: 'Domed cup, inner radius R' + f1(R) + ' — TO BE MANUFACTURED (spinning / repoussage)',
       views: [
         { name: 'Vue de face', nameEn: 'Front view', shapes: lv.front, dims: frontDims },
         { name: 'Vue de côté — coupe A-A', nameEn: 'Side view — section A-A', shapes: lv.side, dims: [dim([r1 - 1, h * 0.1], [r1 - 1 + t, h * 0.1], 8, lab('t ' + f1(t), 'P'))] },
@@ -148,21 +149,23 @@
       ],
       info: [['Matière / material', 'laiton / brass CuZn37 [P]'], ['Finition / finish', 'brossé, vernis optionnel / brushed, optional lacquer'],
         ['Procédé / process', 'repoussage ou emboutissage / spinning or deep drawing [P]'], ['Qté par montage / qty', '1'],
-        ['Ouverture de calcul / design opening', 'Ø' + A + ' [C] (170–185)'], ['Joint verre / glass gasket', 'aucun / none']]
+        ['Ouvertures couvertes / openings', 'Ø113 à Ø185 (cahier) — appui ≥ 7,5 mm'], ['Joint verre / glass gasket', 'aucun / none']]
     });
   }
 
-  function disqueSheet(nS) {
-    nS = nS || P.disque.nScrews.v;
-    const d = P.disque, v = P.vis, rD = d.D.v / 2, t = d.t.v, H = d.H.v, r0 = d.hole.v / 2, bs = d.boss, zs = v.z.v - (d.zTop.v - H), vt = d.vent;
+  function disqueSheet(nS, dD) {
+    nS = nS || P.disque.nScrews.v; dD = dD || P.disque.D.v;
+    const small = dD < 140, fam = GL.filter(g => (g.A < 140) === small), VL = G.screwL(dD);
+    const reachs = fam.map(g => G.screwReach(g.D, g.A, dD)), ops = fam.map(g => g.A);
+    const d = P.disque, v = P.vis, rD = dD / 2, t = d.t.v, H = d.H.v, r0 = d.hole.v / 2, bs = d.boss, zs = v.z.v - (d.zTop.v - H), vt = d.vent;
     const prof = [[r0, 0], [rD, 0], [rD, H], [rD - t, H], [rD - t, t], [r0, t]];
     const bossR = (sg, cls) => rect(sg * (rD - t - bs.e), zs - bs.h / 2, sg * (rD - t), zs + bs.h / 2, cls);
     const front = [{ t: 'poly', pts: half(prof, 1), cls: 'brass' }, { t: 'poly', pts: half(prof, -1), cls: 'brass' },
       rect(-rD, 0, rD, H, 'outline'), circ(0, zs, 2.75, 'outline'), line([-rD - 6, zs], [rD + 6, zs], 'axis'), axisV(0, H)];
     const side = [{ t: 'poly', pts: half(prof, 1), cls: 'cut' }, { t: 'poly', pts: half(prof, -1), cls: 'cut' }, bossR(1, 'brass2'), bossR(-1, 'brass2'),
       line([-rD - 6, zs], [rD + 6, zs], 'axis'), axisV(0, H)];
-    const top = [circ(0, 0, rD, 'brass'), circ(0, 0, rD - t, 'outline'), circ(0, 0, r0, 'outline'), circ(0, 0, vt.r, 'axis'), axisH(-rD, rD), line([0, -rD - 4], [0, rD + 4], 'axis')];
-    for (let k = 0; k < vt.n; k++) { const a = (k + 0.5) * 2 * Math.PI / vt.n; top.push(circ(vt.r * Math.cos(a), vt.r * Math.sin(a), vt.d / 2, 'outline')); }
+    const vr = rD * 0.62; const top = [circ(0, 0, rD, 'brass'), circ(0, 0, rD - t, 'outline'), circ(0, 0, r0, 'outline'), circ(0, 0, vr, 'axis'), axisH(-rD, rD), line([0, -rD - 4], [0, rD + 4], 'axis')];
+    for (let k = 0; k < vt.n; k++) { const a = (k + 0.5) * 2 * Math.PI / vt.n; top.push(circ(vr * Math.cos(a), vr * Math.sin(a), vt.d / 2, 'outline')); }
     for (let k = 0; k < nS; k++) {
       const a = k * 2 * Math.PI / nS, c = Math.cos(a), sn = Math.sin(a), q = (r, u) => [r * c - u * sn, r * sn + u * c];
       top.push({ t: 'poly', pts: [q(rD - t - bs.e, -bs.w / 2), q(rD - t, -bs.w / 2), q(rD - t, bs.w / 2), q(rD - t - bs.e, bs.w / 2)], cls: 'brass2' });
@@ -170,11 +173,11 @@
     }
     const sub = nS === 4 ? '' : ' — variante ' + nS + ' vis à 120°';
     return sheet({
-      id: 'disque' + (nS === 4 ? '' : '-' + nS), title: 'Tambour à ' + nS + ' vis griffes Ø165 × 25 (commun Ø300 / Ø400)' + sub + ' — À FABRIQUER',
-      titleEn: 'Clamping drum with ' + nS + ' claw screws Ø165 × 25 (same for both globes) — TO BE MANUFACTURED',
+      id: 'tambour-' + dD + (nS === 4 ? '' : '-' + nS + 'vis'), title: 'Tambour Ø' + dD + ' × 25 à ' + nS + ' vis griffes — ' + fam.length + ' globes, ouvertures ' + Math.min(...ops) + ' à ' + Math.max(...ops) + sub + ' — À FABRIQUER',
+      titleEn: 'Clamping drum Ø' + dD + ' × 25 with ' + nS + ' claw screws, for openings ' + Math.min(...ops) + '–' + Math.max(...ops) + ' mm — TO BE MANUFACTURED',
       views: [
         { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [
-          dim([-rD, 0], [rD, 0], -14, lab('Ø' + d.D.v, 'C')),
+          dim([-rD, 0], [rD, 0], -14, lab('Ø' + dD, small ? 'C' : 'P')),
           dim([rD, 0], [rD, H], -12, lab('H ' + H, 'C')),
           note(-rD, H + 22, lab('Trou central Ø' + f1(d.hole.v) + ' pour tige M10', 'C') + ' — central hole for M10 rod', { size: 0.75 }),
           note(-rD, H + 14, lab(nS + ' bossages taraudés M5 brasés à l’intérieur / ' + nS + ' tapped M5 bosses brazed inside', 'P'), { size: 0.75 })] },
@@ -183,12 +186,12 @@
           dim([rD - t - bs.e, zs + bs.h / 2], [rD - t, zs + bs.h / 2], 8, lab(bs.e + '×' + bs.w + '×' + bs.h, 'P')),
           dim([-rD, H * 0.5], [-rD + t, H * 0.5], 8, lab('t ' + f1(t), 'P'))] },
         { name: 'Vue de dessus (ouvert en haut)', nameEn: 'Top view (open top)', shapes: top, dims: [
-          dim([-rD, 0], [rD, 0], -rD - 12, lab('Ø' + d.D.v, 'C')),
-          note(-rD * 0.6, -rD - 26, lab(vt.n + ' trous d’aération Ø' + vt.d + ' sur Ø' + 2 * vt.r, 'Q') + ' / vent holes', { size: 0.75 })] }
+          dim([-rD, 0], [rD, 0], -rD - 12, lab('Ø' + dD, small ? 'C' : 'P')),
+          note(-rD * 0.6, -rD - 26, lab(vt.n + ' trous d’aération Ø' + vt.d + ' sur Ø' + f1(2 * vr), 'Q') + ' / vent holes', { size: 0.75 })] }
       ],
       info: [['Matière / material', 'laiton / brass CuZn37, t ' + f1(t) + ' [P]'], ['Finition / finish', 'brossé / brushed'],
-        ['Procédé / process', 'emboutissage ou repoussage, ou fond + bande brasée [P]'], ['Qté par montage / qty', '1 tambour + ' + nS + ' bossages + ' + nS + ' vis M5×' + v.L.v],
-        ['Course des vis / screw reach', 'Ø300 : ' + f1(G.screwReach(300, 170)) + '–' + f1(G.screwReach(300, 185)) + ' · Ø400 : ' + f1(G.screwReach(400, 170)) + '–' + f1(G.screwReach(400, 185)) + ' mm [=]'],
+        ['Procédé / process', 'emboutissage ou repoussage, ou fond + bande brasée [P]'], ['Qté par montage / qty', '1 tambour + ' + nS + ' bossages + ' + nS + ' vis M5×' + VL],
+        ['Course des vis / screw reach', f1(Math.min(...reachs)) + ' à ' + f1(Math.max(...reachs)) + ' mm (' + fam.length + ' globes du cahier) [=]'],
         ['Vis serrées de l’intérieur', 'avant pose de la coupelle / from inside, before fitting the cup']]
     });
   }
@@ -211,12 +214,12 @@
           dim([0, d / 2], [L, d / 2], 6, lab('L ' + L, 'P')), dim([-hh, -hd / 2], [-hh, hd / 2], 6, lab('Ø' + hd, 'P')),
           dim([nx - e.s.v / 2, e.h.v / 2], [nx + e.s.v / 2, e.h.v / 2], 6, lab('M10 s' + e.s.v, 'P')),
           
-          note(-hh, -hd / 2 - 9, 'Vis M5×' + L + ' tête moletée, bout bombé — thumb screw, domed tip ' + TAG.P, { size: 0.7 })] },
+          note(-hh, -hd / 2 - 9, 'Vis M5×' + L + ' (grand tambour) ou M5×' + v.Lsmall.v + ' (petit), tête moletée, bout bombé ' + TAG.P, { size: 0.7 })] },
         { name: 'Vue de côté', nameEn: 'Side view', shapes: sv, dims: [note(-hd / 2, -hd / 2 - 5, 'tête moletée / knurled head', { size: 0.7 })] },
         { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [] }
       ],
       info: [['Matière / material', 'laiton / brass [P]'], ['Achat / sourcing', 'standard du commerce / off-the-shelf'],
-        ['Qté par montage / qty', '4 vis M5×30 (ou 3), 2 écrous M10×1 [P]'], ['Filetage tige / rod thread', 'M10×1 (pas fin luminaire) À CONFIRMER']]
+        ['Qté par montage / qty', '4 vis M5 (ou 3), 2 écrous M10×1 [P]'], ['Filetage tige / rod thread', 'M10×1 (pas fin luminaire) À CONFIRMER']]
     });
   }
 
@@ -237,13 +240,13 @@
       [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'existant, retrouvé par Max'], ['Qté par montage / qty', '1'], ['Norme', 'E27 / M10 À CONFIRMER']]);
   }
   function tigeSheet() {
-    const a = G.assembly(300, 150), tg = P.tige, L = a.zTigeTop - a.zTigeBot, r = tg.d.v / 2;
+    const a = G.assembly(350, 175, 170), tg = P.tige, L = a.zTigeTop - a.zTigeBot, r = tg.d.v / 2;
     const pts = [[3, 0], [r, 0], [r, L], [3, L]];
     return simpleSheet('tige', 'Tige filetée creuse M10 — EXISTANTE (achat)', 'Hollow threaded rod M10 — OFF-THE-SHELF', pts,
-      [dim([r, 0], [r, L], -10, lab('L ≈ ' + f1(L) + ' (globe Ø300)', 'K')), dim([-r, L], [r, L], 6, lab('M10', 'C')),
-        note(r + 4, L - 8, lab('partie visible / exposed ' + tg.above.min + '–' + tg.above.max, 'C'), { size: 0.7 }), note(r + 4, L - 16, 'alésage passe-câble Ø6 ' + TAG.P, { size: 0.7 })],
+      [dim([r, 0], [r, L], -10, lab('L ≈ ' + f1(L) + ' (globe Ø350)', 'K')), dim([-r, L], [r, L], 6, lab('M10', 'C')),
+        note(r + 4, L - 8, lab('partie visible / exposed ' + tg.above.v, 'C'), { size: 0.7 }), note(r + 4, L - 16, 'alésage passe-câble Ø6 ' + TAG.P, { size: 0.7 })],
       [circ(0, 0, r, 'brass'), circ(0, 0, 3, 'outline')],
-      [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'existant'], ['Qté par montage / qty', '1'], ['Longueur / length', 'À CONFIRMER : 80–100 visible ou total ?']]);
+      [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'existant'], ['Qté par montage / qty', '1'], ['Longueur / length', 'varie selon la coupelle (' + f1(L) + ' pour Ø350)']]);
   }
   function anneauSheet() {
     const an = P.anneau, Rm = (an.D.v - an.w.v) / 2, r = an.w.v / 2, n = 48;
@@ -299,7 +302,7 @@
     return { shapes, zTopShown, zc };
   }
 
-  function ensembleSheet(Dg, Rc, label, A, nS) {
+  function ensembleSheet(Dg, Rc, label, A, nS, tag) {
     A = A || P.opening.v;
     const asm = G.assembly(Dg, Rc, A, nS), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
     const rC = P.coupelle.D.v / 2;
@@ -310,7 +313,7 @@
       dim([-rC, ft.apexOut], [rC, ft.apexOut], 22 + P.ecrou.h.v, lab('Coupelle Ø' + P.coupelle.D.v, 'C')),
       dim([g.R, 0], [g.R, ft.apexOut], -12, lab(f1(ft.apexOut), 'K')),
       dim([P.douille.D.v / 2, asm.zDrumBot - P.douille.L.v], [P.douille.D.v / 2, P.disque.zTop.v], -g.R * 0.75, lab('100', 'C')),
-      dim([-P.disque.D.v / 2, asm.zDrumBot], [-P.disque.D.v / 2, P.disque.zTop.v], 10, lab('25', 'C')),
+      dim([-asm.dD / 2, asm.zDrumBot], [-asm.dD / 2, P.disque.zTop.v], 10, lab('25', 'C')),
       dim([-P.anneau.D.v / 2, ft.apexOut], [-P.anneau.D.v / 2, asm.zTigeTop + P.anneau.D.v], 30, lab('100', 'C')),
       dim([g.R, g.bottom], [g.R, 0], -12, lab(f1(-g.bottom), 'K')),
       note(fv.zc > 0 ? 14 : 14, fv.zc + 2, 'câble — longueur À CONFIRMER / cable length TBC', { size: 0.75 })
@@ -320,19 +323,19 @@
       dims.push(note(-g.R, g.bottom - 48, 'JOUR / GAP max ' + f1(gp) + ' mm ' + (ft.gapRim > ft.gapEdge ? 'au bord de la coupelle (r=' + rC + ')' : 'au bord de l’ouverture (r=' + f1(g.a) + ')') + ' [=]', { size: 0.95, cls: 'warn' }));
       fv.shapes.push(circ(r, ft.zc + Math.sqrt(Rc * Rc - r * r) - gp / 2, 8, 'gap'), circ(-r, ft.zc + Math.sqrt(Rc * Rc - r * r) - gp / 2, 8, 'gap'));
     }
-    const top = [circ(0, 0, g.R, 'glass'), circ(0, 0, g.a, 'hidden'), circ(0, 0, P.disque.D.v / 2, 'hidden'), circ(0, 0, rC, 'brass'),
+    const top = [circ(0, 0, g.R, 'glass'), circ(0, 0, g.a, 'hidden'), circ(0, 0, asm.dD / 2, 'hidden'), circ(0, 0, rC, 'brass'),
       { t: 'poly', pts: hexPts(0, 0, P.ecrou.s.v, Math.PI / 6), cls: 'brass2' }, rect(-P.anneau.D.v / 2, -P.anneau.w.v / 2, P.anneau.D.v / 2, P.anneau.w.v / 2, 'brass'),
       line([-g.R - 4, 0], [g.R + 4, 0], 'axis'), line([0, -g.R - 4], [0, g.R + 4], 'axis')];
-    const nS2 = nS || P.disque.nScrews.v; for (let k = 0; k < nS2; k++) { const a = k * 2 * Math.PI / nS2, r0 = asm.tip - P.vis.L.v - P.vis.headH.v; top.push(line([r0 * Math.cos(a), r0 * Math.sin(a)], [asm.tip * Math.cos(a), asm.tip * Math.sin(a)], 'hidden')); }
+    const nS2 = nS || P.disque.nScrews.v; for (let k = 0; k < nS2; k++) { const a = k * 2 * Math.PI / nS2, r0 = asm.tip - asm.VL - P.vis.headH.v; top.push(line([r0 * Math.cos(a), r0 * Math.sin(a)], [asm.tip * Math.cos(a), asm.tip * Math.sin(a)], 'hidden')); }
     return sheet({
-      id: 'ensemble-' + label, title: 'Ensemble — globe Ø' + Dg + ' + coupelle ' + (matched ? 'Ø' + Dg + ' (assortie)' : 'bombée R' + f1(Rc) + ' (CROISÉE)'),
-      titleEn: 'Assembly — Ø' + Dg + ' globe + ' + (matched ? 'matching cup' : 'MISMATCHED cup R' + f1(Rc)) + ' — glass shown transparent',
+      id: 'ensemble-' + label, title: 'Ensemble — globe Ø' + Dg + ', ouverture Ø' + A + ' + coupelle R' + f1(Rc) + ' — ' + tag,
+      titleEn: 'Assembly — Ø' + Dg + ' globe, Ø' + A + ' opening, cup R' + f1(Rc) + ', drum Ø' + asm.dD + ' — glass shown transparent',
       views: [
         { name: 'Vue de face (verre transparent)', nameEn: 'Front view (glass transparent)', shapes: fv.shapes, dims },
         { name: 'Vue de côté — coupe A-A', nameEn: 'Side view — section A-A', shapes: sv.shapes, dims: [] },
         { name: 'Vue de dessus (rosace retirée)', nameEn: 'Top view (canopy removed)', shapes: top, dims: [note(-g.R * 0.6, -g.R - 12, 'pointillés = pièces cachées / dashed = hidden', { size: 0.75 })] }
       ],
-      info: [['Ouverture de calcul', 'Ø' + A + ' [C] (170–185)'], ['Bombage coupelle / dome R', f1(Rc) + (matched ? ' = rayon globe [=]' : ' [=]')],
+      info: [['Ouverture de calcul', 'Ø' + A + ' (cahier) · tambour Ø' + asm.dD], ['Bombage coupelle / dome R', f1(Rc) + (matched ? ' = rayon globe' : '') + ' [P]'],
         ['Contact verre / glass contact', 'r = ' + f1(ft.contactR) + ' mm [=]'], ['Jour max / max gap', f1(Math.max(ft.gapRim, ft.gapEdge)) + ' mm [=]'],
         ['Course vis / screw reach', f1(G.screwReach(Dg, A)) + ' mm [=]'], ['Rosace', 'distance représentée réduite / shown shortened']]
     });
@@ -340,14 +343,17 @@
 
   function allSheets() {
     return [
-      { key: 'ensemble-300', group: 'Ensembles', svg: ensembleSheet(300, 150, '300-300') },
-      { key: 'ensemble-400', group: 'Ensembles', svg: ensembleSheet(400, 200, '400-400') },
-      { key: 'croise-300-c400', group: 'Croisées', svg: ensembleSheet(300, 200, '300-c400') },
-      { key: 'croise-400-c300', group: 'Croisées', svg: ensembleSheet(400, 150, '400-c300') },
-      { key: 'coupelle-300', group: 'Pièces à fabriquer', svg: coupelleSheet(300) },
-      { key: 'coupelle-400', group: 'Pièces à fabriquer', svg: coupelleSheet(400) },
-      { key: 'disque', group: 'Pièces à fabriquer', svg: disqueSheet(4) },
-      { key: 'disque-3vis', group: 'Variante proposée', svg: disqueSheet(3) },
+      { key: 'ensemble-350', group: 'Ensembles recommandés', svg: ensembleSheet(350, 175, '350', 170, 4, 'recommandé') },
+      { key: 'ensemble-350-petite', group: 'Ensembles recommandés', svg: ensembleSheet(350, 175, '350-petite', 120, 4, 'petite ouverture, tambour Ø110') },
+      { key: 'ensemble-400', group: 'Ensembles recommandés', svg: ensembleSheet(400, 210, '400', 176, 4, 'recommandé') },
+      { key: 'ensemble-450', group: 'Ensembles recommandés', svg: ensembleSheet(450, 210, '450', 170, 4, 'recommandé') },
+      { key: 'unique-350-R200', group: 'Coupelle unique R200 (comparaison)', svg: ensembleSheet(350, 200, '350-R200', 170, 4, 'coupelle unique') },
+      { key: 'unique-450-R200', group: 'Coupelle unique R200 (comparaison)', svg: ensembleSheet(450, 200, '450-R200', 170, 4, 'coupelle unique') },
+      { key: 'coupelle-R175', group: 'Pièces à fabriquer', svg: coupelleSheet(175, 'globes Ø340–350') },
+      { key: 'coupelle-R210', group: 'Pièces à fabriquer', svg: coupelleSheet(210, 'globes Ø400 et Ø450') },
+      { key: 'tambour-155', group: 'Pièces à fabriquer', svg: disqueSheet(4, 155) },
+      { key: 'tambour-110', group: 'Pièces à fabriquer', svg: disqueSheet(4, 110) },
+      { key: 'tambour-155-3vis', group: 'Variante proposée', svg: disqueSheet(3, 155) },
       { key: 'visserie', group: 'Pièces du commerce', svg: visserieSheet() },
       { key: 'douille', group: 'Pièces du commerce', svg: douilleSheet() },
       { key: 'tige', group: 'Pièces du commerce', svg: tigeSheet() },
