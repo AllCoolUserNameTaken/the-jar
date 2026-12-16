@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montage laiton globes Ø300 / Ø400</title>
+<meta name="claude:search" content="Dossier technique d’un montage de suspension en laiton pour globes en verre de 300 et 400 mm. Vue 3D qu’on fait tourner pour cinq combinaisons globe et coupelle, planches techniques cotées en vues de face, de côté et de dessus, descriptif pièce par pièce et liste des points à confirmer. Ressemble à un dossier de fabrication pour un métallier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111411);--ink:light-dark(#151613,#ecebe6);--mut:light-dark(#5d5f57,#a8a99f);--brass:#b38a3e;--brassd:#7a5a1f;--glass:light-dark(#e2eef0,#1b2a2d);--acc:#d23c2a;--line:light-dark(#dcdbd4,#2d302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}h3{font-size:19px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--brass);color:#161208;padding:28px 0 22px}
+header p{margin:.2em 0;max-width:70ch}
+.tag{display:inline-block;background:#161208;color:#f3dfae;padding:3px 10px;border-radius:3px;font-size:14px;font-weight:600;margin:10px 8px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;font-weight:600;font-size:15px}nav a:hover{color:var(--brassd)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;background:#20231f;border-radius:6px;overflow:hidden;aspect-ratio:4/3.4;touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+#vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#cfc8b4;font-size:15px;padding:20px;text-align:center}
+#hud{position:absolute;left:12px;bottom:10px;color:#e9dcc0;font-size:13px;text-shadow:0 1px 2px #000}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:4px;border:1.5px solid var(--brassd);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--brassd);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fit{font-size:15px}.fit b{font-size:26px;display:block;line-height:1.1}.fit .big{display:block;margin-bottom:4px}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--brassd);line-height:1}
+:root[data-theme=dark] .big{color:var(--brass)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--brass)}}
+.verdict{border-left:6px solid var(--acc);padding:6px 0 6px 16px;margin:0 0 18px}
+.bars{display:grid;gap:6px;margin:10px 0 4px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:14px}
+.bar>span:last-child{white-space:nowrap}.bar i{display:block;height:14px;background:var(--brass);border-radius:2px}.bar i.r{background:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
+.chip{font-size:12.5px;padding:1px 7px;border-radius:3px;white-space:nowrap;font-weight:600}
+.mk{background:var(--acc);color:#fff}.by{background:var(--glass);color:var(--ink)}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.sheet{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.sheet svg{display:block;width:100%;height:auto}
+.sheet summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#151613;background:#f4efe2}
+.sheet .dl{display:flex;gap:8px;padding:8px 12px;background:#f4efe2}
+.sheet .dl button{color:#151613;font-size:14px;min-height:40px}
+ol.todo li{margin:0 0 10px}ol.todo b{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+.small{font-size:14px;color:var(--mut)}
+code{font-size:14px;background:var(--glass);padding:1px 5px;border-radius:3px}
+footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 6.2em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<h1>Montage laiton pour globes Murano Ø300 / Ø400</h1>
+<p>Avant-projet paramétré du 16/12/2026, pour Max. Les cotes définitives attendent le cahier des ouvertures (rappel du vendredi 18/12). <b>Rien ne part en devis Alibaba sans la validation de Max.</b></p>
+<span class="tag">Avant-projet, ne pas fabriquer</span><span class="tag">Photos et croquis du 15/12 non reçus</span><span class="tag">Cotes en mm</span>
+</div></header>
+<nav><div class="w"><a href="#modele">Modèle 3D</a><a href="#coupelle">Coupelle unique ?</a><a href="#dessins">Dessins</a><a href="#pieces">Pièces</a><a href="#confirmer">À confirmer</a><a href="#methode">Méthode</a></div></nav>
+
+<section id="modele"><div class="w hero">
+<div>
+<div id="view"><div id="vmsg">Chargement de la vue 3D…</div><div id="hud"></div></div>
+<div class="btns" id="cfg" role="group" aria-label="Combinaison"></div>
+<div class="btns" role="group" aria-label="Vue">
+<button id="vFace">Face</button><button id="vSide">Côté</button><button id="vTop">Dessus</button><button id="vIso">3/4</button><button id="spin" aria-pressed="false">Rotation auto</button><button id="glassT" aria-pressed="true">Verre visible</button><button id="rosT" aria-pressed="false">Rosace</button>
+</div>
+<p class="small">Glisser pour faire pivoter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer. Ouverture de calcul Ø180 (croquis : 170 à 185).</p>
+</div>
+<div>
+<h2>Vue 3D à faire pivoter</h2>
+<p>Les quatre combinaisons demandées, plus une coupelle intermédiaire en option. Le jour entre coupelle et verre est calculé pour chaque cas.</p>
+<div class="fit" id="fitbox"></div>
+</div>
+</div></section>
+
+<section id="coupelle"><div class="w">
+<h2>Une coupelle commune laisse un jour de 2 à 4 mm sur l’un des deux globes</h2>
+<div class="verdict"><p><b>Recommandation : deux coupelles</b>, une bombée R150 pour le Ø300 et une bombée R200 pour le Ø400. Chacune épouse son globe sans aucun jour. Le disque à griffes, lui, peut rester <b>commun</b> aux deux tailles, car il dépend de l’ouverture et pas du diamètre du globe.</p>
+<p>Votre intuition se vérifie : la coupelle 400 sur le globe 300 se pose sur le bord de l’ouverture et son bord reste en l’air (effet chapeau plat). La coupelle 300 sur le globe 400 porte sur son seul bord et sa bosse se décolle du verre au centre (effet très bombé, 11 mm plus haut).</p>
+<p>Si un seul outil de repoussage est vraiment voulu, une coupelle intermédiaire R175 divise le jour par deux (environ 1 à 2,4 mm). C’est à vous de juger sur la vue 3D si c’est acceptable.</p></div>
+<h3>Jour maximal entre coupelle Ø200 et verre (mm, calculé)</h3>
+<div id="gapbars"></div>
+<p class="small">Calcul sur sphères parfaites. Un globe soufflé à la main n’est pas parfaitement sphérique : un jour de 1 à 2 mm peut exister même avec la coupelle assortie. Le rayon de bombage de l’original reste à mesurer (flèche, voir « À confirmer »).</p>
+</div></section>
+
+<section id="dessins"><div class="w">
+<h2>Douze planches techniques, vues de face, de côté et de dessus</h2>
+<p>Chaque planche est en projection européenne, avec des légendes en français et en anglais pour le métallier. Marques : <span class="chip by">[C]</span> cote du croquis à confirmer, <span class="chip by">[P]</span> proposition à valider, <span class="chip by">[?]</span> inconnue à mesurer sur l’original, <span class="chip by">[=]</span> calculée. Le bouton « Copier SVG » donne le fichier vectoriel à coller dans un éditeur.</p>
+<div id="sheets"></div>
+</div></section>
+
+<section id="pieces"><div class="w">
+<h2>Deux pièces à fabriquer, le reste se trouve dans le commerce</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Pièce</th><th>Fonction</th><th>Matière et épaisseur</th><th>Cotes connues</th><th>Finition</th><th>Qté / montage</th><th>Origine</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<div class="cols" style="margin-top:26px">
+<div><h3>Épaisseurs retenues, et pourquoi</h3>
+<p><b>Coupelle : 1,0 mm, comme votre base.</b> Elle ne porte pas le globe : elle couvre l’ouverture et pose sur le verre. 1 mm de laiton se repousse bien à Ø200 et reste assez souple pour ne pas casser le verre. On peut descendre à 0,8 mm si le métallier le préfère, mais le brossage marque davantage une tôle fine.</p>
+<p><b>Disque : 2,0 mm, plus épais que votre base.</b> Dans ce montage, c’est lui qui porte tout le poids du globe, par la tige au centre et les 4 vis au bord. La rigidité d’une tôle augmente avec le cube de son épaisseur, donc 2 mm est environ 8 fois plus rigide que 1 mm. À 1 mm, les pattes plieraient au serrage des vis et le disque fléchirait au centre. Le poids des globes est inconnu : il faut en peser un de chaque taille.</p></div>
+<div><h3>Le disque à 4 vis que je propose</h3>
+<p>Je garde le principe de l’original : un disque Ø165 avec 4 vis latérales. Comme je n’ai pas vu les photos, le détail suivant est une proposition à comparer avec la pièce d’origine :</p>
+<p>4 pattes pliées vers le haut à 90°, chacune avec un écrou M5 brasé. Des vis M5×20 à tête moletée se serrent à la main depuis le dessus, avant de poser la coupelle. Leur bout plat vient appuyer sur la tranche de l’ouverture. Le disque Ø165 passe dans toutes les ouvertures de 170 à 185 mm, et la course des vis va de 2,5 à 10 mm.</p></div>
+</div>
+</div></section>
+
+<section id="confirmer"><div class="w">
+<h2>À confirmer avant tout devis</h2>
+<div class="cols">
+<div><h3>Incohérences relevées</h3>
+<ol class="todo">
+<li><b>Nombre de globes</b> : 40 annoncés le 16/12, contre Ø300 × 35 + Ø400 × 25 = 60 sur les croquis du 15/12. Non tranché.</li>
+<li><b>« Hauteur totale 100 mm, dont 25 mm »</b> : la phrase est incomplète. Je ne sais pas à quoi correspondent les 25 mm. Pour info, la hauteur calculée de la coupelle au-dessus de l’ouverture est de 31 mm (Ø300) et 22,4 mm (Ø400).</li>
+<li><b>Tige 80 à 100 mm</b> : s’agit-il de la partie visible au-dessus de la coupelle, ou de la longueur totale ? J’ai dessiné 90 mm visibles.</li>
+<li><b>Coupelle Ø200 et ouverture jusqu’à 185</b> : il ne reste alors que 7,5 mm d’appui sur le verre. Si certaines ouvertures dépassent 185, il faudra une coupelle plus grande.</li>
+<li><b>Photos et croquis du 15/12</b> : ils n’étaient pas joints. Les dessins reposent uniquement sur les cotes écrites dans le prompt.</li>
+</ol></div>
+<div><h3>Mesures à prendre</h3>
+<ol class="todo" id="todo"></ol></div>
+</div>
+</div></section>
+
+<section id="methode"><div class="w">
+<h2>Méthode de calcul pour le jour où le cahier revient</h2>
+<div class="cols">
+<div>
+<p>Pour chaque globe du cahier (diamètre D, ouverture A) :</p>
+<ol>
+<li>Rayon du globe <code>R = D / 2</code>. Rayon de bombage intérieur de la coupelle <code>Rc = R</code>.</li>
+<li>Hauteur de la coupelle (flèche) pour Ø200 : <code>f = Rc − √(Rc² − 100²)</code>, soit 38,2 mm pour Ø300 et 26,8 mm pour Ø400.</li>
+<li>Appui sur le verre : <code>100 − A/2</code> doit rester ≥ 7 mm (à valider).</li>
+<li>Course de vis nécessaire : <code>A/2 − 82,5</code>, entre 2,5 et 10 mm pour 170 à 185.</li>
+<li>Si une ouverture tombe hors de 170 à 185, il faut revoir soit le disque (Ø165), soit la longueur des vis.</li>
+</ol>
+</div>
+<div>
+<h3>Calculateur</h3>
+<p><label>Globe <select id="cD" style="font:inherit;min-height:44px"><option>300</option><option>400</option></select></label>
+<label>Ouverture <input id="cA" type="number" value="180" min="120" max="230" step="0.5" style="font:inherit;font-size:16px;width:6em;min-height:44px"> mm</label></p>
+<div id="calc" class="fit"></div>
+</div>
+</div>
+</div></section>
+
+<footer><div class="w">Fichiers sources : <code>montage-globes/</code> (géométrie paramétrée, planches SVG, STL des pièces à fabriquer). Préparé par Claude le 16/12/2026. Avant-projet : à valider par Max avant tout devis.</div></footer>
+
+<script>/*GEOMETRY*/</script>
+<script>/*DRAWINGS*/</script>
+<script>
+{
+const f1=x=>(Math.round(x*10)/10).toLocaleString('fr-FR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// barres de jour
+const rows=[['Ø300 + coupelle 300',300,150],['Ø400 + coupelle 400',400,200],['Ø300 + coupelle 400',300,200],['Ø400 + coupelle 300',400,150],['Ø300 + coupelle R175',300,175],['Ø400 + coupelle R175',400,175]];
+const gaps=rows.map(r=>{const o=[170,180,185].map(A=>{const f=G.fit(r[1],A,r[2]);return Math.max(f.gapEdge,f.gapRim)});return{n:r[0],g:o}});
+document.getElementById('gapbars').innerHTML='<p class="small">Ouverture 170 / 180 / 185 mm, échelle jusqu’à 4 mm</p>'+gaps.map(r=>`<div class="bars"><div class="bar"><span>${r.n}</span><span style="display:grid;gap:2px">${r.g.map(v=>`<i class="${v>.05?'r':''}" style="width:${Math.max(.6,v/4*100)}%"></i>`).join('')}</span><span>${r.g.map(f1).join(' / ')}</span></div></div>`).join('');
+// planches
+const groups={};for(const s of D.allSheets())(groups[s.group]=groups[s.group]||[]).push(s);
+const names={'ensemble-300':'Ensemble Ø300 + coupelle 300','ensemble-400':'Ensemble Ø400 + coupelle 400','croise-300-c400':'Croisée : globe Ø300 + coupelle 400','croise-400-c300':'Croisée : globe Ø400 + coupelle 300','coupelle-300':'Coupelle Ø300 (à fabriquer)','coupelle-400':'Coupelle Ø400 (à fabriquer)','disque':'Disque à 4 vis griffes (à fabriquer)','visserie':'Visserie M5 et M10','douille':'Tube douille E27','tige':'Tige M10 creuse','anneau':'Anneau de suspension','rosace':'Rosace plafond'};
+const all=[];
+document.getElementById('sheets').innerHTML=Object.keys(groups).map(g=>`<h3 style="margin-top:22px">${g}</h3><div class="sheets">${groups[g].map(s=>{all.push(s);return`<details class="sheet" ${s.group!=='Pièces du commerce'?'open':''}><summary>${names[s.key]}</summary>${s.svg}<div class="dl"><button data-k="${s.key}">Copier SVG</button><span class="small" id="m-${s.key}" aria-live="polite"></span></div></details>`}).join('')}</div>`).join('');
+document.getElementById('sheets').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const s=all.find(x=>x.key===b.dataset.k);const m=document.getElementById('m-'+s.key);navigator.clipboard.writeText(s.svg).then(()=>m.textContent='Copié',()=>m.textContent='Copie refusée par le navigateur')});
+// tableau pièces
+const P=G.P;
+const parts=[
+['Coupelle bombée','Couvre l’ouverture, pose sur le verre, finition visible','Laiton CuZn37, 1,0 mm [P]','Ø200 [C] ; bombage R150 (Ø300) / R200 (Ø400) [=] ; trou Ø10,5 [P]','Brossée, vernis optionnel','1','fab'],
+['Disque à 4 vis griffes','Porte le globe : 4 vis en appui sur la tranche de l’ouverture','Laiton CuZn37, 2,0 mm [P]','Ø165 [C] ; trou central M10 [C] ; 4 pattes 14×11 [P]','Brossé','1','fab'],
+['Vis griffes + écrous M5','Serrage réglable de 2,5 à 10 mm','Laiton','M5×20 tête moletée Ø12 [P]','Naturel','4 + 4','buy'],
+['Tube douille E27','Porte l’ampoule','Laiton','Ø40 [C] ; longueur [?]','Brossé','1','buy'],
+['Tige M10 creuse','Relie l’anneau au disque, passe le câble','Laiton','M10 [C] ; 80–100 [C] ; alésage Ø6 [P]','Brossée','1','buy'],
+['Écrous M10','Serrent le disque et la coupelle sur la tige','Laiton','s17 × 8 [P]','Brossés','2','buy'],
+['Anneau de suspension','Accroche au câble ou à la chaîne','Laiton','Ø [?] (dessiné 35)','Brossé','1','buy'],
+['Rosace sphérique','Cache la fixation au plafond','Laiton','Ø et hauteur [?]','Brossée','1','buy']];
+document.getElementById('ptab').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]==='fab'?'<span class="chip mk">Sur mesure</span>':'<span class="chip by">Existante</span>'}</td></tr>`).join('');
+const todo=[
+['Cahier des ouvertures','diamètre et ouverture de chaque globe numéroté ; répartition réelle entre Ø300 et Ø400'],
+['Flèche de la coupelle d’origine','posez une règle sur le bord et mesurez la hauteur au centre, pour en déduire le rayon de bombage'],
+['Épaisseurs','mesurez au pied à coulisse la coupelle et le disque d’origine ; décidez entre 1 et 2 mm pour le disque'],
+['Disque d’origine','pattes relevées ou abaissées ? diamètre et pas des vis, position de la tête (dessus ou dessous), bout des vis'],
+['Profil de l’ouverture du verre','col droit, lèvre ou simple coupe ? épaisseur du verre au bord'],
+['Poids des globes','pesez un globe de chaque taille, pour dimensionner le disque et les vis'],
+['M10 et E27','filetage de la tige (M10×1 pas fin luminaire ?), modèle de douille, longueur du tube douille'],
+['Câble et passe-câble','section et type de câble, presse-étoupe ou serre-câble dans la tige'],
+['Rosace','diamètre, hauteur, fixation au plafond (patte, vis, crochet)'],
+['Tige et anneau','longueur de tige (visible ou totale), diamètre de l’anneau et de son fil'],
+['Tolérances','plage d’ouvertures admise par le disque (aujourd’hui 170 à 185) et jour toléré sous la coupelle']];
+document.getElementById('todo').innerHTML=todo.map(t=>`<li><b>${t[0]}</b> : ${t[1]}</li>`).join('');
+// calculateur
+const cD=document.getElementById('cD'),cA=document.getElementById('cA'),calc=document.getElementById('calc');
+function runCalc(){const Dg=+cD.value,A=+cA.value;if(!(A>0&&A<Dg)){calc.textContent='Ouverture hors limites';return}const f=G.fit(Dg,A,Dg/2),reach=G.screwReach(A),ov=100-A/2;
+calc.innerHTML=`<p><span class="big">${f1(f.apexOut)} mm</span> hauteur de la coupelle au-dessus de l’ouverture</p><p>Flèche coupelle Ø200 : <b style="display:inline;font-size:inherit">${f1(f.fleche)} mm</b> · Appui sur verre : ${f1(ov)} mm${ov<7?' <span class="chip mk">trop court</span>':''} · Course de vis : ${f1(reach)} mm${reach<0||reach>10?' <span class="chip mk">hors plage du disque</span>':''}</p>`}
+cD.addEventListener('change',runCalc);cA.addEventListener('input',runCalc);runCalc();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+{
+const box=document.getElementById('view'),msg=document.getElementById('vmsg'),hud=document.getElementById('hud');
+const f1=x=>(Math.round(x*10)/10).toLocaleString('fr-FR');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.toneMapping=THREE.ACESFilmicToneMapping;
+box.prepend(renderer.domElement);msg.remove();
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x20231f);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,1,6000);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xfff4e0,0x303028,0.6));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(300,500,400);scene.add(dl);
+// texture brossée
+const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.fillStyle='#808080';cx.fillRect(0,0,256,256);
+for(let i=0;i<1400;i++){const y=Math.random()*256,g=100+Math.random()*80|0;cx.strokeStyle=`rgba(${g},${g},${g},.35)`;cx.beginPath();cx.moveTo(0,y);cx.lineTo(256,y+Math.random()*2-1);cx.stroke()}
+const brushed=new THREE.CanvasTexture(cv);brushed.wrapS=brushed.wrapT=THREE.RepeatWrapping;brushed.repeat.set(1,6);
+const M={
+ brass:new THREE.MeshStandardMaterial({color:0xc9a25a,metalness:1,roughness:.38,roughnessMap:brushed,side:THREE.DoubleSide}),
+ brass2:new THREE.MeshStandardMaterial({color:0xb89040,metalness:1,roughness:.3,side:THREE.DoubleSide}),
+ glass:new THREE.MeshPhysicalMaterial({color:0xe8f1ee,metalness:0,roughness:.08,transmission:.92,thickness:4,ior:1.5,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false}),
+ cable:new THREE.MeshStandardMaterial({color:0x222222,roughness:.6})};
+const gapMat=new THREE.MeshBasicMaterial({color:0xff4a35});
+const configs=[{n:'Ø300 + coupelle 300',D:300,R:150},{n:'Ø400 + coupelle 400',D:400,R:200},{n:'Croisée : Ø300 + coupelle 400',D:300,R:200},{n:'Croisée : Ø400 + coupelle 300',D:400,R:150},{n:'Option : coupelle R175',D:400,R:175,alt:300}];
+let cur=0,group=null,glassOn=true,rosOn=false,spin=false;
+function build(){
+ if(group){scene.remove(group);group.traverse(o=>o.geometry&&o.geometry.dispose())}
+ const c=configs[cur],asm=G.assembly(c.D,c.R);group=new THREE.Group();
+ for(const p of asm.parts){
+  let m;
+  if(p.kind==='lathe'){if((p.id==='rosace'||p.id==='cable')&&!rosOn)continue;m=new THREE.Mesh(new THREE.LatheGeometry(p.pts.map(q=>new THREE.Vector2(q[0],q[1])),p.id==='globe'?96:72),M[p.mat]);if(p.id==='globe'){m.visible=glassOn;m.renderOrder=2}}
+  else if(p.kind==='box'){m=new THREE.Mesh(new THREE.BoxGeometry(p.r1-p.r0,p.z1-p.z0,p.w),M.brass);m.position.set((p.r0+p.r1)/2,(p.z0+p.z1)/2,0)}
+  else if(p.kind==='rod'||p.kind==='hex'){const L=p.r1-p.r0;m=new THREE.Mesh(p.kind==='hex'?new THREE.CylinderGeometry(p.s/Math.sqrt(3),p.s/Math.sqrt(3),L,6):new THREE.CylinderGeometry(p.d/2,p.d/2,L,p.knurl?24:16),M.brass2);m.rotation.z=Math.PI/2;m.position.set((p.r0+p.r1)/2,p.z,0)}
+  else if(p.kind==='nut'){m=new THREE.Mesh(new THREE.CylinderGeometry(p.s/Math.sqrt(3),p.s/Math.sqrt(3),p.z1-p.z0,6),M.brass2);m.position.y=(p.z0+p.z1)/2}
+  else if(p.kind==='torus'){m=new THREE.Mesh(new THREE.TorusGeometry(p.R,p.r,16,48),M.brass);m.position.y=p.z}
+  if(p.ang!==undefined){const g=new THREE.Group();g.add(m);g.rotation.y=-p.ang;group.add(g)}else group.add(m);
+ }
+ const f=asm.ft,gap=Math.max(f.gapRim,f.gapEdge);
+ if(gap>0.05){const r=f.gapRim>f.gapEdge?100:asm.g.a,z=f.zc+Math.sqrt(c.R*c.R-r*r)-gap/2;const ring=new THREE.Mesh(new THREE.TorusGeometry(r,1.2,8,96),gapMat);ring.rotation.x=Math.PI/2;ring.position.y=z;group.add(ring)}
+ scene.add(group);
+ const other=c.alt?G.fit(300,180,c.R):null;
+ hud.textContent=c.n+(gap>0.05?` · jour ${f1(gap)} mm (anneau rouge)`:' · aucun jour');
+ document.getElementById('fitbox').innerHTML=`<p><span class="big">${gap>0.05?f1(gap)+' mm':'0 mm'}</span>jour maximal entre coupelle et verre${other?` sur le Ø400 (Ø300 : ${f1(Math.max(other.gapRim,other.gapEdge))} mm)`:''}</p>
+ <p>Coupelle bombée R${f1(c.R)}, flèche ${f1(f.fleche)} mm · sommet à ${f1(f.apexOut)} mm au-dessus de l’ouverture · contact sur le verre au rayon ${f1(f.contactR)} mm${f.contactR>99?' (bord de la coupelle)':f.contactR<asm.g.a+0.5?' (bord de l’ouverture)':''}.</p>`;
+ document.querySelectorAll('#cfg button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+ return asm;
+}
+let asm;
+function frame(kind){const R=configs[cur].D/2,tz=(asm.g.bottom+asm.zTigeTop+40)/2,dist=(asm.zTigeTop+40-asm.g.bottom)*2.3;ctl.target.set(0,tz,0);
+ const v={face:[0,0,1],side:[1,0,0],top:[0,1,0.0001],iso:[.75,.45,.9]}[kind];const n=new THREE.Vector3(...v).normalize();cam.position.copy(ctl.target).addScaledVector(n,dist);cam.up.set(0,1,0);ctl.update()}
+document.getElementById('cfg').innerHTML=configs.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+document.getElementById('cfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;asm=build();frame('iso')});
+const tog=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v)})};
+tog('spin',v=>spin=v);tog('glassT',v=>{glassOn=v;asm=build()});tog('rosT',v=>{rosOn=v;asm=build()});
+['Face','Side','Top','Iso'].forEach(k=>document.getElementById('v'+k).addEventListener('click',()=>frame(k.toLowerCase())));
+function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(box);
+asm=build();size();frame('iso');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setAnimationLoop(()=>{if(spin&&!still&&group)group.rotation.y+=0.006;ctl.update();renderer.render(scene,cam)});
+}
+</script>
+<script>setTimeout(()=>{const m=document.getElementById('vmsg');if(m)m.textContent='La vue 3D n’a pas pu se charger (pas de connexion vers cdn.jsdelivr.net). Les planches et le reste de la page fonctionnent.'},8000)</script>
+</body>
+</html>
