@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relevé du montage original</title>
+<meta name="claude:search" content="Fiche de relevé à remplir pour un montage de suspension en laiton : un croquis coté par pièce (tambour, coupelle, tige, vis, écrous, douille, anneau, rosace, filin, globe) avec une lettre par cote et un champ en millimètres en face. Les valeurs s'enregistrent à la saisie et un résumé se copie en un clic. Ressemble à un carnet de relevé d'atelier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--card:light-dark(#f4f5f7,#1d2029);--ink:light-dark(#1b2230,#e8eaf0);--mute:light-dark(#5b6476,#9aa3b5);--line:light-dark(#1b2230,#cfd5e2);--brass:light-dark(#a8741a,#e3b04b);--ok:light-dark(#1f7a4d,#5fd39a);--field:light-dark(#ffffff,#11131a);--bd:light-dark(#c9ced8,#394050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brass);color:#16120a;padding:28px 16px 22px}
+header div,main,nav div{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:70ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;align-items:center}
+nav a{flex:none;color:var(--ink);text-decoration:none;font:600 14px 'Archivo Narrow',sans-serif;padding:8px 10px;border-radius:6px}
+nav a:hover{background:var(--card)}
+#etat{flex:none;margin-left:auto;font:600 14px 'Archivo Narrow',sans-serif;color:var(--mute);padding-left:12px}
+main{padding:20px 16px 60px}
+.aide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 24px}
+.aide p{margin:0;background:var(--card);padding:12px 14px;border-radius:8px;font-size:15px}
+.aide b{color:var(--brass)}
+#barre{height:10px;background:var(--card);border-radius:5px;overflow:hidden;margin:6px 0 24px}
+#barre i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+section{border-top:3px solid var(--ink);padding:18px 0 28px;scroll-margin-top:60px}
+section h2{font-size:28px;line-height:1.1;margin:0 0 4px}
+section .en{color:var(--mute);font-size:14px;margin:0 0 6px}
+section .desc{margin:0 0 14px;max-width:75ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.vues{display:grid;gap:12px}
+figure{margin:0;background:var(--card);border-radius:8px;padding:8px}
+figcaption{font:600 13px 'Archivo Narrow',sans-serif;color:var(--mute);padding:0 4px 4px}
+svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+svg .p{fill:none;stroke:var(--line);stroke-width:2}
+svg .f{fill:var(--brass);fill-opacity:.25;stroke:var(--line);stroke-width:2}
+svg .h{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+svg .ax{stroke:var(--mute);stroke-width:1;stroke-dasharray:8 3 2 3;fill:none}
+svg .d{stroke:var(--brass);stroke-width:1.2;fill:none}
+svg .e{stroke:var(--mute);stroke-width:.8;stroke-dasharray:3 3;fill:none}
+svg .g{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
+svg .b{fill:var(--brass)}
+svg .bt{fill:#fff;font:700 12px 'Archivo Narrow',sans-serif;text-anchor:middle;dominant-baseline:central}
+svg .t{fill:var(--mute);font:500 11px 'Archivo Narrow',sans-serif}
+svg .b.ok{fill:var(--ok)}
+.champs{display:grid;gap:6px}
+.c{display:grid;grid-template-columns:30px minmax(0,1fr) 110px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd)}
+.c .l{width:28px;height:28px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-items:center;font:700 14px 'Archivo Narrow',sans-serif}
+.c.ok .l{background:var(--ok)}
+.c label{font-size:15px;line-height:1.25}
+.c label small{display:block;color:var(--mute);font-size:13px}
+.c .in{position:relative}
+.c input{width:100%;font:16px Archivo,sans-serif;padding:9px 30px 9px 8px;min-height:44px;border:1px solid var(--bd);border-radius:6px;background:var(--field);color:var(--ink)}
+.c input.txt{padding-right:8px}
+.c .u{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px;pointer-events:none}
+.c input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.c input::placeholder,textarea::placeholder{color:var(--mute);opacity:.75}
+.c.wide{grid-template-columns:30px minmax(0,1fr)}
+.c.wide .in{grid-column:2}
+textarea{width:100%;min-height:64px;font:16px Archivo,sans-serif;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--field);color:var(--ink);margin-top:8px}
+.note{font:600 14px 'Archivo Narrow',sans-serif;color:var(--mute);margin-top:10px;display:block}
+#fin{background:var(--ink);color:var(--bg);border-radius:10px;padding:20px;margin-top:20px}
+#fin h2{margin:0 0 8px;font-size:26px}
+#fin p{margin:0 0 12px;max-width:70ch}
+button{font:600 16px Archivo,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--brass);color:#16120a;cursor:pointer}
+#resume{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;background:var(--bg);color:var(--ink);padding:12px;border-radius:8px;max-height:320px;overflow:auto;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Relevé du montage original</h1>
+<p>Une fiche par pièce, avec une lettre pour chaque cote dont j'ai besoin. Monsieur mesure, tape la valeur dans le champ en face de la lettre, et c'est enregistré. Bambino relit tout de son côté et met le dossier à jour.</p>
+</div></header>
+<nav><div id="nav"><span id="etat">Connexion…</span></div></nav>
+<main>
+<div class="aide">
+<p><b>En gris dans le champ</b> : mon estimation d'après les photos. Si elle est juste, retapez-la quand même : un champ vide reste « à mesurer ».</p>
+<p><b>Tout en mm</b>, au pied à coulisse si possible. Pour un filetage, écrivez ce que vous lisez (M10×1, M4, 1/8"…). Pas sûr ? Mettez « ≈ 12 ».</p>
+<p><b>La lettre devient verte</b> sur le dessin quand la cote est remplie. La case « remarques » sert pour tout le reste : soudure, sertissage, matière, défaut.</p>
+</div>
+<div><b id="compte">0</b> cotes remplies sur <b id="total">0</b></div>
+<div id="barre"><i></i></div>
+<div id="pieces"></div>
+<div id="fin">
+<h2>Quand c'est fini</h2>
+<p>Rien à envoyer : je lis directement ce qui est enregistré ici. Dites-moi simplement « c'est rempli ». Si l'enregistrement ne marche pas chez vous, copiez le résumé et collez-le dans la conversation.</p>
+<button id="copier" type="button">Copier le résumé</button> <span id="copie"></span>
+<div id="resume"></div>
+</div>
+</main>
+<script>
+{
+// ---------- petits outils de dessin ----------
+const B=(x,y,k)=>`<g data-k="${k}"><circle class="b" cx="${x}" cy="${y}" r="10"/><text class="bt" x="${x}" y="${y}">${k}</text></g>`;
+const arr=(x1,y1,x2,y2)=>`<line class="d" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#a)" marker-end="url(#a)"/>`;
+// cote horizontale entre x1 et x2 à la hauteur y, lettre au milieu (ou décalée)
+const H=(x1,x2,y,k,bx)=>arr(x1,y,x2,y)+B(bx??(x1+x2)/2,y,k);
+const V=(y1,y2,x,k,by)=>arr(x,y1,x,y2)+B(x,by??(y1+y2)/2,k);
+const L=(x,y,bx,by,k)=>`<line class="d" x1="${x}" y1="${y}" x2="${bx}" y2="${by}"/><circle cx="${x}" cy="${y}" r="2.5" class="b"/>`+B(bx,by,k);
+const E=(x1,y1,x2,y2)=>`<line class="e" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const T=(x,y,s,a='start')=>`<text class="t" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img"><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="currentColor" style="color:var(--brass)"/></marker></defs>${body}</svg>`;
+const holesRing=(cx,cy,R,n,r,start=0)=>Array.from({length:n},(_,i)=>{const a=start+i*2*Math.PI/n;return `<circle class="h" cx="${(cx+R*Math.cos(a)).toFixed(1)}" cy="${(cy+R*Math.sin(a)).toFixed(1)}" r="${r}"/>`}).join('');
+
+// ---------- les pièces ----------
+const P=[
+{id:'tambour',nom:'Tambour et lèvre bombée',en:'Drum with domed lip',desc:"Une seule pièce emboutie et repoussée. La lèvre pose sur le haut du globe, le tambour descend dans l'ouverture, les vis sortent horizontalement de la paroi.",
+vues:[['Coupe de face',svg(340,210,
+ `<path class="ax" d="M170 10V200"/>
+ <path class="f" d="M30 78Q60 50 108 50H232Q280 50 310 78L306 81Q278 56 232 56H114V150H226V56H232V156H108V56Q62 56 34 81Z"/>
+ <rect class="f" x="114" y="98" width="16" height="10"/><path class="p" d="M114 103H70"/><rect class="f" x="130" y="95" width="9" height="16"/>
+ <path class="p" d="M156 150V156M184 150V156" style="stroke:var(--bg);stroke-width:3"/>
+ ${E(108,156,108,184)}${E(232,156,232,184)}${H(108,232,180,'A')}
+ ${E(30,78,30,22)}${E(310,78,310,22)}${H(30,310,24,'D',250)}
+ ${E(108,50,108,36)}${H(30,108,38,'E',70)}
+ ${E(232,50,330,50)}${E(232,156,330,156)}${V(50,156,322,'B')}
+ ${E(14,78,30,78)}${E(14,50,108,50)}${V(50,78,16,'F')}
+ ${E(139,103,214,103)}${V(56,103,206,'G',80)}
+ ${L(232,120,268,120,'C')}
+ ${L(170,153,170,135,'M')}
+ ${T(74,98,'vis')}`)],
+ ['Vue de dessous (fond)',svg(340,230,
+ `<circle class="f" cx="170" cy="115" r="100"/><circle class="h" cx="170" cy="115" r="7"/>
+ ${holesRing(170,115,62,12,6)}
+ <circle class="ax" cx="170" cy="115" r="62"/><path class="ax" d="M60 115H280M170 5V225"/>
+ ${L(232,115,300,40,'K')}${L(170,115,300,200,'M')}
+ ${arr(108,115,232,115).replace('x1="108"','x1="108"')}${B(130,115,'L')}
+ ${T(14,20,'compter les trous :')}${B(110,16,'J')}`)],
+ ['Vue de dessus : position des vis',svg(340,200,
+ `<circle class="p" cx="170" cy="100" r="88"/><circle class="f" cx="170" cy="100" r="58"/>
+ ${[0,1,2,3].map(i=>{const a=Math.PI/4+i*Math.PI/2,x=170+58*Math.cos(a),y=100+58*Math.sin(a);return `<circle class="h" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`}).join('')}
+ ${L(211,141,290,175,'I')}${T(14,20,'nombre de vis :')}${B(100,16,'H')}${T(14,190,'(4 dessinées, à vérifier)')}`)]],
+f:[['A','Ø extérieur du tambour','Drum outer Ø',''],['B','Hauteur du tambour, sous la lèvre jusqu\'au fond','Drum height','≈ 25'],['C','Épaisseur de la tôle','Sheet thickness','≈ 1'],['D','Ø extérieur de la lèvre','Lip outer Ø',''],['E','Largeur de la lèvre, du tambour au bord','Lip width',''],['F','Retombée de la lèvre : de son point le plus haut à son bord, en vertical','Lip drop',''],['G','Axe des vis sous le haut du tambour','Screw axis below top',''],['H','Nombre de vis','Number of screws','≈ 4','n'],['I','Ø des trous de vis dans la paroi','Screw hole Ø',''],['J','Nombre de trous d\'aération dans le fond','Vent holes count','','n'],['K','Ø des trous d\'aération','Vent hole Ø',''],['L','Ø du cercle des trous d\'aération (centre à centre)','Vent circle Ø',''],['M','Ø du trou central','Central hole Ø','≈ 10.5'],['N','Rayon de bombage de la lèvre, si vous l\'avez (gabarit)','Lip radius','']]},
+
+{id:'inserts',nom:'Inserts taraudés',en:'Threaded inserts',desc:"Les petits canons fixés dans la paroi, où se vissent les vis moletées.",
+vues:[['Insert, de côté et de face',svg(340,150,
+ `<rect class="f" x="60" y="50" width="80" height="44"/><path class="ax" d="M40 72H160"/><path class="g" d="M60 64H140M60 80H140"/>
+ ${E(60,94,60,128)}${E(140,94,140,128)}${H(60,140,122,'B')}${E(140,50,180,50)}${E(140,94,180,94)}${V(50,94,174,'A')}
+ <circle class="f" cx="260" cy="72" r="30"/><circle class="h" cx="260" cy="72" r="12"/>${L(268,63,310,22,'C')}${T(230,130,'face')}`)]],
+f:[['A','Ø extérieur','Outer Ø','≈ 8'],['B','Longueur','Length','≈ 5'],['C','Filetage intérieur','Inner thread','M4','t'],['D','Comment est-il fixé : serti, soudé, vissé ?','Fixing','','t']]},
+
+{id:'vis',nom:'Vis moletée',en:'Knurled thumb screw',desc:"Une des vis qui serrent le verre, tête dans le tambour.",
+vues:[['Vis, de côté',svg(340,140,
+ `<rect class="f" x="40" y="40" width="44" height="50" rx="3"/><path class="p" d="M48 40V90M56 40V90M64 40V90M72 40V90" style="stroke-width:.8"/>
+ <rect class="f" x="84" y="56" width="190" height="18"/><path class="g" d="M84 60H274" style="stroke-width:.8"/>
+ ${E(84,74,84,124)}${E(274,74,274,124)}${H(84,274,118,'B')}${E(40,90,40,124)}${H(40,84,104,'D')}
+ ${E(40,40,20,40)}${E(40,90,20,90)}${V(40,90,20,'C')}${L(220,65,250,26,'A')}`)]],
+f:[['A','Filetage','Thread','M4','t'],['B','Longueur sous tête','Length under head',''],['C','Ø de la tête','Head Ø','≈ 7'],['D','Hauteur de la tête','Head height','≈ 7'],['E','Bout : plat, pointu, embout ?','Tip','','t']]},
+
+{id:'coupelle',nom:'Coupelle',en:'Bottom dome',desc:"Le dôme qui ferme le globe par en dessous, enfilé sur la tige.",
+vues:[['Coupe de face',svg(340,170,
+ `<path class="ax" d="M170 10V160"/><path class="f" d="M40 50Q170 150 300 50L300 56Q170 156 40 56Z"/>
+ <path class="p" d="M165 100V110M175 100V110" style="stroke:var(--card);stroke-width:4"/>
+ ${E(40,50,40,20)}${E(300,50,300,20)}${H(40,300,24,'A')}
+ ${E(300,53,326,53)}${E(176,103,326,103)}${V(53,103,320,'B')}${L(270,72,300,110,'C')}${L(170,104,210,140,'D')}`)],
+ ['Vue de dessous',svg(340,220,
+ `<circle class="f" cx="170" cy="110" r="100"/><circle class="h" cx="170" cy="110" r="5"/>${holesRing(170,110,48,6,9,-Math.PI/2)}
+ <circle class="ax" cx="170" cy="110" r="48"/>${L(170,62,250,22,'F')}${arr(122,110,218,110)}${B(150,110,'G')}${T(14,20,'compter les trous :')}${B(110,16,'E')}`)]],
+f:[['A','Ø extérieur','Outer Ø',''],['B','Hauteur du dôme (flèche)','Dome height',''],['C','Épaisseur','Thickness','≈ 1'],['D','Ø du trou central','Central hole Ø','≈ 8.5'],['E','Nombre de trous d\'aération','Vent holes count','6','n'],['F','Ø des trous','Vent hole Ø','≈ 12'],['G','Ø du cercle des trous (centre à centre)','Vent circle Ø','≈ 90'],['H','Le bord : droit, roulé, rabattu ?','Rim','','t']]},
+
+{id:'tige',nom:'Tige creuse',en:'Hollow rod',desc:"Filetée en haut pour le tambour, plus fine en bas où glisse la coupelle. Le fil passe dedans.",
+vues:[['Tige, de côté',svg(340,150,
+ `<path class="ax" d="M20 70H320"/><rect class="f" x="40" y="58" width="120" height="24"/><path class="g" d="M40 62H160M40 78H160" style="stroke-width:.8"/>
+ <rect class="f" x="160" y="62" width="130" height="16"/><path class="e" d="M40 66H290M40 74H290"/>
+ ${E(40,82,40,136)}${E(290,78,290,136)}${H(40,290,130,'A')}${E(160,82,160,112)}${H(40,160,106,'C')}${H(160,290,106,'E')}
+ ${E(40,58,22,58)}${E(40,82,22,82)}${V(58,82,22,'B',40)}${E(290,62,316,62)}${E(290,78,316,78)}${V(62,78,316,'D',40)}
+ ${L(240,70,250,24,'F')}${L(100,60,110,24,'G')}${T(30,20,'côté tambour')}${T(310,20,'côté coupelle','end')}`)]],
+f:[['A','Longueur totale','Total length',''],['B','Ø de la partie filetée','Threaded Ø','≈ 10'],['G','Filetage (pas)','Thread','M10×1','t'],['C','Longueur filetée','Threaded length',''],['D','Ø de la partie fine','Thin part Ø','≈ 8'],['E','Longueur de la partie fine','Thin part length',''],['F','Ø intérieur (passage du fil)','Bore Ø',''],['H','Le bas de la tige : fileté ? sur quelle longueur ?','Bottom end','','t']]},
+
+{id:'molete',nom:'Écrou moleté',en:'Knurled nut',desc:"L'écrou rond à face conique qui tient la coupelle en bas.",
+vues:[['Écrou, de côté et de face',svg(340,140,
+ `<path class="f" d="M50 40H150V90L130 104H70L50 90Z"/>${E(50,40,50,16)}${E(150,40,150,16)}${H(50,150,20,'A')}
+ ${E(150,40,180,40)}${E(130,104,180,104)}${V(40,104,174,'B')}<circle class="f" cx="260" cy="72" r="44"/><circle class="h" cx="260" cy="72" r="14"/>${L(268,62,320,20,'C')}`)]],
+f:[['A','Ø extérieur','Outer Ø','≈ 18'],['B','Hauteur totale','Height','≈ 9'],['C','Filetage','Thread','','t']]},
+
+{id:'ecrous',nom:'Écrous six pans',en:'Hex nuts',desc:"Les deux écrous qui serrent le fond du tambour, un dessus, un dessous.",
+vues:[['Écrou, de face et de côté',svg(340,140,
+ `<path class="f" d="M90 30L127 51V93L90 114L53 93V51Z"/><circle class="h" cx="90" cy="72" r="16"/>${E(127,51,160,51)}${E(127,93,160,93)}${V(51,93,154,'A')}
+ <rect class="f" x="220" y="30" width="34" height="84"/>${E(220,114,220,132)}${E(254,114,254,132)}${H(220,254,128,'B',290)}${L(90,72,40,20,'C')}`)]],
+f:[['A','Sur plats (clé de…)','Across flats','≈ 14'],['B','Épaisseur','Thickness','≈ 6'],['C','Filetage','Thread','','t']]},
+
+{id:'douille',nom:'Douille',en:'Lamp socket',desc:"La douille sous le tambour, et la pièce qui la relie à la tige.",
+vues:[['Douille, de côté',svg(340,170,
+ `<path class="ax" d="M170 10V160"/><rect class="f" x="154" y="20" width="32" height="26"/><rect class="f" x="130" y="46" width="80" height="110" rx="6"/>
+ ${E(130,156,130,166)}${E(210,156,210,166)}${H(130,210,162,'A')}${E(210,46,250,46)}${E(210,156,250,156)}${V(46,156,244,'B')}
+ ${E(186,20,290,20)}${E(186,46,290,46)}${V(20,46,284,'C')}${L(170,30,100,24,'D')}`)]],
+f:[['A','Ø de la douille','Socket Ø','≈ 40'],['B','Longueur de la douille','Socket length','≈ 75'],['C','Longueur du raccord fileté','Nipple length','≈ 15'],['D','Filetage du raccord','Nipple thread','','t'],['E','Culot : E27, E14 ? Marque, inscriptions ?','Base type, markings','','t']]},
+
+{id:'anneau',nom:'Anneau et noix',en:'Ring with nut',desc:"L'anneau d'accroche au filin. Les encoches sur la noix servent à l'équilibrage.",
+vues:[['Anneau, de face',svg(340,200,
+ `<circle class="p" cx="170" cy="80" r="56" style="stroke-width:10;stroke:var(--brass);stroke-opacity:.35"/><circle class="p" cx="170" cy="80" r="61"/><circle class="p" cx="170" cy="80" r="51"/>
+ <rect class="f" x="152" y="136" width="36" height="34" rx="6"/><path class="p" d="M160 136V144M170 136V144M180 136V144"/>
+ ${E(109,80,90,80)}${E(231,80,250,80)}${H(109,231,16,'A')}${E(109,80,109,16)}${E(231,80,231,16)}
+ ${L(226,80,290,60,'B')}${E(152,170,152,190)}${E(188,170,188,190)}${H(152,188,186,'C',120)}${E(188,136,230,136)}${E(188,170,230,170)}${V(136,170,224,'D')}${L(170,140,270,130,'E')}`)]],
+f:[['A','Ø extérieur de l\'anneau','Ring outer Ø','≈ 40'],['B','Ø du fil de l\'anneau','Ring wire Ø','≈ 4'],['C','Ø de la noix','Nut Ø','≈ 13'],['D','Hauteur de la noix','Nut height',''],['E','Nombre d\'encoches','Notches','','n'],['F','Filetage de la noix (sur la tige)','Nut thread','','t']]},
+
+{id:'rosace',nom:'Rosace, tube et collier',en:'Canopy, tube, collar',desc:"Au plafond. Le filin traverse la rosace et le tube ; le collier à vis pointeau le bloque.",
+vues:[['Rosace, coupe de face',svg(340,190,
+ `<path class="ax" d="M170 10V180"/><path class="f" d="M70 30H270L250 70H90Z"/><rect class="f" x="162" y="70" width="16" height="90"/><rect class="f" x="156" y="70" width="28" height="22"/>
+ <path class="p" d="M184 81H200"/>${E(70,30,70,14)}${E(270,30,270,14)}${H(70,270,18,'A')}${E(270,30,300,30)}${E(250,70,300,70)}${V(30,70,294,'B')}
+ ${E(90,70,90,88)}${E(250,70,250,88)}${H(90,250,84,'C',110)}${E(162,160,162,176)}${E(178,160,178,176)}${H(162,178,172,'D',130)}
+ ${E(178,160,240,160)}${V(70,160,234,'E',140)}${E(156,92,110,92)}${V(70,92,116,'G')}${L(200,81,260,110,'H')}${L(156,82,110,130,'F')}`)]],
+f:[['A','Ø de la rosace','Canopy Ø',''],['B','Hauteur de la rosace','Canopy height',''],['C','Ø de l\'ouverture (dessous)','Canopy opening Ø',''],['D','Ø du tube','Tube Ø','≈ 10'],['E','Longueur du tube','Tube length','≈ 60'],['F','Ø du collier','Collar Ø','≈ 16'],['G','Hauteur du collier','Collar height','≈ 14'],['H','Vis pointeau : filetage','Set screw thread','','t'],['I','Fixation au plafond (entraxe, crochet…)','Ceiling fixing','','t']]},
+
+{id:'filin',nom:'Filin et câble',en:'Wire rope and cable',desc:"Le filin qui porte, et le câble électrique qui le longe.",
+vues:[['Filin',svg(340,110,
+ `<path class="p" d="M20 40H260"/><path class="p" d="M260 40Q300 40 300 60Q300 80 270 80H240"/><path class="p" d="M20 76H220" style="stroke-width:5;stroke:var(--mute)"/>
+ ${L(120,40,120,14,'A')}${L(280,60,320,40,'B')}${L(90,76,90,100,'C')}`)]],
+f:[['A','Ø du filin','Wire Ø',''],['B','Comment il finit : boucle sertie, serre-câble ?','End fitting','','t'],['C','Câble électrique : Ø et section (2×0,75 ?)','Cable Ø, section','','t'],['D','Longueur totale d\'origine, plafond → anneau','Original length','']]},
+
+{id:'globe',nom:'Globe d\'origine',en:'Original globe',desc:"Le globe sur lequel ce montage était posé, pour caler la géométrie.",
+vues:[['Globe',svg(340,200,
+ `<circle class="p" cx="170" cy="110" r="84"/><path class="p" d="M128 37Q170 18 212 37" style="stroke:var(--bg);stroke-width:5"/>
+ ${E(128,37,128,14)}${E(212,37,212,14)}${H(128,212,18,'B')}${E(86,110,86,190)}${E(254,110,254,190)}${H(86,254,186,'A')}${L(212,38,270,50,'C')}`)]],
+f:[['A','Ø du globe','Globe Ø',''],['B','Ø de l\'ouverture (extérieur)','Opening Ø',''],['C','Épaisseur du verre au bord','Glass thickness at rim',''],['D','Numéro du globe dans le cahier, s\'il y est','Cahier number','','t']]}
+];
+
+// ---------- rendu ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=P.reduce((n,p)=>n+p.f.length,0);
+document.getElementById('total').textContent=total;
+document.getElementById('nav').insertAdjacentHTML('afterbegin',P.map(p=>`<a href="#${p.id}">${p.nom.split(/[ ,]/)[0]}</a>`).join(''));
+document.getElementById('pieces').innerHTML=P.map(p=>`<section id="${p.id}"><h2>${p.nom}</h2><p class="en">${p.en}</p><p class="desc">${p.desc}</p>
+<div class="grid"><div class="vues">${p.vues.map(([c,s])=>`<figure><figcaption>${c}</figcaption>${s}</figure>`).join('')}</div>
+<div class="champs">${p.f.map(([k,l,en,est,ty])=>{const id=`${p.id}-${k}`,txt=ty==='t';return `<div class="c${txt?' wide':''}" data-p="${p.id}" data-k="${k}"><span class="l">${k}</span><label for="${id}">${l}<small>${en}</small></label><div class="in"><input id="${id}" ${txt?'class="txt"':`inputmode="decimal"`} autocomplete="off" placeholder="${est?esc(est):(txt?'à noter':'?')}">${txt||ty==='n'?'':'<span class="u">mm</span>'}</div></div>`}).join('')}
+<label class="note" for="${p.id}-note">Remarques</label><textarea id="${p.id}-note" placeholder="Matière, soudure, défaut, photo à me renvoyer…"></textarea></div></div></section>`).join('');
+
+const etat=document.getElementById('etat');
+const inputs=[...document.querySelectorAll('section input, section textarea')];
+const vals={};P.forEach(p=>vals[p.id]={});
+function paint(){
+ let n=0;
+ document.querySelectorAll('.c').forEach(c=>{const v=(vals[c.dataset.p][c.dataset.k]||'').trim();c.classList.toggle('ok',!!v);if(v)n++;
+  document.querySelectorAll(`#${c.dataset.p} svg g[data-k="${c.dataset.k}"] circle`).forEach(e=>e.classList.toggle('ok',!!v))});
+ document.getElementById('compte').textContent=n;
+ document.querySelector('#barre i').style.width=(100*n/total)+'%';
+ document.getElementById('resume').textContent=resume();
+}
+function resume(){
+ const out=['RELEVÉ MONTAGE ORIGINAL'];
+ P.forEach(p=>{out.push('',p.nom.toUpperCase());p.f.forEach(([k,l,,,ty])=>{const v=(vals[p.id][k]||'').trim();out.push(`${k}  ${l} : ${v?v+(ty?'':' mm'):'—'}`)});const no=(vals[p.id].note||'').trim();if(no)out.push('Remarques : '+no)});
+ return out.join('\n');
+}
+const keyOf=el=>{const i=el.id.indexOf('-');return [el.id.slice(0,i),el.id.slice(i+1)==='note'?'note':el.id.slice(i+1)]};
+function fill(pid,data){
+ vals[pid]={...data};
+ inputs.forEach(el=>{const [p,k]=keyOf(el);if(p!==pid||el===document.activeElement||dirty.has(pid))return;el.value=data[k]??''});
+ paint();
+}
+// ---------- stockage ----------
+let db=null;const dirty=new Set(),busy=new Set(),timers={};
+const LS='releve-original-v1';
+function local(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch{return {}}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(vals))}catch{}}
+async function push(pid){
+ if(!db){saveLocal();dirty.delete(pid);etat.textContent='Enregistré sur cet appareil';return}
+ if(busy.has(pid)){timers[pid]=setTimeout(()=>push(pid),400);return}
+ busy.add(pid);dirty.delete(pid);etat.textContent='Enregistrement…';
+ try{await db.doc('releve/'+pid).set({...vals[pid],piece:pid,maj:new Date().toISOString()});etat.textContent='Enregistré ✓'}
+ catch(e){dirty.add(pid);etat.textContent="Pas enregistré : copiez le résumé en bas";saveLocal()}
+ finally{busy.delete(pid)}
+}
+inputs.forEach(el=>el.addEventListener('input',()=>{const [p,k]=keyOf(el);vals[p][k]=el.value;dirty.add(p);paint();clearTimeout(timers[p]);timers[p]=setTimeout(()=>push(p),700)}));
+paint();
+
+const loadT=setTimeout(()=>{if(!db)etat.textContent='Hors ligne : saisie gardée sur cet appareil'},10000);
+(async()=>{
+ const d=await (window.claude?.use?.('db')??null);
+ if(!d){clearTimeout(loadT);const l=local();P.forEach(p=>l[p.id]&&fill(p.id,l[p.id]));etat.textContent='Enregistrement sur cet appareil seulement';return}
+ db=d;etat.textContent='Chargement…';
+ const tt=setTimeout(()=>{etat.textContent='Chargement lent… vos saisies seront enregistrées'},10000);
+ db.collection('releve').onSnapshot(snap=>{clearTimeout(tt);clearTimeout(loadT);
+  snap.docs.forEach(s=>{const x0=s.data()||{},id=x0.piece??s.id??s.ref?.id;if(vals[id]&&!dirty.has(id)){const x={...x0};delete x.maj;delete x.piece;fill(id,x)}});
+  if(!busy.size&&!dirty.size)etat.textContent='À jour ✓'},
+  err=>{clearTimeout(tt);etat.textContent='Lecture impossible : copiez le résumé en bas'});
+})();
+
+document.getElementById('copier').addEventListener('click',async()=>{const m=document.getElementById('copie');try{await navigator.clipboard.writeText(resume());m.textContent='Copié ✓'}catch{m.textContent='Copie refusée : sélectionnez le texte ci-dessous'}});
+}
+</script>
+</body>
+</html>
