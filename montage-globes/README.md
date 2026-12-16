@@ -2,7 +2,7 @@
 
 Dossier pour Max. **Avant-projet : rien ne part en devis sans validation de Max.**
 
-Version 5, d'après les pièces originales (cotes estimées sur photo, marquées [O], à mesurer) et les précisions de Max,
+Version 6, d’après les pièces originales, les précisions de Max et son relevé de l’original (cotes marquées [M]),
 recalculée d'après le cahier des globes (transcription du 16/12, à valider) : 48 globes lus, XLIX et L vides.
 
 Principe : un tambour à lèvre, embouti et repoussé d'une seule pièce, entre dans l'ouverture du globe, et sa lèvre bombée Ø230
@@ -11,11 +11,11 @@ Une coupelle brossée Ø240 à 7 trous se pose sur la lèvre, serrée par un éc
 Suspension : anneau à noix vissé sur la tige, filin jusqu'au crochet du plafond, rosace avec tube et bague de serrage.
 
 À fabriquer : 3 tambours à lèvre (Ø155/R170 × 15, Ø155/R205 × 25, Ø110/R170 × 8), 2 coupelles (R171 et R206), 1 tige.
-Vis : M4×55 dans le Ø155, M4×35 dans le Ø110.
+Vis : M4×55 dans le Ø155, M4×35 dans le Ø110. Tige M12 sur 70 puis Ø9, 160 de long.
 
 - `index.html` : la page complète (l'original, tableau globe par globe, vue 3D, bombages, 15 planches, pièces et quantités, points à confirmer, calculateur). La vue 3D charge three.js depuis cdn.jsdelivr.net.
 - `globes.js` : le cahier transcrit (à corriger ici si une lecture est fausse, puis `node build.cjs`).
 - `dessins/*.svg` : planches techniques (face, côté en coupe, dessus), FR + EN.
 - `stl/` : les 3 tambours à lèvre et les 2 coupelles.
-- `geometry.js` : cotes et statuts ([C] Max/croquis/cahier, [O] vu sur l'original, [P] proposition, [?] inconnu, [=] calculé).
+- `geometry.js` : cotes et statuts ([M] mesuré sur l'original, [C] Max/croquis/cahier, [O] estimé sur photo, [P] proposition, [?] inconnu, [=] calculé).
 - `drawings.js`, `page.src.html`, `build.cjs` : sources.
