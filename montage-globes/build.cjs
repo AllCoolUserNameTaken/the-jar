@@ -22,11 +22,17 @@ function stl(name, tris) { const L = ['solid ' + name]; for (const t of tris) { 
   L.push(` facet normal ${n.join(' ')}`, '  outer loop', ...t.map(p => `   vertex ${p.map(x => x.toFixed(4)).join(' ')}`), '  endloop', ' endfacet'); }
   L.push('endsolid ' + name); return L.join('\n'); }
 fs.mkdirSync(path.join(here, 'stl'), { recursive: true });
-for (const R of [175, 210]) { const a = G.assembly(2 * R, R, 170); const cp = a.parts.find(p => p.id === 'coupelle');
-  fs.writeFileSync(path.join(here, 'stl', 'coupelle-R' + R + '.stl'), stl('coupelle_R' + R, latheTris(cp.pts, 180))); }
-for (const [dD, A] of [[155, 170], [110, 120]]) { const a = G.assembly(350, 175, A, 4, dD); let tris = [];
-  for (const p of a.parts) { if (p.id !== 'disque') continue;
+function rodTris(p, n) { const t = [], c = Math.cos(p.ang), s = Math.sin(p.ang), r = p.d / 2;
+  const P = (x, a) => { const y = r * Math.cos(a), z = p.z + r * Math.sin(a); return [x * c - y * s, x * s + y * c, z]; };
+  for (let i = 0; i < n; i++) { const a0 = i / n * 2 * Math.PI, a1 = (i + 1) / n * 2 * Math.PI;
+    t.push([P(p.r0, a0), P(p.r1, a0), P(p.r1, a1)], [P(p.r0, a0), P(p.r1, a1), P(p.r0, a1)]); } return t; }
+fs.rmSync(path.join(here, 'stl'), { recursive: true, force: true });
+fs.mkdirSync(path.join(here, 'stl'), { recursive: true });
+for (const [dD, R, A] of [[155, 175, 170], [155, 210, 176], [110, 175, 120]]) { const a = G.assembly(2 * R, R, A, 4, dD); let tris = [];
+  for (const p of a.parts) { if (p.id !== 'tambour') continue;
     if (p.kind === 'lathe') tris = tris.concat(latheTris(p.pts, 180));
-    else if (p.kind === 'box') tris = tris.concat(boxTris(p.r0, p.r1, -p.w / 2, p.w / 2, p.z0, p.z1, p.ang)); }
-  fs.writeFileSync(path.join(here, 'stl', 'tambour-' + dD + '.stl'), stl('tambour_' + dD, tris)); }
+    else if (p.kind === 'rod') tris = tris.concat(rodTris(p, 24)); }
+  fs.writeFileSync(path.join(here, 'stl', 'tambour-' + dD + '-R' + R + '.stl'), stl('tambour_' + dD + '_R' + R, tris)); }
+for (const R of [175, 210]) { const a = G.assembly(2 * R, R, 170); const dm = a.parts.find(p => p.id === 'dome');
+  fs.writeFileSync(path.join(here, 'stl', 'dome-R' + R + '.stl'), stl('dome_R' + R, latheTris(dm.pts, 180))); }
 console.log('ok', (html.length / 1024).toFixed(0) + ' Ko');
