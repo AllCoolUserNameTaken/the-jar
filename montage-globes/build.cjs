@@ -6,6 +6,7 @@ html = html.replace('/*GEOMETRY*/', () => fs.readFileSync(path.join(here, 'geome
            .replace('/*GLOBES*/', () => fs.readFileSync(path.join(here, 'globes.js'), 'utf8'))
            .replace('/*DRAWINGS*/', () => fs.readFileSync(path.join(here, 'drawings.js'), 'utf8'));
 fs.writeFileSync(path.join(here, 'index.html'), html);
+fs.rmSync(path.join(here, 'dessins'), { recursive: true, force: true });
 fs.mkdirSync(path.join(here, 'dessins'), { recursive: true });
 for (const s of D.allSheets()) fs.writeFileSync(path.join(here, 'dessins', s.key + '.svg'), s.svg);
 // STL
@@ -28,11 +29,11 @@ function rodTris(p, n) { const t = [], c = Math.cos(p.ang), s = Math.sin(p.ang),
     t.push([P(p.r0, a0), P(p.r1, a0), P(p.r1, a1)], [P(p.r0, a0), P(p.r1, a1), P(p.r0, a1)]); } return t; }
 fs.rmSync(path.join(here, 'stl'), { recursive: true, force: true });
 fs.mkdirSync(path.join(here, 'stl'), { recursive: true });
-for (const [dD, R, A] of [[155, 175, 170], [155, 210, 176], [110, 175, 120]]) { const a = G.assembly(2 * R, R, A, 4, dD); let tris = [];
+for (const [dD, R, A] of [[155, 170, 170], [155, 205, 176], [110, 170, 120]]) { const a = G.assembly(2 * R, R, A, 4, dD); let tris = [];
   for (const p of a.parts) { if (p.id !== 'tambour') continue;
     if (p.kind === 'lathe') tris = tris.concat(latheTris(p.pts, 180));
     else if (p.kind === 'rod') tris = tris.concat(rodTris(p, 24)); }
   fs.writeFileSync(path.join(here, 'stl', 'tambour-' + dD + '-R' + R + '.stl'), stl('tambour_' + dD + '_R' + R, tris)); }
-for (const R of [175, 210]) { const a = G.assembly(2 * R, R, 170); const dm = a.parts.find(p => p.id === 'dome');
-  fs.writeFileSync(path.join(here, 'stl', 'dome-R' + R + '.stl'), stl('dome_R' + R, latheTris(dm.pts, 180))); }
+for (const R of [170, 205]) { const a = G.assembly(2 * R, R, 170); const dm = a.parts.find(p => p.id === 'dome');
+  fs.writeFileSync(path.join(here, 'stl', 'coupelle-R' + (R + 1) + '.stl'), stl('coupelle_R' + (R + 1), latheTris(dm.pts, 180))); }
 console.log('ok', (html.length / 1024).toFixed(0) + ' Ko');

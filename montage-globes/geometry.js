@@ -14,24 +14,28 @@
   const P = {
     glassT: { v: 4, s: 'Q' },                        // épaisseur du verre
     opening: { v: 170, min: 113, max: 185, s: 'C' },  // ouverture du globe
-    // Jupe : collerette bombée brasée sur le haut du tambour, elle pose sur l'épaule du verre (la « coupelle Ø200 » des croquis)
-    jupe: { D: { v: 200, s: 'C' }, t: { v: 1.0, s: 'O' } },
+    // Lèvre : retour bombé embouti/repoussé d'une pièce avec le tambour, posé sur le dessus du globe.
+    // Ø230 : recouvre le verre d'au moins 20 mm au-delà de l'ouverture la plus grande (185) — demande de Max.
+    jupe: { D: { v: 230, s: 'P' }, t: { v: 1.0, s: 'O' }, over: { v: 20, s: 'C' } },
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 1.0, s: 'O' }, hole: { v: 10.5, s: 'P' },
-              vent: { n: 24, nSmall: 16, rk: 0.8, d: 6, s: 'O' },
+              vent: { n: 12, nSmall: 12, rk: 0.68, d: 8, s: 'P' },
               insert: { d: 8, L: 5, s: 'O' }, nScrews: { v: 4, s: 'O' } },
-    // Vis de serrage : vis moletées, tête à l'intérieur du tambour, radiales, à 90°
-    vis: { d: { v: 4, s: 'O' }, L: { v: 35, s: 'P' }, Lsmall: { v: 35, s: 'P' }, head: { v: 7, s: 'O' }, headH: { v: 7, s: 'O' },
-           z: { v: -14, s: 'P' } },                    // axe des vis sous le haut du tambour
-    // Dôme : coupelle bombée brossée à 7 trous, posée sur la jupe, serrée par l'écrou moleté
-    dome: { D: { v: 200, s: 'O' }, t: { v: 1.0, s: 'P' }, hole: { v: 10.5, s: 'P' }, vent: { n: 6, r: 40, d: 12, s: 'O' } },
+    // Vis de serrage : vis moletées horizontales, tête à l'intérieur du tambour, à 90°.
+    // Axe des vis sous le haut du tambour : plus bas = le bout des vis passe plus loin sous le bord du verre.
+    vis: { d: { v: 4, s: 'O' }, L: { v: 55, s: 'C' }, Lsmall: { v: 35, s: 'P' }, head: { v: 7, s: 'O' }, headH: { v: 7, s: 'O' },
+           z: { v: -18, s: 'P' }, zSmall: { v: -14, s: 'P' } },
+    // Dôme (coupelle) : bombé brossé, trou central + 6 trous d'aération, posé sur la lèvre, serré par l'écrou moleté
+    dome: { D: { v: 240, s: 'P' }, t: { v: 1.0, s: 'P' }, hole: { v: 8.5, s: 'P' }, vent: { n: 6, r: 45, d: 12, s: 'O' } },
     molete: { D: { v: 18, s: 'O' }, H: { v: 9, s: 'O' } },          // écrou rond moleté à face conique
     ecrou: { s: { v: 14, s: 'O' }, h: { v: 6, s: 'O' } },            // écrous six pans M10×1 sous et sur le fond
-    nipple: { v: 15, s: 'O' },                                       // filetage qui dépasse sous le tambour pour la douille
-    douille: { D: { v: 40, s: 'C' }, L: { v: 75, s: 'C' } },         // douille E27 métal + cache
-    tige: { d: { v: 10, s: 'C' }, show: { v: 140, s: 'Q' } },        // tube fileté creux ; longueur réelle = hauteur sous plafond
+    nipple: { v: 15, s: 'O' },                                       // filetage sous le tambour pour la douille
+    douille: { D: { v: 40, s: 'C' }, L: { v: 75, s: 'C' } },         // douille E27 métal
+    // Tige creuse sur mesure : partie basse filetée (fixée au tambour), partie haute plus fine où glisse le dôme
+    tige: { d: { v: 10, s: 'O' }, dThin: { v: 8, s: 'O' }, Lthick: { v: 32, s: 'P' }, top: { v: 6, s: 'P' } },
     anneau: { D: { v: 40, s: 'O' }, w: { v: 4, s: 'O' }, olive: { v: 13, s: 'O' } },
-    rosace: { D: { v: 110, s: 'O' }, open: { v: 90, s: 'O' }, collar: { d: 16, L: 14, s: 'O' } }
+    filin: { show: { v: 120, s: 'Q' } },                              // longueur réelle au choix du client
+    rosace: { D: { v: 110, s: 'Q' }, open: { v: 90, s: 'Q' }, tube: { d: 10, L: 60, s: 'O' }, collar: { d: 16, L: 14, s: 'O' } }
   };
 
   const sq = x => Math.sqrt(Math.max(0, x));
@@ -57,7 +61,8 @@
     return {
       Rc, zc, contactR: cr, gapEdge: gap(g.a), gapRim: gap(rr),
       apexIn: zc + Rc + tJ, apexOut: zc + Rc + tJ + tD,          // dessous et dessus du dôme au centre
-      fleche: Rc - sq(Rc * Rc - rr * rr), overlap: rr - g.a
+      fleche: Rc - sq(Rc * Rc - rr * rr), overlap: rr - g.a,
+      gapDome: (() => { const r = P.dome.D.v / 2; return zc + sq((Rc + tJ) ** 2 - r * r) - (g.center + sq(g.R * g.R - r * r)); })()
     };
   }
 
@@ -91,8 +96,9 @@
   function innerR(g, z) { const Ri = g.R - g.tw, h = z - g.center; return sq(Ri * Ri - h * h); }
 
   function drumFor(A) { return A < 140 ? P.disque.Dsmall.v : P.disque.D.v; }
-  function cupFor(Dg) { return Dg < 380 ? 175 : 210; }
+  function cupFor(Dg) { return Dg < 380 ? 170 : 205; }
   function screwL(dD) { return dD < 140 ? P.vis.Lsmall.v : P.vis.L.v; }
+  function screwZ(dD) { return dD < 140 ? P.vis.zSmall.v : P.vis.z.v; }
   function ventN(dD) { return dD < 140 ? P.disque.vent.nSmall : P.disque.vent.n; }
 
   /* Pièces positionnées pour un montage (globe Dg, jupe de rayon Rc, ouverture A, nS vis, tambour dD) */
@@ -100,7 +106,7 @@
     A = A || P.opening.v; nS = nS || P.disque.nScrews.v; dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
     const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc);
     const dq = P.disque, v = P.vis, VL = screwL(dD), rD = dD / 2, t = dq.t.v, ins = dq.insert;
-    const dj = drumJupeProfile(ft, dD), zT = dj.zTop, zB = dj.zB, zS = zT + v.z.v;
+    const dj = drumJupeProfile(ft, dD), zT = dj.zTop, zB = dj.zB, zS = zT + screwZ(dD);
     const parts = [];
     parts.push({ id: 'globe', kind: 'lathe', mat: 'glass', pts: globeProfile(g) });
     parts.push({ id: 'tambour', kind: 'lathe', mat: 'brass', pts: dj.pts });
@@ -123,36 +129,38 @@
     parts.push({ id: 'ecrou', kind: 'nut', mat: 'brass2', s: e.s.v, z0: zNb, z1: zB });
     const zDl = zNb - 2;
     parts.push({ id: 'douille', kind: 'lathe', mat: 'socket', pts: [[0, zDl], [dl.D.v / 2 - 1, zDl], [dl.D.v / 2, zDl - 2], [dl.D.v / 2, zDl - dl.L.v], [dl.D.v / 2 - 1, zDl - dl.L.v], [dl.D.v / 2 - 1, zDl - 3], [0, zDl - 3]] });
-    const mo = P.molete, zMo = ft.apexOut, tg = P.tige;
-    const zTb = zB - P.nipple.v, zTt = zMo + mo.H.v + tg.show.v;
-    parts.push({ id: 'tige', kind: 'lathe', mat: 'brass2', pts: [[3, zTb], [tg.d.v / 2, zTb], [tg.d.v / 2, zTt], [3, zTt]] });
-    parts.push({ id: 'molete', kind: 'lathe', mat: 'brass2', knurl: true, pts: [[tg.d.v / 2, zMo], [mo.D.v / 2 - 3, zMo], [mo.D.v / 2, zMo + 3], [mo.D.v / 2, zMo + mo.H.v], [tg.d.v / 2, zMo + mo.H.v]] });
-    // anneau à olive taraudée vissée en haut de la tige, logé dans la rosace
-    const an = P.anneau, ol = an.olive.v, Rm = (an.D.v - an.w.v) / 2, zOl = zTt - 6;
-    const olp = []; for (let i = 0; i <= 12; i++) { const f = Math.PI * i / 12; olp.push([Math.max(tg.d.v / 2 - 1, (ol / 2) * Math.sin(f)), zOl + ol / 2 - (ol / 2) * Math.cos(f)]); }
-    parts.push({ id: 'anneau', kind: 'lathe', mat: 'brass', pts: [[tg.d.v / 2 - 1, zOl]].concat(olp).concat([[tg.d.v / 2 - 1, zOl + ol]]) });
-    const zA = zOl + ol - 1 + Rm;
+    const mo = P.molete, zMo = ft.apexOut, tg = P.tige, rT = tg.d.v / 2, rt = tg.dThin.v / 2;
+    const zTb = zB - P.nipple.v, zSh = zB + t + tg.Lthick.v, zTt = zMo + mo.H.v + tg.top.v;
+    parts.push({ id: 'tige', kind: 'lathe', mat: 'brass2', pts: [[3.5, zTb], [rT, zTb], [rT, zSh], [rt, zSh + 1], [rt, zTt], [3, zTt]] });
+    parts.push({ id: 'molete', kind: 'lathe', mat: 'brass2', knurl: true, pts: [[rt, zMo], [mo.D.v / 2 - 3, zMo], [mo.D.v / 2, zMo + 3], [mo.D.v / 2, zMo + mo.H.v], [rt, zMo + mo.H.v]] });
+    // anneau à noix taraudée vissée en haut de la tige ; crans de réglage en haut de l'anneau
+    const an = P.anneau, ol = an.olive.v, Rm = (an.D.v - an.w.v) / 2, zOl = zTt - tg.top.v;
+    const olp = []; for (let i = 0; i <= 12; i++) { const f = Math.PI * i / 12; olp.push([Math.max(2.5, (ol / 2) * Math.sin(f)), zOl + ol / 2 - (ol / 2) * Math.cos(f)]); }
+    parts.push({ id: 'anneau', kind: 'lathe', mat: 'brass', pts: [[2.5, zOl]].concat(olp).concat([[2.5, zOl + ol]]) });
+    const zA = zOl + ol - 1 + Rm, zAt = zA + Rm + an.w.v / 2;
     parts.push({ id: 'anneau', kind: 'torus', mat: 'brass', R: Rm, r: an.w.v / 2, z: zA });
-    // rosace : boule ouverte en haut, bague à vis de pression sur la tige
-    const ro = P.rosace, Rr = ro.D.v / 2, hOpen = sq(Rr * Rr - (ro.open.v / 2) ** 2), zRtop = zA + Rm + an.w.v + 4, zRc = zRtop - hOpen;
-    const rp = []; const fTop = Math.asin((ro.open.v / 2) / Rr);
-    for (let i = 0; i <= 30; i++) { const f = Math.PI - (Math.PI - fTop) * i / 30; rp.push([Math.max(tg.d.v / 2 + 1, Rr * Math.sin(f)), zRc + Rr * Math.cos(f)]); }
-    const rpi = rp.slice().reverse().map(p => [Math.max(tg.d.v / 2 + 1, p[0] - 0.8), p[1] + (p[1] < zRc ? 0.8 : 0)]);
+    // filin (longueur au choix du client, représenté raccourci) puis rosace : boule ouverte au plafond, tube et bague de serrage
+    const ro = P.rosace, Rr = ro.D.v / 2, tu = ro.tube, co = ro.collar, zTu0 = zAt + P.filin.show.v, zCb = zTu0 + tu.L - 10;
+    parts.push({ id: 'filin', kind: 'lathe', mat: 'cable', pts: [[0, zAt - an.w.v / 2], [1.2, zAt - an.w.v / 2], [1.2, zTu0 + 5], [0, zTu0 + 5]] });
+    const hOpen = sq(Rr * Rr - (ro.open.v / 2) ** 2), zRc = zCb + Rr, zRtop = zRc + hOpen, fTop = Math.asin((ro.open.v / 2) / Rr);
+    const rp = []; for (let i = 0; i <= 30; i++) { const f = Math.PI - (Math.PI - fTop) * i / 30; rp.push([Math.max(tu.d / 2, Rr * Math.sin(f)), zRc + Rr * Math.cos(f)]); }
+    const rpi = rp.slice().reverse().map(p => [Math.max(tu.d / 2, p[0] - 0.8), p[1] + (p[1] < zRc ? 0.8 : 0)]);
     parts.push({ id: 'rosace', kind: 'lathe', mat: 'brass', pts: rp.concat(rpi) });
-    const co = ro.collar, zCb = zRc - Rr;
-    parts.push({ id: 'rosace', kind: 'lathe', mat: 'brass', pts: [[tg.d.v / 2 + 0.5, zCb - co.L], [co.d / 2, zCb - co.L], [co.d / 2, zCb + 2], [tg.d.v / 2 + 0.5, zCb + 2]] });
+    parts.push({ id: 'rosace', kind: 'lathe', mat: 'brass2', pts: [[3, zTu0], [tu.d / 2, zTu0], [tu.d / 2, zCb + 12], [3, zCb + 12]] });
+    parts.push({ id: 'rosace', kind: 'lathe', mat: 'brass', pts: [[tu.d / 2, zCb - co.L], [co.d / 2, zCb - co.L], [co.d / 2, zCb + 1], [tu.d / 2, zCb + 1]] });
     parts.push({ id: 'rosace', kind: 'rod', mat: 'brass2', ang: Math.PI / 2, r0: co.d / 2 - 1, r1: co.d / 2 + 3, d: 4, z: zCb - co.L / 2 });
+    const zRosaceBot = zTu0;
     return { g, ft, parts, tip, dD, VL, zS, zDrumTop: zT, zDrumBot: zB, zTop: zRtop, zBottom: Math.min(g.bottom, zDl - dl.L.v),
-             zTigeTop: zTt, zTigeBot: zTb, zRosaceBot: zCb - co.L, zDouilleBot: zDl - dl.L.v };
+             zTigeTop: zTt, zTigeBot: zTb, zShoulder: zSh, zRingTop: zAt, zRosaceBot, zDouilleBot: zDl - dl.L.v };
   }
 
   /* Course de vis nécessaire : du tambour au verre, à la hauteur des vis */
   function screwReach(Dg, A, dD, Rc) {
     dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
     const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
-    return innerR(g, zT + P.vis.z.v) - dD / 2;
+    return innerR(g, zT + screwZ(dD)) - dD / 2;
   }
 
-  const G = { S, P, globe, fit, innerR, drumFor, cupFor, screwL, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
+  const G = { S, P, globe, fit, innerR, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(this);
