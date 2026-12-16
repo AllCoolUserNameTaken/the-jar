@@ -26,6 +26,6 @@ for (const Dg of [300, 400]) { const a = G.assembly(Dg, Dg / 2); const cp = a.pa
 { const a = G.assembly(300, 150); let tris = [];
   for (const p of a.parts) { if (p.id !== 'disque') continue;
     if (p.kind === 'lathe') tris = tris.concat(latheTris(p.pts, 180));
-    else tris = tris.concat(boxTris(p.r0, p.r1, -p.w / 2, p.w / 2, p.z0, p.z1, p.ang)); }
-  fs.writeFileSync(path.join(here, 'stl', 'disque-griffes.stl'), stl('disque', tris)); }
+    else if (p.kind === 'box') tris = tris.concat(boxTris(p.r0, p.r1, -p.w / 2, p.w / 2, p.z0, p.z1, p.ang)); }
+  fs.writeFileSync(path.join(here, 'stl', 'tambour-griffes.stl'), stl('disque', tris)); }
 console.log('ok', (html.length / 1024).toFixed(0) + ' Ko');

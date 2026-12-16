@@ -61,16 +61,16 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <header><div class="w">
 <h1>Montage laiton pour globes Murano Ø300 / Ø400</h1>
 <p>Avant-projet paramétré du 16/12/2026, pour Max. Les cotes définitives attendent le cahier des ouvertures (rappel du vendredi 18/12). <b>Rien ne part en devis Alibaba sans la validation de Max.</b></p>
-<span class="tag">Avant-projet, ne pas fabriquer</span><span class="tag">Photos et croquis du 15/12 non reçus</span><span class="tag">Cotes en mm</span>
+<span class="tag">Avant-projet, ne pas fabriquer</span><span class="tag">D’après les croquis du 15/12 et la photo de référence</span><span class="tag">Cotes en mm</span>
 </div></header>
-<nav><div class="w"><a href="#modele">Modèle 3D</a><a href="#coupelle">Coupelle unique ?</a><a href="#dessins">Dessins</a><a href="#pieces">Pièces</a><a href="#confirmer">À confirmer</a><a href="#methode">Méthode</a></div></nav>
+<nav><div class="w"><a href="#modele">Modèle 3D</a><a href="#coupelle">Coupelle unique ?</a><a href="#dessins">Dessins</a><a href="#pieces">Pièces</a><a href="#systeme">Autre système ?</a><a href="#confirmer">À confirmer</a><a href="#methode">Méthode</a></div></nav>
 
 <section id="modele"><div class="w hero">
 <div>
 <div id="view"><div id="vmsg">Chargement de la vue 3D…</div><div id="hud"></div></div>
 <div class="btns" id="cfg" role="group" aria-label="Combinaison"></div>
 <div class="btns" role="group" aria-label="Vue">
-<button id="vFace">Face</button><button id="vSide">Côté</button><button id="vTop">Dessus</button><button id="vIso">3/4</button><button id="spin" aria-pressed="false">Rotation auto</button><button id="glassT" aria-pressed="true">Verre visible</button><button id="rosT" aria-pressed="false">Rosace</button>
+<button id="vFace">Face</button><button id="vSide">Côté</button><button id="vTop">Dessus</button><button id="vIso">3/4</button><button id="spin" aria-pressed="false">Rotation auto</button><button id="glassT" aria-pressed="true">Verre visible</button><button id="rosT" aria-pressed="false">Rosace</button><button id="v3" aria-pressed="false">3 vis à 120°</button>
 </div>
 <p class="small">Glisser pour faire pivoter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer. Ouverture de calcul Ø180 (croquis : 170 à 185).</p>
 </div>
@@ -83,12 +83,12 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 
 <section id="coupelle"><div class="w">
 <h2>Une coupelle commune laisse un jour de 2 à 4 mm sur l’un des deux globes</h2>
-<div class="verdict"><p><b>Recommandation : deux coupelles</b>, une bombée R150 pour le Ø300 et une bombée R200 pour le Ø400. Chacune épouse son globe sans aucun jour. Le disque à griffes, lui, peut rester <b>commun</b> aux deux tailles, car il dépend de l’ouverture et pas du diamètre du globe.</p>
+<div class="verdict"><p><b>Recommandation : deux coupelles</b>, une bombée R150 pour le Ø300 et une bombée R200 pour le Ø400. Chacune épouse son globe sans aucun jour. Le tambour à griffes, lui, peut rester <b>commun</b> aux deux tailles, car il dépend de l’ouverture et pas du diamètre du globe.</p>
 <p>Votre intuition se vérifie : la coupelle 400 sur le globe 300 se pose sur le bord de l’ouverture et son bord reste en l’air (effet chapeau plat). La coupelle 300 sur le globe 400 porte sur son seul bord et sa bosse se décolle du verre au centre (effet très bombé, 11 mm plus haut).</p>
 <p>Si un seul outil de repoussage est vraiment voulu, une coupelle intermédiaire R175 divise le jour par deux (environ 1 à 2,4 mm). C’est à vous de juger sur la vue 3D si c’est acceptable.</p></div>
 <h3>Jour maximal entre coupelle Ø200 et verre (mm, calculé)</h3>
 <div id="gapbars"></div>
-<p class="small">Calcul sur sphères parfaites. Un globe soufflé à la main n’est pas parfaitement sphérique : un jour de 1 à 2 mm peut exister même avec la coupelle assortie. Le rayon de bombage de l’original reste à mesurer (flèche, voir « À confirmer »).</p>
+<p class="small">Sur la photo de référence, les deux luminaires semblent avoir une coupelle de même diamètre : impossible de voir si le bombage diffère. À vérifier sur votre montage d’origine, c’est l’argument le plus solide pour ou contre la coupelle unique. Calcul sur sphères parfaites. Un globe soufflé à la main n’est pas parfaitement sphérique : un jour de 1 à 2 mm peut exister même avec la coupelle assortie. Le rayon de bombage de l’original reste à mesurer (flèche, voir « À confirmer »).</p>
 </div></section>
 
 <section id="dessins"><div class="w">
@@ -98,16 +98,28 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 </div></section>
 
 <section id="pieces"><div class="w">
-<h2>Deux pièces à fabriquer, le reste se trouve dans le commerce</h2>
+<h2>Deux pièces à fabriquer, la coupelle et le tambour ; le reste se trouve dans le commerce</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Pièce</th><th>Fonction</th><th>Matière et épaisseur</th><th>Cotes connues</th><th>Finition</th><th>Qté / montage</th><th>Origine</th></tr></thead><tbody id="ptab"></tbody></table></div>
 <div class="cols" style="margin-top:26px">
 <div><h3>Épaisseurs retenues, et pourquoi</h3>
 <p><b>Coupelle : 1,0 mm, comme votre base.</b> Elle ne porte pas le globe : elle couvre l’ouverture et pose sur le verre. 1 mm de laiton se repousse bien à Ø200 et reste assez souple pour ne pas casser le verre. On peut descendre à 0,8 mm si le métallier le préfère, mais le brossage marque davantage une tôle fine.</p>
-<p><b>Disque : 2,0 mm, plus épais que votre base.</b> Dans ce montage, c’est lui qui porte tout le poids du globe, par la tige au centre et les 4 vis au bord. La rigidité d’une tôle augmente avec le cube de son épaisseur, donc 2 mm est environ 8 fois plus rigide que 1 mm. À 1 mm, les pattes plieraient au serrage des vis et le disque fléchirait au centre. Le poids des globes est inconnu : il faut en peser un de chaque taille.</p></div>
-<div><h3>Le disque à 4 vis que je propose</h3>
-<p>Je garde le principe de l’original : un disque Ø165 avec 4 vis latérales. Comme je n’ai pas vu les photos, le détail suivant est une proposition à comparer avec la pièce d’origine :</p>
-<p>4 pattes pliées vers le haut à 90°, chacune avec un écrou M5 brasé. Des vis M5×20 à tête moletée se serrent à la main depuis le dessus, avant de poser la coupelle. Leur bout plat vient appuyer sur la tranche de l’ouverture. Le disque Ø165 passe dans toutes les ouvertures de 170 à 185 mm, et la course des vis va de 2,5 à 10 mm.</p></div>
+<p><b>Tambour : 1,5 mm.</b> C’est lui qui porte tout le poids du globe, par la tige au centre et les vis au bord. Sa forme de boîte (fond plus paroi de 25 mm) le rend déjà rigide, donc 2 mm n’est pas nécessaire. Mais à 1 mm, la paroi se déformerait au serrage des vis, et un taraudage M5 n’y tiendrait pas. D’où 1,5 mm, avec des bossages taraudés brasés à l’intérieur, comme les petits carrés de vos croquis. Si le métallier tient au 1 mm, il faut des bossages plus larges qui répartissent l’effort. À réévaluer après avoir pesé un globe de chaque taille.</p></div>
+<div><h3>Le tambour à 4 vis, comme l’original</h3>
+<p>Le tambour Ø165 × 25 est ouvert en haut, avec un fond percé de 12 trous d’aération et du trou central M10. Il entre dans toutes les ouvertures de 170 à 185 mm. Les vis se serrent de l’intérieur, avant de poser la coupelle. Elles traversent la paroi et viennent en appui sous l’épaule du verre, qui s’élargit en dessous de l’ouverture : le globe ne peut plus descendre.</p>
+<p>À 8 mm sous l’ouverture, la course nécessaire va de 6,7 à 16,2 mm selon le globe et l’ouverture. D’où des vis M5×30 à bout bombé (dimensions de l’original à mesurer).</p></div>
 </div>
+</div></section>
+
+<section id="systeme"><div class="w">
+<h2>Autre système de griffe : garder les vis, mais passer à 3</h2>
+<p>Vous acceptez une alternative si elle est plus simple à poser et moins chère. J’ai comparé quatre solutions pour des globes faits main, avec des ouvertures toutes différentes, sans joint sur le verre.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Système</th><th>Pose</th><th>S’adapte à 170–185</th><th>Risque pour le verre</th><th>Coût</th><th>Avis</th></tr></thead><tbody>
+<tr><td><b>Tambour, 4 vis (original)</b></td><td>4 vis à régler à la main</td><td>Oui, 6,7 à 16,2 mm de course</td><td>Faible si serré à la main</td><td>Référence</td><td>Éprouvé, élégant, invisible de l’extérieur</td></tr>
+<tr><td><b>Tambour, 3 vis à 120°</b></td><td>3 vis, et le centrage se fait tout seul</td><td>Oui, même course</td><td>Faible, 3 appuis toujours en contact</td><td>Un bossage et une vis de moins</td><td><span class="chip mk">Recommandé</span></td></tr>
+<tr><td>Lames ressort clipsées</td><td>On enfonce, ça clipse, sans outil</td><td>Mal : 10 mm d’écart, c’est trop pour un ressort</td><td>Moyen, effort non réglable</td><td>Outillage de pliage, laiton écroui ou bronze</td><td>Trop juste pour un Ø400 lourd</td></tr>
+<tr><td>Barrette de serrage sous l’épaule</td><td>Barre glissée en biais, serrée par l’écrou M10</td><td>Oui</td><td>Élevé : le verre est pincé en 2 points sans joint</td><td>Le moins cher</td><td>Déconseillé, à cause du refus de joint</td></tr>
+</tbody></table></div>
+<p><b>Pourquoi 3 vis ?</b> Un trépied ne boite jamais. Sur une ouverture un peu ovale, 3 vis touchent toujours le verre toutes les trois. Avec 4 vis, la quatrième est souvent soit lâche, soit en force. 3 vis, c’est aussi une pièce de moins à percer, braser et régler, sur 50 montages. Comme les vis sont cachées sous la coupelle, rien ne change à l’œil. Le bouton « 3 vis à 120° » de la vue 3D et la planche « Variante » vous la montrent. Si vous tenez à la fidélité à l’original, les 4 vis restent dessinées.</p>
 </div></section>
 
 <section id="confirmer"><div class="w">
@@ -116,10 +128,9 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <div><h3>Incohérences relevées</h3>
 <ol class="todo">
 <li><b>Nombre de globes</b> : 40 annoncés le 16/12, contre Ø300 × 35 + Ø400 × 25 = 60 sur les croquis du 15/12. Non tranché.</li>
-<li><b>« Hauteur totale 100 mm, dont 25 mm »</b> : la phrase est incomplète. Je ne sais pas à quoi correspondent les 25 mm. Pour info, la hauteur calculée de la coupelle au-dessus de l’ouverture est de 31 mm (Ø300) et 22,4 mm (Ø400).</li>
-<li><b>Tige 80 à 100 mm</b> : s’agit-il de la partie visible au-dessus de la coupelle, ou de la longueur totale ? J’ai dessiné 90 mm visibles.</li>
+<li><b>Liste des 40 globes</b> : toujours manquante (numéro, diamètre, ouverture). Ce sont les cotes définitives.</li>
 <li><b>Coupelle Ø200 et ouverture jusqu’à 185</b> : il ne reste alors que 7,5 mm d’appui sur le verre. Si certaines ouvertures dépassent 185, il faudra une coupelle plus grande.</li>
-<li><b>Photos et croquis du 15/12</b> : ils n’étaient pas joints. Les dessins reposent uniquement sur les cotes écrites dans le prompt.</li>
+<li><b>Lu sur les croquis, à confirmer</b> : le tambour fait 25 mm de haut et l’ensemble tambour + tube 100 mm, d’où un tube de 75 mm. L’anneau fait environ Ø50, et il y a 100 mm entre le sommet de l’anneau et la coupelle.</li>
 </ol></div>
 <div><h3>Mesures à prendre</h3>
 <ol class="todo" id="todo"></ol></div>
@@ -135,8 +146,8 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <li>Rayon du globe <code>R = D / 2</code>. Rayon de bombage intérieur de la coupelle <code>Rc = R</code>.</li>
 <li>Hauteur de la coupelle (flèche) pour Ø200 : <code>f = Rc − √(Rc² − 100²)</code>, soit 38,2 mm pour Ø300 et 26,8 mm pour Ø400.</li>
 <li>Appui sur le verre : <code>100 − A/2</code> doit rester ≥ 7 mm (à valider).</li>
-<li>Course de vis nécessaire : <code>A/2 − 82,5</code>, entre 2,5 et 10 mm pour 170 à 185.</li>
-<li>Si une ouverture tombe hors de 170 à 185, il faut revoir soit le disque (Ø165), soit la longueur des vis.</li>
+<li>Course de vis à 8 mm sous l’ouverture : <code>√((R−e)² − (√(R² − (A/2)²) − 8)²) − 82,5</code>, où e est l’épaisseur du verre (4 mm supposés). Elle va de 6,7 à 16,2 mm pour 170 à 185.</li>
+<li>Une ouverture sous 170 mm ne laisse plus passer le tambour Ø165. Au-delà de 185, la vis M5×30 arrive en bout de course.</li>
 </ol>
 </div>
 <div>
@@ -162,7 +173,7 @@ const gaps=rows.map(r=>{const o=[170,180,185].map(A=>{const f=G.fit(r[1],A,r[2])
 document.getElementById('gapbars').innerHTML='<p class="small">Ouverture 170 / 180 / 185 mm, échelle jusqu’à 4 mm</p>'+gaps.map(r=>`<div class="bars"><div class="bar"><span>${r.n}</span><span style="display:grid;gap:2px">${r.g.map(v=>`<i class="${v>.05?'r':''}" style="width:${Math.max(.6,v/4*100)}%"></i>`).join('')}</span><span>${r.g.map(f1).join(' / ')}</span></div></div>`).join('');
 // planches
 const groups={};for(const s of D.allSheets())(groups[s.group]=groups[s.group]||[]).push(s);
-const names={'ensemble-300':'Ensemble Ø300 + coupelle 300','ensemble-400':'Ensemble Ø400 + coupelle 400','croise-300-c400':'Croisée : globe Ø300 + coupelle 400','croise-400-c300':'Croisée : globe Ø400 + coupelle 300','coupelle-300':'Coupelle Ø300 (à fabriquer)','coupelle-400':'Coupelle Ø400 (à fabriquer)','disque':'Disque à 4 vis griffes (à fabriquer)','visserie':'Visserie M5 et M10','douille':'Tube douille E27','tige':'Tige M10 creuse','anneau':'Anneau de suspension','rosace':'Rosace plafond'};
+const names={'disque-3vis':'Tambour à 3 vis à 120° (variante)','ensemble-300':'Ensemble Ø300 + coupelle 300','ensemble-400':'Ensemble Ø400 + coupelle 400','croise-300-c400':'Croisée : globe Ø300 + coupelle 400','croise-400-c300':'Croisée : globe Ø400 + coupelle 300','coupelle-300':'Coupelle Ø300 (à fabriquer)','coupelle-400':'Coupelle Ø400 (à fabriquer)','disque':'Tambour à 4 vis griffes (à fabriquer)','visserie':'Visserie : vis M5×30 et écrous M10','douille':'Tube douille E27','tige':'Tige M10 creuse','anneau':'Anneau de suspension','rosace':'Rosace plafond'};
 const all=[];
 document.getElementById('sheets').innerHTML=Object.keys(groups).map(g=>`<h3 style="margin-top:22px">${g}</h3><div class="sheets">${groups[g].map(s=>{all.push(s);return`<details class="sheet" ${s.group!=='Pièces du commerce'?'open':''}><summary>${names[s.key]}</summary>${s.svg}<div class="dl"><button data-k="${s.key}">Copier SVG</button><span class="small" id="m-${s.key}" aria-live="polite"></span></div></details>`}).join('')}</div>`).join('');
 document.getElementById('sheets').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const s=all.find(x=>x.key===b.dataset.k);const m=document.getElementById('m-'+s.key);navigator.clipboard.writeText(s.svg).then(()=>m.textContent='Copié',()=>m.textContent='Copie refusée par le navigateur')});
@@ -170,31 +181,31 @@ document.getElementById('sheets').addEventListener('click',e=>{const b=e.target.
 const P=G.P;
 const parts=[
 ['Coupelle bombée','Couvre l’ouverture, pose sur le verre, finition visible','Laiton CuZn37, 1,0 mm [P]','Ø200 [C] ; bombage R150 (Ø300) / R200 (Ø400) [=] ; trou Ø10,5 [P]','Brossée, vernis optionnel','1','fab'],
-['Disque à 4 vis griffes','Porte le globe : 4 vis en appui sur la tranche de l’ouverture','Laiton CuZn37, 2,0 mm [P]','Ø165 [C] ; trou central M10 [C] ; 4 pattes 14×11 [P]','Brossé','1','fab'],
-['Vis griffes + écrous M5','Serrage réglable de 2,5 à 10 mm','Laiton','M5×20 tête moletée Ø12 [P]','Naturel','4 + 4','buy'],
-['Tube douille E27','Porte l’ampoule','Laiton','Ø40 [C] ; longueur [?]','Brossé','1','buy'],
-['Tige M10 creuse','Relie l’anneau au disque, passe le câble','Laiton','M10 [C] ; 80–100 [C] ; alésage Ø6 [P]','Brossée','1','buy'],
+['Tambour à 4 vis griffes','Porte le globe : vis serrées de l’intérieur, en appui sous l’épaule du verre','Laiton CuZn37, 1,5 mm [P]','Ø165 × 25 [C] ; trou M10 [C] ; 12 trous d’aération [?] ; 4 bossages M5 [P]','Brossé','1','fab'],
+['Vis griffes','Serrage réglable de 6,7 à 16,2 mm','Laiton','M5×30 tête moletée, bout bombé [P]','Naturel','4','buy'],
+['Tube douille E27','Porte l’ampoule','Laiton','Ø40 × 75 [C]','Brossé','1','buy'],
+['Tige M10 creuse','Relie l’anneau au tambour, passe le câble','Laiton','M10 [C] ; 50 visibles + traversée [C/=] ; alésage Ø6 [P]','Brossée','1','buy'],
 ['Écrous M10','Serrent le disque et la coupelle sur la tige','Laiton','s17 × 8 [P]','Brossés','2','buy'],
-['Anneau de suspension','Accroche au câble ou à la chaîne','Laiton','Ø [?] (dessiné 35)','Brossé','1','buy'],
-['Rosace sphérique','Cache la fixation au plafond','Laiton','Ø et hauteur [?]','Brossée','1','buy']];
+['Anneau de suspension','Accroche au câble ou à la chaîne','Laiton','Ø50 [C] ; fil [?]','Brossé','1','buy'],
+['Rosace sphérique','Cache la fixation au plafond (forme ovoïde sur la photo)','Laiton','Ø et hauteur [?]','Brossée','1','buy']];
 document.getElementById('ptab').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]==='fab'?'<span class="chip mk">Sur mesure</span>':'<span class="chip by">Existante</span>'}</td></tr>`).join('');
 const todo=[
 ['Cahier des ouvertures','diamètre et ouverture de chaque globe numéroté ; répartition réelle entre Ø300 et Ø400'],
 ['Flèche de la coupelle d’origine','posez une règle sur le bord et mesurez la hauteur au centre, pour en déduire le rayon de bombage'],
-['Épaisseurs','mesurez au pied à coulisse la coupelle et le disque d’origine ; décidez entre 1 et 2 mm pour le disque'],
-['Disque d’origine','pattes relevées ou abaissées ? diamètre et pas des vis, position de la tête (dessus ou dessous), bout des vis'],
-['Profil de l’ouverture du verre','col droit, lèvre ou simple coupe ? épaisseur du verre au bord'],
+['Épaisseurs','mesurez au pied à coulisse la coupelle et le tambour d’origine'],
+['Tambour d’origine','épaisseur de tôle, hauteur exacte des vis sous le bord, diamètre et longueur des vis, forme du bout, nombre et diamètre des trous d’aération'],
+['Verre sous l’ouverture','épaisseur du verre au bord, et forme de l’épaule où appuient les vis'],
 ['Poids des globes','pesez un globe de chaque taille, pour dimensionner le disque et les vis'],
 ['M10 et E27','filetage de la tige (M10×1 pas fin luminaire ?), modèle de douille, longueur du tube douille'],
 ['Câble et passe-câble','section et type de câble, presse-étoupe ou serre-câble dans la tige'],
 ['Rosace','diamètre, hauteur, fixation au plafond (patte, vis, crochet)'],
-['Tige et anneau','longueur de tige (visible ou totale), diamètre de l’anneau et de son fil'],
+['Tige et anneau','confirmer Ø50 de l’anneau et 100 mm au-dessus de la coupelle ; diamètre du fil de l’anneau'],
 ['Tolérances','plage d’ouvertures admise par le disque (aujourd’hui 170 à 185) et jour toléré sous la coupelle']];
 document.getElementById('todo').innerHTML=todo.map(t=>`<li><b>${t[0]}</b> : ${t[1]}</li>`).join('');
 // calculateur
 const cD=document.getElementById('cD'),cA=document.getElementById('cA'),calc=document.getElementById('calc');
-function runCalc(){const Dg=+cD.value,A=+cA.value;if(!(A>0&&A<Dg)){calc.textContent='Ouverture hors limites';return}const f=G.fit(Dg,A,Dg/2),reach=G.screwReach(A),ov=100-A/2;
-calc.innerHTML=`<p><span class="big">${f1(f.apexOut)} mm</span> hauteur de la coupelle au-dessus de l’ouverture</p><p>Flèche coupelle Ø200 : <b style="display:inline;font-size:inherit">${f1(f.fleche)} mm</b> · Appui sur verre : ${f1(ov)} mm${ov<7?' <span class="chip mk">trop court</span>':''} · Course de vis : ${f1(reach)} mm${reach<0||reach>10?' <span class="chip mk">hors plage du disque</span>':''}</p>`}
+function runCalc(){const Dg=+cD.value,A=+cA.value;if(!(A>0&&A<Dg)){calc.textContent='Ouverture hors limites';return}const f=G.fit(Dg,A,Dg/2),reach=G.screwReach(Dg,A),ov=100-A/2;
+calc.innerHTML=`<p><span class="big">${f1(f.apexOut)} mm</span> hauteur de la coupelle au-dessus de l’ouverture</p><p>Flèche coupelle Ø200 : <b style="display:inline;font-size:inherit">${f1(f.fleche)} mm</b> · Appui sur verre : ${f1(ov)} mm${ov<7?' <span class="chip mk">trop court</span>':''} · Course de vis : ${f1(reach)} mm${A<170?' <span class="chip mk">tambour Ø165 trop large</span>':''}${reach>18?' <span class="chip mk">vis trop courte</span>':''}</p>`}
 cD.addEventListener('change',runCalc);cA.addEventListener('input',runCalc);runCalc();
 }
 </script>
@@ -224,16 +235,17 @@ const M={
  cable:new THREE.MeshStandardMaterial({color:0x222222,roughness:.6})};
 const gapMat=new THREE.MeshBasicMaterial({color:0xff4a35});
 const configs=[{n:'Ø300 + coupelle 300',D:300,R:150},{n:'Ø400 + coupelle 400',D:400,R:200},{n:'Croisée : Ø300 + coupelle 400',D:300,R:200},{n:'Croisée : Ø400 + coupelle 300',D:400,R:150},{n:'Option : coupelle R175',D:400,R:175,alt:300}];
-let cur=0,group=null,glassOn=true,rosOn=false,spin=false;
+let nS=4,cur=0,group=null,glassOn=true,rosOn=false,spin=false;
 function build(){
  if(group){scene.remove(group);group.traverse(o=>o.geometry&&o.geometry.dispose())}
- const c=configs[cur],asm=G.assembly(c.D,c.R);group=new THREE.Group();
+ const c=configs[cur],asm=G.assembly(c.D,c.R,180,nS);group=new THREE.Group();
  for(const p of asm.parts){
   let m;
   if(p.kind==='lathe'){if((p.id==='rosace'||p.id==='cable')&&!rosOn)continue;m=new THREE.Mesh(new THREE.LatheGeometry(p.pts.map(q=>new THREE.Vector2(q[0],q[1])),p.id==='globe'?96:72),M[p.mat]);if(p.id==='globe'){m.visible=glassOn;m.renderOrder=2}}
   else if(p.kind==='box'){m=new THREE.Mesh(new THREE.BoxGeometry(p.r1-p.r0,p.z1-p.z0,p.w),M.brass);m.position.set((p.r0+p.r1)/2,(p.z0+p.z1)/2,0)}
   else if(p.kind==='rod'||p.kind==='hex'){const L=p.r1-p.r0;m=new THREE.Mesh(p.kind==='hex'?new THREE.CylinderGeometry(p.s/Math.sqrt(3),p.s/Math.sqrt(3),L,6):new THREE.CylinderGeometry(p.d/2,p.d/2,L,p.knurl?24:16),M.brass2);m.rotation.z=Math.PI/2;m.position.set((p.r0+p.r1)/2,p.z,0)}
   else if(p.kind==='nut'){m=new THREE.Mesh(new THREE.CylinderGeometry(p.s/Math.sqrt(3),p.s/Math.sqrt(3),p.z1-p.z0,6),M.brass2);m.position.y=(p.z0+p.z1)/2}
+  else if(p.kind==='dot'){m=new THREE.Mesh(new THREE.CylinderGeometry(p.d/2,p.d/2,0.6,12),M.cable);m.position.set(p.r,p.z-0.2,0)}
   else if(p.kind==='torus'){m=new THREE.Mesh(new THREE.TorusGeometry(p.R,p.r,16,48),M.brass);m.position.y=p.z}
   if(p.ang!==undefined){const g=new THREE.Group();g.add(m);g.rotation.y=-p.ang;group.add(g)}else group.add(m);
  }
@@ -253,7 +265,7 @@ function frame(kind){const R=configs[cur].D/2,tz=(asm.g.bottom+asm.zTigeTop+40)/
 document.getElementById('cfg').innerHTML=configs.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
 document.getElementById('cfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;asm=build();frame('iso')});
 const tog=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v)})};
-tog('spin',v=>spin=v);tog('glassT',v=>{glassOn=v;asm=build()});tog('rosT',v=>{rosOn=v;asm=build()});
+tog('spin',v=>spin=v);tog('glassT',v=>{glassOn=v;asm=build()});tog('rosT',v=>{rosOn=v;asm=build()});tog('v3',v=>{nS=v?3:4;asm=build()});
 ['Face','Side','Top','Iso'].forEach(k=>document.getElementById('v'+k).addEventListener('click',()=>frame(k.toLowerCase())));
 function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(box);

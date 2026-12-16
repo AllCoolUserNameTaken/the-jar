@@ -96,7 +96,7 @@
       .glass{fill:rgba(140,190,200,.18);stroke:#3f6f78;stroke-width:${sw}}
       .glasscut{fill:url(#hatchg);stroke:#3f6f78;stroke-width:${sw * 1.2}}
       .hidden{fill:none;stroke:#5a4520;stroke-width:${sw * 0.8};stroke-dasharray:${fs * 0.5} ${fs * 0.3}}
-      .axis{stroke:#7a7a72;stroke-width:${sw * 0.7};stroke-dasharray:${fs * 1.4} ${fs * 0.35} ${fs * 0.25} ${fs * 0.35}}
+      .axis{fill:none;stroke:#7a7a72;stroke-width:${sw * 0.7};stroke-dasharray:${fs * 1.4} ${fs * 0.35} ${fs * 0.25} ${fs * 0.35}}
       .thin{stroke:#5a4520;stroke-width:${sw * 0.8};fill:none}
       .outline{fill:none;stroke:#5a4520;stroke-width:${sw}}
       .gap{fill:none;stroke:#c2362b;stroke-width:${sw * 1.6}}
@@ -152,57 +152,44 @@
     });
   }
 
-  function disqueSheet() {
-    const d = P.disque, v = P.vis, rD = d.D.v / 2, t = d.t.v, r0 = d.hole.v / 2, hT = d.tabTop.v - (d.zTop.v - t), w = d.tabW.v;
-    const zs = v.z.v - (d.zTop.v - t), ns = v.nutS.v, nh = v.nutH.v, hs = 5.5 / 2;
-    const disk = [rect(-rD, 0, -r0, t, 'brass'), rect(r0, 0, rD, t, 'brass')];
-    const tabsSide = [rect(rD - t, 0, rD, hT, 'brass'), rect(-rD, 0, -rD + t, hT, 'brass')];
-    const nutsSide = [rect(rD - t - nh, zs - ns / 2, rD - t, zs + ns / 2, 'brass2'), rect(-rD + t, zs - ns / 2, -rD + t + nh, zs + ns / 2, 'brass2')];
-    const tabFace = [rect(-w / 2, t, w / 2, hT, 'brass'), circ(0, zs, hs, 'outline')];
-    const front = disk.concat(tabsSide, nutsSide, tabFace, [axisV(0, hT)]);
-    const side = [rect(-rD, 0, -r0, t, 'cut'), rect(r0, 0, rD, t, 'cut'), rect(rD - t, 0, rD, hT, 'cut'), rect(-rD, 0, -rD + t, hT, 'cut'),
-      rect(rD - t - nh, zs - ns / 2, rD - t, zs + ns / 2, 'brass2'), rect(-rD + t, zs - ns / 2, -rD + t + nh, zs + ns / 2, 'brass2'),
-      line([rD - t - nh - 2, zs], [rD + 3, zs], 'axis'), line([-rD - 3, zs], [-rD + t + nh + 2, zs], 'axis'), axisV(0, hT)];
-    const top = [circ(0, 0, rD, 'brass'), circ(0, 0, r0, 'outline'), axisH(-rD, rD), line([0, -rD - 4], [0, rD + 4], 'axis')];
-    for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), q = (r, u) => [r * c - u * s, r * s + u * c];
-      top.push({ t: 'poly', pts: [q(rD - t, -w / 2), q(rD, -w / 2), q(rD, w / 2), q(rD - t, w / 2)], cls: 'brass2' });
-      top.push({ t: 'poly', pts: [q(rD - t - nh, -ns / 2), q(rD - t, -ns / 2), q(rD - t, ns / 2), q(rD - t - nh, ns / 2)], cls: 'brass2' });
+  function disqueSheet(nS) {
+    nS = nS || P.disque.nScrews.v;
+    const d = P.disque, v = P.vis, rD = d.D.v / 2, t = d.t.v, H = d.H.v, r0 = d.hole.v / 2, bs = d.boss, zs = v.z.v - (d.zTop.v - H), vt = d.vent;
+    const prof = [[r0, 0], [rD, 0], [rD, H], [rD - t, H], [rD - t, t], [r0, t]];
+    const bossR = (sg, cls) => rect(sg * (rD - t - bs.e), zs - bs.h / 2, sg * (rD - t), zs + bs.h / 2, cls);
+    const front = [{ t: 'poly', pts: half(prof, 1), cls: 'brass' }, { t: 'poly', pts: half(prof, -1), cls: 'brass' },
+      rect(-rD, 0, rD, H, 'outline'), circ(0, zs, 2.75, 'outline'), line([-rD - 6, zs], [rD + 6, zs], 'axis'), axisV(0, H)];
+    const side = [{ t: 'poly', pts: half(prof, 1), cls: 'cut' }, { t: 'poly', pts: half(prof, -1), cls: 'cut' }, bossR(1, 'brass2'), bossR(-1, 'brass2'),
+      line([-rD - 6, zs], [rD + 6, zs], 'axis'), axisV(0, H)];
+    const top = [circ(0, 0, rD, 'brass'), circ(0, 0, rD - t, 'outline'), circ(0, 0, r0, 'outline'), circ(0, 0, vt.r, 'axis'), axisH(-rD, rD), line([0, -rD - 4], [0, rD + 4], 'axis')];
+    for (let k = 0; k < vt.n; k++) { const a = (k + 0.5) * 2 * Math.PI / vt.n; top.push(circ(vt.r * Math.cos(a), vt.r * Math.sin(a), vt.d / 2, 'outline')); }
+    for (let k = 0; k < nS; k++) {
+      const a = k * 2 * Math.PI / nS, c = Math.cos(a), sn = Math.sin(a), q = (r, u) => [r * c - u * sn, r * sn + u * c];
+      top.push({ t: 'poly', pts: [q(rD - t - bs.e, -bs.w / 2), q(rD - t, -bs.w / 2), q(rD - t, bs.w / 2), q(rD - t - bs.e, bs.w / 2)], cls: 'brass2' });
+      top.push(line(q(rD - t - bs.e - 12, 0), q(rD + 8, 0), 'axis'));
     }
-    // flan développé
-    const lt = hT - t + 0.5 * t; // longueur de languette approximative (rayon de pliage ~t)
-    const flan = [];
-    const n = 96, ring = [];
-    for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; ring.push([(rD - t) * Math.cos(a), (rD - t) * Math.sin(a)]); }
-    flan.push({ t: 'poly', pts: ring, cls: 'brass' });
-    for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), q = (r, u) => [r * c - u * s, r * s + u * c];
-      flan.push({ t: 'poly', pts: [q(rD - t - 1, -w / 2), q(rD - t + lt, -w / 2), q(rD - t + lt, w / 2), q(rD - t - 1, w / 2)], cls: 'brass' });
-      flan.push(line(q(rD - t, -w / 2 - 2), q(rD - t, w / 2 + 2), 'axis'));
-      const hc = q(rD - t + (zs - t) + t / 2, 0); flan.push(circ(hc[0], hc[1], hs, 'outline'));
-    }
-    flan.push(circ(0, 0, r0, 'outline'));
+    const sub = nS === 4 ? '' : ' — variante ' + nS + ' vis à 120°';
     return sheet({
-      id: 'disque', title: 'Disque inférieur à 4 vis griffes (commun Ø300 / Ø400) — À FABRIQUER',
-      titleEn: 'Lower clamping disc with 4 claw screws (same for Ø300 / Ø400) — TO BE MANUFACTURED',
+      id: 'disque' + (nS === 4 ? '' : '-' + nS), title: 'Tambour à ' + nS + ' vis griffes Ø165 × 25 (commun Ø300 / Ø400)' + sub + ' — À FABRIQUER',
+      titleEn: 'Clamping drum with ' + nS + ' claw screws Ø165 × 25 (same for both globes) — TO BE MANUFACTURED',
       views: [
         { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [
-          dim([-rD, 0], [rD, 0], -18, lab('Ø' + d.D.v, 'C')),
-          dim([rD, 0], [rD, hT], -14, lab(f1(hT), 'P')),
-          dim([-w / 2, hT], [w / 2, hT], 8, lab('patte / tab ' + w, 'P')),
-          dim([-rD, 0], [-rD, t], 10, lab('t ' + f1(t), 'P')),
-          note(-rD, hT + 22, lab('Trou central Ø' + f1(d.hole.v) + ' pour tige M10', 'P') + ' — central hole for M10 rod', { size: 0.75 }),
-          note(-rD, hT + 15, lab('4 écrous M5 brasés côté intérieur / 4 M5 nuts brazed inside', 'P') + ' — perçage Ø5,5 / hole Ø5.5', { size: 0.75 })] },
-        { name: 'Vue de côté — coupe A-A', nameEn: 'Side view — section A-A', shapes: side, dims: [dim([rD, 0], [rD, zs], -22, lab('axe vis / screw axis ' + f1(zs), 'P'))] },
-        { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [dim([-rD, 0], [rD, 0], -rD - 12, lab('Ø' + d.D.v, 'C')), note(-rD * 0.55, rD * 0.25, '4 pattes à 90° / 4 tabs at 90°', { size: 0.75 })] },
-        { name: 'Flan développé (avant pliage)', nameEn: 'Flat blank (before bending)', shapes: flan, dims: [
-          dim([rD - t, -w / 2], [rD - t + lt, -w / 2], -10, lab('≈' + f1(lt), 'P')),
-          note(-rD * 0.85, -rD - 22, 'Pliage 90° vers le haut sur la ligne d’axe / bend 90° up on centre line', { size: 0.72 }),
-          note(-rD * 0.85, -rD - 30, 'Longueur à ajuster au rayon de pliage / adjust to bend radius', { size: 0.72 })] }
+          dim([-rD, 0], [rD, 0], -14, lab('Ø' + d.D.v, 'C')),
+          dim([rD, 0], [rD, H], -12, lab('H ' + H, 'C')),
+          note(-rD, H + 22, lab('Trou central Ø' + f1(d.hole.v) + ' pour tige M10', 'C') + ' — central hole for M10 rod', { size: 0.75 }),
+          note(-rD, H + 14, lab(nS + ' bossages taraudés M5 brasés à l’intérieur / ' + nS + ' tapped M5 bosses brazed inside', 'P'), { size: 0.75 })] },
+        { name: 'Vue de côté — coupe A-A', nameEn: 'Side view — section A-A', shapes: side, dims: [
+          dim([rD, 0], [rD, zs], -14, lab('axe vis / screw axis ' + f1(zs), 'P')),
+          dim([rD - t - bs.e, zs + bs.h / 2], [rD - t, zs + bs.h / 2], 8, lab(bs.e + '×' + bs.w + '×' + bs.h, 'P')),
+          dim([-rD, H * 0.5], [-rD + t, H * 0.5], 8, lab('t ' + f1(t), 'P'))] },
+        { name: 'Vue de dessus (ouvert en haut)', nameEn: 'Top view (open top)', shapes: top, dims: [
+          dim([-rD, 0], [rD, 0], -rD - 12, lab('Ø' + d.D.v, 'C')),
+          note(-rD * 0.6, -rD - 26, lab(vt.n + ' trous d’aération Ø' + vt.d + ' sur Ø' + 2 * vt.r, 'Q') + ' / vent holes', { size: 0.75 })] }
       ],
       info: [['Matière / material', 'laiton / brass CuZn37, t ' + f1(t) + ' [P]'], ['Finition / finish', 'brossé / brushed'],
-        ['Procédé / process', 'découpe laser + pliage / laser cut + bend [P]'], ['Qté par montage / qty', '1 disque + 4 écrous M5 + 4 vis'],
-        ['Course des vis / screw reach', 'Ø170 → ' + f1(G.screwReach(170)) + ' · Ø185 → ' + f1(G.screwReach(185)) + ' mm [=]'], ['Diamètre utile / fits openings', 'Ø170 à Ø185 [C]']]
+        ['Procédé / process', 'emboutissage ou repoussage, ou fond + bande brasée [P]'], ['Qté par montage / qty', '1 tambour + ' + nS + ' bossages + ' + nS + ' vis M5×' + v.L.v],
+        ['Course des vis / screw reach', 'Ø300 : ' + f1(G.screwReach(300, 170)) + '–' + f1(G.screwReach(300, 185)) + ' · Ø400 : ' + f1(G.screwReach(400, 170)) + '–' + f1(G.screwReach(400, 185)) + ' mm [=]'],
+        ['Vis serrées de l’intérieur', 'avant pose de la coupelle / from inside, before fitting the cup']]
     });
   }
 
@@ -216,21 +203,20 @@
     const nx = 34, nut = [rect(nx - e.s.v / 2, -e.h.v / 2, nx + e.s.v / 2, e.h.v / 2, 'brass2'), line([nx - e.s.v / 6, -e.h.v / 2], [nx - e.s.v / 6, e.h.v / 2], 'thin'), line([nx + e.s.v / 6, -e.h.v / 2], [nx + e.s.v / 6, e.h.v / 2], 'thin')];
     const top = [{ t: 'poly', pts: hexPts(nx, 0, e.s.v, Math.PI / 6), cls: 'brass2' }, circ(nx, 0, 5, 'outline'), circ(0, 0, hd / 2, 'brass2'), circ(0, 0, d / 2, 'outline')];
     // écrou M5 brasé
-    const nm = [rect(nx + 20 - v.nutS.v / 2, -v.nutH.v / 2, nx + 20 + v.nutS.v / 2, v.nutH.v / 2, 'brass2')];
-    top.push({ t: 'poly', pts: hexPts(nx + 20, 0, v.nutS.v, Math.PI / 6), cls: 'brass2' }, circ(nx + 20, 0, 2.5, 'outline'));
+    
     return sheet({
-      id: 'visserie', title: 'Visserie — vis griffe M5, écrous M5 et M10', titleEn: 'Fasteners — M5 claw screw, M5 and M10 nuts',
+      id: 'visserie', title: 'Visserie — vis griffe M5 et écrous M10', titleEn: 'Fasteners — M5 claw screw and M10 nuts',
       views: [
-        { name: 'Vue de face', nameEn: 'Front view', shapes: fv.concat(nut, nm), dims: [
+        { name: 'Vue de face', nameEn: 'Front view', shapes: fv.concat(nut), dims: [
           dim([0, d / 2], [L, d / 2], 6, lab('L ' + L, 'P')), dim([-hh, -hd / 2], [-hh, hd / 2], 6, lab('Ø' + hd, 'P')),
           dim([nx - e.s.v / 2, e.h.v / 2], [nx + e.s.v / 2, e.h.v / 2], 6, lab('M10 s' + e.s.v, 'P')),
-          dim([nx + 20 - v.nutS.v / 2, -v.nutH.v / 2], [nx + 20 + v.nutS.v / 2, -v.nutH.v / 2], -6, lab('M5', 'P')),
-          note(-hh, -hd / 2 - 9, 'Vis M5×' + L + ' tête moletée, bout plat — thumb screw, flat tip ' + TAG.P, { size: 0.7 })] },
+          
+          note(-hh, -hd / 2 - 9, 'Vis M5×' + L + ' tête moletée, bout bombé — thumb screw, domed tip ' + TAG.P, { size: 0.7 })] },
         { name: 'Vue de côté', nameEn: 'Side view', shapes: sv, dims: [note(-hd / 2, -hd / 2 - 5, 'tête moletée / knurled head', { size: 0.7 })] },
         { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [] }
       ],
       info: [['Matière / material', 'laiton / brass [P]'], ['Achat / sourcing', 'standard du commerce / off-the-shelf'],
-        ['Qté par montage / qty', '4 vis M5, 4 écrous M5 (brasés), 2 écrous M10×1 [P]'], ['Filetage tige / rod thread', 'M10×1 (pas fin luminaire) À CONFIRMER']]
+        ['Qté par montage / qty', '4 vis M5×30 (ou 3), 2 écrous M10×1 [P]'], ['Filetage tige / rod thread', 'M10×1 (pas fin luminaire) À CONFIRMER']]
     });
   }
 
@@ -295,14 +281,11 @@
           shapes.push({ t: 'poly', pts: half(outer, 1).concat(half(outer, -1).reverse()), cls: 'glass' });
         } else { shapes.push({ t: 'poly', pts: half(pts, 1), cls }); shapes.push({ t: 'poly', pts: half(pts, -1), cls }); }
         pts.forEach(q => { zTopShown = Math.max(zTopShown, q[1]); });
-      } else if (p.kind === 'box') {
-        const c = Math.round(Math.cos(p.ang)), s = Math.round(Math.sin(p.ang));
-        if (c) shapes.push(rect(c * p.r0, p.z0, c * p.r1, p.z1, cut ? 'cut' : 'brass'));
-        else if (s < 0 && !cut) shapes.push(rect(-p.w / 2, p.z0, p.w / 2, p.z1, 'brass'));
-      } else if (p.kind === 'rod' || p.kind === 'hex') {
-        const c = Math.round(Math.cos(p.ang)), s = Math.round(Math.sin(p.ang)), dd = p.kind === 'hex' ? p.s : p.d;
-        if (c) shapes.push(rect(c * p.r0, p.z - dd / 2, c * p.r1, p.z + dd / 2, 'brass2'));
-        else if (s < 0 && !cut) shapes.push(p.kind === 'hex' ? { t: 'poly', pts: hexPts(0, p.z, p.s, 0), cls: 'brass2' } : circ(0, p.z, dd / 2, 'brass2'));
+      } else if (p.kind === 'box' || p.kind === 'rod') {
+        const c = Math.cos(p.ang), sn = Math.sin(p.ang), dd = p.kind === 'box' ? p.z1 - p.z0 : p.d, zc0 = p.kind === 'box' ? (p.z0 + p.z1) / 2 : p.z;
+        const ww = p.kind === 'box' ? p.w : p.d;
+        if (Math.abs(c) > 0.05) shapes.push(rect(c * p.r0, zc0 - dd / 2, c * p.r1, zc0 + dd / 2, 'brass2'));
+        else if (sn < 0 && !cut) shapes.push(p.kind === 'box' ? rect(-ww / 2, zc0 - dd / 2, ww / 2, zc0 + dd / 2, 'brass2') : circ(0, zc0, dd / 2, 'brass2'));
       } else if (p.kind === 'nut') shapes.push(rect(-p.s / 2, p.z0, p.s / 2, p.z1, 'brass2'));
       else if (p.kind === 'torus') {
         if (!cut) { const n = 40, o = [], i2 = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; o.push([(p.R + p.r) * Math.cos(a), p.z + (p.R + p.r) * Math.sin(a)]); i2.push([(p.R - p.r) * Math.cos(a), p.z + (p.R - p.r) * Math.sin(a)]); } shapes.push({ t: 'poly', pts: o, cls: 'brass' }, { t: 'poly', pts: i2, cls: 'glass' }); }
@@ -316,9 +299,9 @@
     return { shapes, zTopShown, zc };
   }
 
-  function ensembleSheet(Dg, Rc, label, A) {
+  function ensembleSheet(Dg, Rc, label, A, nS) {
     A = A || P.opening.v;
-    const asm = G.assembly(Dg, Rc, A), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
+    const asm = G.assembly(Dg, Rc, A, nS), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
     const rC = P.coupelle.D.v / 2;
     const matched = Math.abs(Rc - Dg / 2) < 0.01;
     const dims = [
@@ -326,7 +309,9 @@
       dim([-g.a, 0], [g.a, 0], -g.d * 0.35 - 30, lab('Ouverture / opening Ø' + A, 'C')),
       dim([-rC, ft.apexOut], [rC, ft.apexOut], 22 + P.ecrou.h.v, lab('Coupelle Ø' + P.coupelle.D.v, 'C')),
       dim([g.R, 0], [g.R, ft.apexOut], -12, lab(f1(ft.apexOut), 'K')),
-      dim([P.douille.D.v / 2, P.disque.zTop.v - P.disque.t.v - P.douille.L.v], [P.douille.D.v / 2, asm.zTigeTop + P.anneau.D.v], -g.R * 0.75, lab('montage ' + f1(asm.zTigeTop + P.anneau.D.v - (P.disque.zTop.v - P.disque.t.v - P.douille.L.v)), 'K')),
+      dim([P.douille.D.v / 2, asm.zDrumBot - P.douille.L.v], [P.douille.D.v / 2, P.disque.zTop.v], -g.R * 0.75, lab('100', 'C')),
+      dim([-P.disque.D.v / 2, asm.zDrumBot], [-P.disque.D.v / 2, P.disque.zTop.v], 10, lab('25', 'C')),
+      dim([-P.anneau.D.v / 2, ft.apexOut], [-P.anneau.D.v / 2, asm.zTigeTop + P.anneau.D.v], 30, lab('100', 'C')),
       dim([g.R, g.bottom], [g.R, 0], -12, lab(f1(-g.bottom), 'K')),
       note(fv.zc > 0 ? 14 : 14, fv.zc + 2, 'câble — longueur À CONFIRMER / cable length TBC', { size: 0.75 })
     ];
@@ -338,7 +323,7 @@
     const top = [circ(0, 0, g.R, 'glass'), circ(0, 0, g.a, 'hidden'), circ(0, 0, P.disque.D.v / 2, 'hidden'), circ(0, 0, rC, 'brass'),
       { t: 'poly', pts: hexPts(0, 0, P.ecrou.s.v, Math.PI / 6), cls: 'brass2' }, rect(-P.anneau.D.v / 2, -P.anneau.w.v / 2, P.anneau.D.v / 2, P.anneau.w.v / 2, 'brass'),
       line([-g.R - 4, 0], [g.R + 4, 0], 'axis'), line([0, -g.R - 4], [0, g.R + 4], 'axis')];
-    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; top.push(line([(g.a - P.vis.L.v - P.vis.headH.v) * Math.cos(a), (g.a - P.vis.L.v - P.vis.headH.v) * Math.sin(a)], [g.a * Math.cos(a), g.a * Math.sin(a)], 'hidden')); }
+    const nS2 = nS || P.disque.nScrews.v; for (let k = 0; k < nS2; k++) { const a = k * 2 * Math.PI / nS2, r0 = asm.tip - P.vis.L.v - P.vis.headH.v; top.push(line([r0 * Math.cos(a), r0 * Math.sin(a)], [asm.tip * Math.cos(a), asm.tip * Math.sin(a)], 'hidden')); }
     return sheet({
       id: 'ensemble-' + label, title: 'Ensemble — globe Ø' + Dg + ' + coupelle ' + (matched ? 'Ø' + Dg + ' (assortie)' : 'bombée R' + f1(Rc) + ' (CROISÉE)'),
       titleEn: 'Assembly — Ø' + Dg + ' globe + ' + (matched ? 'matching cup' : 'MISMATCHED cup R' + f1(Rc)) + ' — glass shown transparent',
@@ -349,7 +334,7 @@
       ],
       info: [['Ouverture de calcul', 'Ø' + A + ' [C] (170–185)'], ['Bombage coupelle / dome R', f1(Rc) + (matched ? ' = rayon globe [=]' : ' [=]')],
         ['Contact verre / glass contact', 'r = ' + f1(ft.contactR) + ' mm [=]'], ['Jour max / max gap', f1(Math.max(ft.gapRim, ft.gapEdge)) + ' mm [=]'],
-        ['Course vis / screw reach', f1(G.screwReach(A)) + ' mm [=]'], ['Rosace', 'distance représentée réduite / shown shortened']]
+        ['Course vis / screw reach', f1(G.screwReach(Dg, A)) + ' mm [=]'], ['Rosace', 'distance représentée réduite / shown shortened']]
     });
   }
 
@@ -361,7 +346,8 @@
       { key: 'croise-400-c300', group: 'Croisées', svg: ensembleSheet(400, 150, '400-c300') },
       { key: 'coupelle-300', group: 'Pièces à fabriquer', svg: coupelleSheet(300) },
       { key: 'coupelle-400', group: 'Pièces à fabriquer', svg: coupelleSheet(400) },
-      { key: 'disque', group: 'Pièces à fabriquer', svg: disqueSheet() },
+      { key: 'disque', group: 'Pièces à fabriquer', svg: disqueSheet(4) },
+      { key: 'disque-3vis', group: 'Variante proposée', svg: disqueSheet(3) },
       { key: 'visserie', group: 'Pièces du commerce', svg: visserieSheet() },
       { key: 'douille', group: 'Pièces du commerce', svg: douilleSheet() },
       { key: 'tige', group: 'Pièces du commerce', svg: tigeSheet() },
