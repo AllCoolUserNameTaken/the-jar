@@ -559,7 +559,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
           note(-r1 * 0.75, -r1 - 24, lab(nv + ' trous d’aération Ø' + d.vent.d + ' sur Ø' + f1(2 * vr), 'P') + ' / vent holes', { size: 0.72 }),
           note(-r1 * 0.75, -r1 - 32, lab('trou central Ø' + d.hole.v + ' (tige M12)', 'P'), { size: 0.72 })] }
       ],
-      info: [['Matière / material', 'laiton / brass CuZn37, t ' + f1(t) + ' [M]'], ['Finition / finish', 'poli verni (comme l’original) / polished, lacquered'],
+      info: [['Matière / material', 'laiton / brass CuZn37, t ' + f1(t) + ' [M]'], ['Finition / finish', 'laiton brossé, vernis incolore en option / brushed brass, optional clear lacquer'],
         ['Procédé / process', 'embouti puis repoussé, d’une seule pièce, sans soudure / deep-drawn then spun, one piece [C]'], ['Qté par montage / qty', '1 + ' + nS + ' vis M4×' + G.screwL(dD) + ' moletées'],
         ['Course des vis / screw reach', (Math.max(...reachs) - Math.min(...reachs) < 0.2 ? f1(reachs[0]) + ' mm pour les ' + fam.length + ' globes [=]' : f1(Math.min(...reachs)) + ' à ' + f1(Math.max(...reachs)) + ' mm (' + fam.length + ' globes du cahier) [=]')],
         ['Globes / globes', fam.map(g => g.n).join(' ')]]
