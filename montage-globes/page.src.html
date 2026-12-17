@@ -97,8 +97,8 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 </ol></div>
 <div><h3>La suspension</h3>
 <ol>
-<li><b>Tige creuse sur mesure</b> à deux diamètres, alésée Ø7. En bas, la partie M12 porte, de bas en haut, la douille E27 (vissée directement), les deux écrous du fond, la coupelle et l’écrou moleté. En haut, la partie Ø9 monte jusqu’à la noix de l’anneau, filetée M9 sur 10 mm.</li>
-<li><b>Anneau Ø80 à noix</b> Ø20 taraudée M9, vissé en haut de la tige. Les crans en haut de l’anneau, à l’opposé de la noix, servent à rattraper l’équilibre si le luminaire penche.</li>
+<li><b>Tige creuse sur mesure</b> à deux diamètres, alésée Ø7. Tout en ISO pas standard (votre choix). En bas, 10 mm en M10 pour la douille E27, vissée directement. Puis la partie M12 porte les deux écrous du fond, la coupelle et l’écrou moleté. En haut, la partie Ø10 monte jusqu’à la noix de l’anneau, filetée M10 sur 10 mm.</li>
+<li><b>Anneau Ø80 à noix</b> Ø20 taraudée M10 (M9 sur l’original), vissé en haut de la tige. Les crans en haut de l’anneau, à l’opposé de la noix, servent à rattraper l’équilibre si le luminaire penche.</li>
 <li><b>Un filin</b> part d’un crochet au plafond, passe dans la rosace et son tube, et descend s’attacher par une boucle sur l’anneau. Sa longueur s’adapte à la demande du client ou à la hauteur sous plafond.</li>
 <li><b>Le câble électrique</b> longe le filin, entre par le trou de la noix, descend dans la tige creuse et arrive à la douille.</li>
 <li><b>Rosace :</b> un modèle du catalogue de votre fournisseur, auquel on adapte un tube et une bague de serrage comme sur l’original. Sur l’original, le tube est fileté sur 1 cm en bout et porte un anneau vissé pour l’accroche au plafond.</li>
@@ -159,7 +159,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <div><h3>Points ouverts</h3>
 <ol class="todo">
 <li><b>Mesures de l’original</b> : reçues et intégrées. Quatre points du relevé sont à revérifier (liste à droite). Le globe d’origine n’est pas connu : la coupelle d’origine (rayon ≈ 198) laisse penser à un Ø400.</li>
-<li><b>Coupelle Ø240</b> : elle recouvre le verre d’au moins 20 mm au-delà de la plus grande ouverture (185 mm), comme vous le demandez, et cache la lèvre Ø205. Sur un Ø340, elle couvre 70 % du diamètre du globe. Est-ce que cela vous convient visuellement ?</li>
+<li><b>Coupelle Ø240 pour tous les globes</b> : retenue. Elle recouvre le verre d’au moins 20 mm au-delà de la plus grande ouverture (185 mm), comme vous le demandez, et cache la lèvre Ø205. Sur un Ø340, elle couvre 70 % du diamètre du globe. Est-ce que cela vous convient visuellement ?</li>
 <li><b>Tige</b> : sur l’original, la coupelle (trou Ø14) et l’écrou moleté (M12) sont sur la partie M12, pas sur la partie fine. Je propose M12 sur 70 au lieu de 60 (tige de 160), sinon l’écrou moleté sort du filetage avec le tambour Ø155 à lèvre. Alésage Ø7 : à vérifier avec le câble 2 × 0,75 choisi.</li>
 <li><b>Ouvertures 113 et 120</b> : le jeu d’entrée du tambour Ø110 n’est que de 3 mm sur le XXVIII (113). Il entre, mais de justesse.</li>
 <li><b>Globes givrés XII et XXXVII</b> : le tambour et les vis ne se verront pas à travers le verre. Rien ne change pour le montage.</li>
@@ -228,17 +228,17 @@ const parts=[
 ['Tambour à lèvre Ø110 / R170','Idem, petites ouvertures 113–125','Laiton CuZn37, 0,8 mm [M]','Ø110 × 25 [C], lèvre Ø170 R170 [C], 12 trous Ø8, 4 inserts M4','1',c(110,170),'fab'],
 ['Coupelle R171','Finit le rond du globe, ventile (Ø340–350)','Laiton CuZn37, 1,0 mm [M], brossé','Ø240 [P], trou central Ø14 + 6 × Ø10 sur Ø80 [M]','1',n175,'fab'],
 ['Coupelle R206','Idem, Ø400–450','Laiton CuZn37, 1,0 mm [M], brossé','Ø240 [P], 7 trous [M]','1',n210,'fab'],
-['Tige creuse à deux diamètres','Porte douille, tambour, coupelle et anneau, passe le câble','Laiton','M12 sur 70 [P] puis Ø9 sur 85, M9 en bout, alésage Ø7 [M], 160 de long','1',known.length,'fab'],
+['Tige creuse à deux diamètres','Porte douille, tambour, coupelle et anneau, passe le câble','Laiton','M10 sur 10, M12 sur 60, puis Ø10 avec M10 en bout, alésage Ø7, 160 de long, ISO pas standard [C/P]','1',known.length,'fab'],
 ['Vis moletées','Serrées à la main de l’intérieur, en appui sous le bord du verre','Laiton','M4×55 (Ø155) ou M4×35 (Ø110), tête Ø6 × 8, bout conique [C/P/M]','4 (ou 3)',known.length*4,'buy'],
 ['Écrou moleté M12','Serre la coupelle','Laiton','Ø18 × 10, face conique [M]','1',known.length,'buy'],
-['Écrous M12 + rondelle','Fixent la tige au fond du tambour','Laiton, rondelle transparente','minces, clé de 18, ép. 3 [M], M12 × 1,75','2 + 1',known.length*2,'buy'],
-['Douille E27 métal','Porte l’ampoule, vissée sur la tige sous le tambour','Acier, isolant carton','E27 Ø45 × 102, entrée M12 [M]','1',known.length,'buy'],
-['Anneau à noix','Vissé en haut de la tige, crans de réglage d’équilibre','Laiton','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans [M]','1',known.length,'buy'],
+['Écrous M12 + rondelle','Fixent la tige au fond du tambour','Laiton, rondelle transparente','minces, clé de 18, ép. 3 [M], M12 × 1,75 [C]','2 + 1',known.length*2,'buy'],
+['Douille E27 métal','Porte l’ampoule, vissée sur la tige sous le tambour','Acier, isolant carton','E27 Ø45 × 102 [M], entrée taraudée M10 × 1,5 ISO à commander [C]','1',known.length,'buy'],
+['Anneau à noix','Vissé en haut de la tige, crans de réglage d’équilibre','Laiton','Ø80, jonc 8, noix Ø20 × 15, 5 crans [M] ; noix taraudée M10 × 1,5 ISO à commander [C]','1',known.length,'buy'],
 ['Filin + crochet','Suspend le luminaire au plafond','Câble acier Ø1,5, boucle sertie [M]','1000 à l’origine, longueur au choix du client [C]','1',known.length,'buy'],
 ['Rosace + tube + bague','Cache le crochet, la bague bloque le filin','Laiton','modèle du fournisseur ; tube Ø13 × 145, bague Ø17 × 7, vis M3 [M]','1',known.length,'buy']];
 document.getElementById('ptab').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]==='fab'?'<span class="chip mk">Sur mesure</span>':'<span class="chip by">Existante</span>'}</td></tr>`).join('');
 const todo=[
-['Pas des filetages','tout en pas standard ISO (M4 × 0,7, M12 × 1,75), votre choix. Reste à fixer l’entrée de la douille et le filetage de la noix, voir ci-contre'],
+['Filetages','tout en ISO pas standard, votre choix : M4 × 0,7, M10 × 1,5, M12 × 1,75. Douilles et noix à commander taraudées M10 × 1,5 (le commerce est en M10 × 1)'],
 ['Globe d’origine','Ø du globe et de l’ouverture, s’il est retrouvé, et épaisseur du verre au bord'],
 ['Rosace','Ø de l’ouverture du dessous'],
 ['Poids','pesez un Ø450, le plus lourd, pour confirmer la tôle de 0,8 mm et les vis M4']];
@@ -248,10 +248,10 @@ const cmp=[
 ['Fond','24 trous Ø6 sur Ø115, centre Ø12','12 trous Ø8 sur Ø113, centre Ø12,5','votre choix de 12 trous plus gros'],
 ['Vis, inserts','M4 × 28, tête Ø6 × 8, bout conique ; inserts sertis Ø8 × 5','M4 × 55 (Ø155), M4 × 35 (Ø110), même tête, mêmes inserts','votre demande de 55 mm'],
 ['Coupelle','Ø222, flèche 34 (R ≈ 198), 1 mm, bord droit, centre Ø14, 6 × Ø10 sur Ø80','Ø240, R171 ou R206, 1 mm, mêmes trous','recouvrement ≥ 20 mm de chaque côté'],
-['Tige','150 : M12 sur 65 (60 visibles + 5 dans les écrous et le fond), Ø9 sur 85, M9 sur 10, alésage Ø7','160 : M12 sur 70, le reste identique','tambour plus haut (25 au lieu de 22)'],
+['Tige','150 : M12 sur 65 (60 visibles + 5 dans les écrous et le fond), Ø9 sur 85, M9 sur 10, alésage Ø7','160 : M10 sur 10 (douille), M12 sur 60, Ø10 avec M10 en bout (noix), tout en ISO pas standard','tambour plus haut (25 au lieu de 22), filetages standard'],
 ['Écrous','moleté M12 Ø18 × 10 ; six pans M12 minces, clé de 18, ép. 3','identiques, en pas standard','votre choix : pas standard partout'],
-['Douille','E27 Ø45 × 102, vissée sur la tige M12','identique','—'],
-['Anneau','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans','identique','—'],
+['Douille','E27 Ø45 × 102, vissée sur la tige','identique, taraudée M10 ISO','pas standard'],
+['Anneau','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans','identique, noix M10 ISO','M9 introuvable, M10 standard'],
 ['Rosace, filin','Ø120 × 100, tube Ø13 × 145, bague Ø17 × 7 + vis M3 ; filin Ø1,5 serti, 1000','rosace du fournisseur, tube et bague identiques','—']];
 document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
 document.getElementById('todo').innerHTML=todo.map(t=>`<li><b>${t[0]}</b> : ${t[1]}</li>`).join('');

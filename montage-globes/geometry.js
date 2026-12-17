@@ -41,8 +41,9 @@
     douille: { D: { v: 45, s: 'M' }, L: { v: 102, s: 'M' } },        // douille E27 métal, taraudée M12
     // Tige creuse sur mesure, mesurée : 150 de long, M12 sur 60 (douille, tambour, coupelle, écrou moleté),
     // puis Ø9 sur 85 jusqu'à la noix, filetée M9 sur les 10 derniers mm. Alésage Ø7 pour le câble.
+    // v6.2, choix de Max : tout en ISO pas standard. Bout bas M10 × 1,5 (douille), corps M12 × 1,75, partie haute Ø10 filetée M10 × 1,5 (noix).
     // Proposition v6 : M12 sur 70 (au lieu de 60) pour que l'écrou moleté reste sur le filetage avec le tambour Ø155 à lèvre, 160 de long au total.
-    tige: { d: { v: 12, s: 'M' }, dThin: { v: 9, s: 'M' }, Lthick: { v: 70, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
+    tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 70, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
     anneau: { D: { v: 80, s: 'M' }, w: { v: 8, s: 'M' }, olive: { v: 20, s: 'M' }, oliveH: { v: 15, s: 'M' }, crans: { v: 5, s: 'M' } },
     filin: { show: { v: 120, s: 'Q' }, d: { v: 1.5, s: 'M' }, L: { v: 1000, s: 'M' } },  // longueur réelle au choix du client
     // Rosace mesurée : Ø120 × 100 de haut, ouverture non mesurée ; tube Ø13 × 145 ; collier Ø17 × 7, vis pointeau M3.
@@ -143,7 +144,7 @@
     parts.push({ id: 'douille', kind: 'lathe', mat: 'socket', pts: [[0, zDl], [dl.D.v / 2 - 1, zDl], [dl.D.v / 2, zDl - 2], [dl.D.v / 2, zDl - dl.L.v], [dl.D.v / 2 - 1, zDl - dl.L.v], [dl.D.v / 2 - 1, zDl - 3], [0, zDl - 3]] });
     const mo = P.molete, zMo = ft.apexOut, tg = P.tige, rT = tg.d.v / 2, rt = tg.dThin.v / 2;
     const zTb = zNb - P.nipple.v, zSh = zTb + tg.Lthick.v, zTt = zTb + tg.L.v;
-    parts.push({ id: 'tige', kind: 'lathe', mat: 'brass2', pts: [[tg.bore.v / 2, zTb], [rT, zTb], [rT, zSh], [rt, zSh + 1], [rt, zTt], [tg.bore.v / 2, zTt]] });
+    parts.push({ id: 'tige', kind: 'lathe', mat: 'brass2', pts: [[tg.bore.v / 2, zTb], [tg.dEnd.v / 2, zTb], [tg.dEnd.v / 2, zTb + P.nipple.v], [rT, zTb + P.nipple.v], [rT, zSh], [rt, zSh + 1], [rt, zTt], [tg.bore.v / 2, zTt]] });
     parts.push({ id: 'molete', kind: 'lathe', mat: 'brass2', knurl: true, pts: [[rt, zMo], [mo.D.v / 2 - 3, zMo], [mo.D.v / 2, zMo + 3], [mo.D.v / 2, zMo + mo.H.v], [rt, zMo + mo.H.v]] });
     // anneau à noix taraudée vissée en haut de la tige ; crans de réglage en haut de l'anneau
     const an = P.anneau, ol = an.olive.v, oh = an.oliveH.v, Rm = (an.D.v - an.w.v) / 2, zOl = zTt - tg.top.v;
