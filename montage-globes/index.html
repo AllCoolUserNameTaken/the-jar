@@ -114,7 +114,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 
 <section id="coupelle"><div class="w">
 <h2>Deux bombages suffisent : R170 pour les Ø340–350, R205 pour les Ø400 et Ø450</h2>
-<p>La lèvre Ø230 pose sur le verre, et la coupelle Ø240 pose sur la lèvre. Un globe fait main n’a jamais exactement le rayon du cahier, alors j’ai choisi les deux rayons qui réduisent le plus grand jour sur les vrais globes. Le calcul tient compte des 48 globes, de la lèvre et du bord de la coupelle.</p>
+<p>La lèvre (Ø205, ou Ø170 sur le petit tambour) pose sur le verre, et la coupelle Ø240 la recouvre et vient sur le verre. Un globe fait main n’a jamais exactement le rayon du cahier, alors j’ai choisi les deux rayons qui réduisent le plus grand jour sur les vrais globes. Le calcul tient compte des 48 globes, de la lèvre et du bord de la coupelle.</p>
 <div class="cols" id="opts"></div>
 <p class="small">Calcul sur sphères parfaites avec 4 mm de verre. La coupelle est posée sur la lèvre, donc elle a 1 mm de plus de rayon (lèvre 0,8 mm comme l’original). Le jour au bord de la coupelle compte cette épaisseur de 1 mm.</p>
 </div></section>
@@ -159,7 +159,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <div><h3>Points ouverts</h3>
 <ol class="todo">
 <li><b>Mesures de l’original</b> : reçues et intégrées. Quatre points du relevé sont à revérifier (liste à droite). Le globe d’origine n’est pas connu : la coupelle d’origine (rayon ≈ 198) laisse penser à un Ø400.</li>
-<li><b>Coupelle Ø240</b> : c’est le minimum pour recouvrir le verre de 20 mm sur la plus grande ouverture (185 mm) tout en cachant la lèvre Ø230. Sur un Ø340, elle couvre 70 % du diamètre du globe. Est-ce que cela vous convient visuellement ?</li>
+<li><b>Coupelle Ø240</b> : elle recouvre le verre d’au moins 20 mm au-delà de la plus grande ouverture (185 mm), comme vous le demandez, et cache la lèvre Ø205. Sur un Ø340, elle couvre 70 % du diamètre du globe. Est-ce que cela vous convient visuellement ?</li>
 <li><b>Tige</b> : sur l’original, la coupelle (trou Ø14) et l’écrou moleté (M12) sont sur la partie M12, pas sur la partie fine. Je propose M12 sur 70 au lieu de 60 (tige de 160), sinon l’écrou moleté sort du filetage avec le tambour Ø155 à lèvre. Alésage Ø7 : à vérifier avec le câble 2 × 0,75 choisi.</li>
 <li><b>Ouvertures 113 et 120</b> : le jeu d’entrée du tambour Ø110 n’est que de 3 mm sur le XXVIII (113). Il entre, mais de justesse.</li>
 <li><b>Globes givrés XII et XXXVII</b> : le tambour et les vis ne se verront pas à travers le verre. Rien ne change pour le montage.</li>
@@ -186,7 +186,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 <li>Tambour : Ø110 si A &lt; 140, sinon Ø155. Le jeu d’entrée vaut A − Ø du tambour et doit rester ≥ 3 mm.</li>
 <li>Lèvre : R170 pour Ø340–350, R205 pour Ø400–450. Le jour est calculé en posant la lèvre sur le verre.</li>
 <li>Vis : à 18 mm sous le haut du tambour Ø155, à 14 mm dans le Ø110. La course vaut le rayon intérieur du verre à cette hauteur, moins le rayon du tambour. L’épaisseur de verre supposée est de 4 mm.</li>
-<li>Recouvrement de la lèvre Ø230 sur le verre : <code>115 − A/2</code> ≥ 20 mm.</li>
+<li>Appui de la lèvre sur le verre : <code>Ø lèvre/2 − A/2</code> ≥ 10 mm, pour que le tambour ne tombe pas dans le globe à la pose.</li>
 </ol>
 </div>
 </div>
@@ -213,8 +213,10 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
     glassT: { v: 4, s: 'Q' },                        // épaisseur du verre
     opening: { v: 170, min: 113, max: 185, s: 'C' },  // ouverture du globe
     // Lèvre : retour bombé embouti/repoussé d'une pièce avec le tambour, posé sur le dessus du globe.
-    // Ø230 : recouvre le verre d'au moins 20 mm au-delà de l'ouverture la plus grande (185) — demande de Max.
-    jupe: { D: { v: 230, s: 'P' }, t: { v: 0.8, s: 'M' }, over: { v: 20, s: 'C' } },
+    // La lèvre empêche seulement le tambour de tomber dans le globe (la coupelle repose sur le verre, précision de Max).
+    // Original : 20 à 22 mm de large. Ø205 sur le tambour Ø155 (25 de large, ≥ 10 mm sur le verre à l'ouverture 185),
+    // Ø170 sur le tambour Ø110 (validé par Max, ≥ 22 mm sur le verre à l'ouverture 125).
+    jupe: { D: { v: 205, s: 'P' }, Dsmall: { v: 170, s: 'C' }, t: { v: 0.8, s: 'M' } },
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     // Original mesuré : Ø157 × 22, tôle 0,8, lèvre Ø200 (20 de large, 5 de retombée), 24 trous Ø6 sur Ø115, trou central Ø12.
     disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
@@ -253,7 +255,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
 
   /* Jupe de rayon de bombage Rc (face intérieure) posée sur un globe Dg : on la descend jusqu'au contact. */
   function fit(Dg, A, Rc, Dc) {
-    Dc = Dc || P.jupe.D.v;
+    Dc = Dc || lipD(drumFor(A));
     const g = globe(Dg, A, P.glassT.v), rr = Dc / 2;
     let zc = -Infinity, cr = g.a;
     for (let i = 0; i <= 600; i++) {
@@ -288,7 +290,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   /* Tambour à jupe, d'une seule pièce : fond percé + paroi + jupe bombée. */
   function drumJupeProfile(ft, dD) {
     const d = P.disque, rD = dD / 2, t = d.t.v, tJ = P.jupe.t.v, R = ft.Rc;
-    const zTop = ft.zc + sq(R * R - rD * rD), zB = zTop - d.H.v, r0 = d.hole.v / 2, r1 = P.jupe.D.v / 2;
+    const zTop = ft.zc + sq(R * R - rD * rD), zB = zTop - d.H.v, r0 = d.hole.v / 2, r1 = lipD(dD) / 2;
     const pts = [[r0, zB], [rD, zB], [rD, zTop]];
     for (let i = 1; i <= 30; i++) { const r = rD + (r1 - rD) * i / 30; pts.push([r, ft.zc + sq(R * R - r * r)]); }
     for (let i = 30; i >= 0; i--) { const r = (rD - t) + (r1 - rD + t) * i / 30; pts.push([r, ft.zc + sq((R + tJ) ** 2 - r * r)]); }
@@ -300,6 +302,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   /* Rayon intérieur du verre à la hauteur z */
   function innerR(g, z) { const Ri = g.R - g.tw, h = z - g.center; return sq(Ri * Ri - h * h); }
 
+  function lipD(dD) { return dD < 140 ? P.jupe.Dsmall.v : P.jupe.D.v; }
   function drumFor(A) { return A < 140 ? P.disque.Dsmall.v : P.disque.D.v; }
   function cupFor(Dg) { return Dg < 380 ? 170 : 205; }
   function screwL(dD) { return dD < 140 ? P.vis.Lsmall.v : P.vis.L.v; }
@@ -309,7 +312,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   /* Pièces positionnées pour un montage (globe Dg, jupe de rayon Rc, ouverture A, nS vis, tambour dD) */
   function assembly(Dg, Rc, A, nS, dD) {
     A = A || P.opening.v; nS = nS || P.disque.nScrews.v; dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc);
+    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD));
     const dq = P.disque, v = P.vis, VL = screwL(dD), rD = dD / 2, t = dq.t.v, ins = dq.insert;
     const dj = drumJupeProfile(ft, dD), zT = dj.zTop, zB = dj.zB, zS = zT + screwZ(dD);
     const parts = [];
@@ -362,11 +365,11 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   /* Course de vis nécessaire : du tambour au verre, à la hauteur des vis */
   function screwReach(Dg, A, dD, Rc) {
     dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
+    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD)), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
     return innerR(g, zT + screwZ(dD)) - dD / 2;
   }
 
-  const G = { S, P, globe, fit, innerR, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
+  const G = { S, P, globe, fit, innerR, lipD, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(this);
 </script>
@@ -516,8 +519,8 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   function tambourSheet(dD, R, nS) {
     nS = nS || P.disque.nScrews.v;
     const fam = famOf(dD, R), ops = fam.map(g => g.A), reachs = fam.map(g => G.screwReach(g.D, g.A, dD, R));
-    const ft = G.fit(2 * R, 170, R), dj = G.drumJupeProfile(ft, dD), pr = shiftPts(dj.pts, -dj.zB);
-    const d = P.disque, v = P.vis, rD = dD / 2, t = d.t.v, H = d.H.v, r1 = P.jupe.D.v / 2, ins = d.insert, zs = H + G.screwZ(dD);
+    const ft = G.fit(2 * R, dD < 140 ? 120 : 170, R, G.lipD(dD)), dj = G.drumJupeProfile(ft, dD), pr = shiftPts(dj.pts, -dj.zB);
+    const d = P.disque, v = P.vis, rD = dD / 2, t = d.t.v, H = d.H.v, r1 = G.lipD(dD) / 2, ins = d.insert, zs = H + G.screwZ(dD);
     const hTot = Math.max.apply(null, pr.map(p => p[1])), zRim = Math.min.apply(null, pr.filter(p => p[0] > r1 - 0.01).map(p => p[1]));
     const insR = (sg, cls) => rect(sg * (rD - t - ins.L), zs - ins.d / 2, sg * (rD + 0.3), zs + ins.d / 2, cls);
     const front = [{ t: 'poly', pts: half(pr, 1), cls: 'brass' }, { t: 'poly', pts: half(pr, -1), cls: 'brass' },
@@ -541,7 +544,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
       views: [
         { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [
           dim([-rD, 0], [rD, 0], -14, lab('Ø' + dD, dD < 140 ? 'C' : 'P')),
-          dim([-r1, zRim], [r1, zRim], hTot - zRim + 16, lab('Ø' + P.jupe.D.v + ' lèvre / lip', 'P')),
+          dim([-r1, zRim], [r1, zRim], hTot - zRim + 16, lab('Ø' + G.lipD(dD) + ' lèvre / lip', dD < 140 ? 'C' : 'P')),
           dim([r1, 0], [r1, hTot], -14, lab('H ' + f1(hTot), 'K')),
           note(-r1, hTot + 34, lab('Lèvre bombée R' + R + ' (face intérieure), d’une pièce avec le tambour / domed lip, one piece with drum', 'P'), { size: 0.72 }),
           note(-r1, hTot + 26, lab(nS + ' inserts sertis M4 Ø' + ins.d + '×' + ins.L + ' côté intérieur, vis horizontales / ' + nS + ' crimped M4 inserts facing inward', 'M'), { size: 0.72 })] },
@@ -551,7 +554,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
           dim([-r1, hTot], [-rD, hTot], 6, lab(f1(r1 - rD), 'K')),
           note(-rD + 8, -10, lab('tôle / sheet t ' + f1(t), 'M'), { size: 0.72 })] },
         { name: 'Vue de dessus (ouvert en haut)', nameEn: 'Top view (open top)', shapes: top, dims: [
-          dim([-r1, 0], [r1, 0], -r1 - 10, lab('Ø' + P.jupe.D.v, 'P')),
+          dim([-r1, 0], [r1, 0], -r1 - 10, lab('Ø' + G.lipD(dD), dD < 140 ? 'C' : 'P')),
           note(-r1 * 0.75, -r1 - 24, lab(nv + ' trous d’aération Ø' + d.vent.d + ' sur Ø' + f1(2 * vr), 'P') + ' / vent holes', { size: 0.72 }),
           note(-r1 * 0.75, -r1 - 32, lab('trou central Ø' + d.hole.v + ' (tige M12)', 'P'), { size: 0.72 })] }
       ],
@@ -652,7 +655,7 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
       { name: 'Coupe A-A', nameEn: 'Section A-A', shapes: lv.side, dims: [] },
       { name: 'Dessus', nameEn: 'Top', shapes: [circ(0, 0, rT, 'brass2'), circ(0, 0, rt, 'outline'), circ(0, 0, rb, 'outline')], dims: [] }],
       info: [['Bas / bottom', 'M12 : douille, 2 écrous sur le fond, coupelle, écrou moleté [M]'], ['Haut / top', 'Ø9, M9 sur ' + tg.top.v + ' pour la noix de l’anneau [M]'],
-        ['Longueur', f1(L) + ' (original 150, dont M12 sur 60) [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
+        ['Longueur', f1(L) + ' (original 150, dont M12 sur 65) [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
         ['Fabrication', 'métallier, même finition [C]'], ['Pourquoi 70 / why', 'l’écrou moleté reste sur le filetage avec le tambour Ø155 [=]']] });
   }
   function anneauSheet() {
@@ -718,11 +721,11 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
   function ensembleSheet(Dg, Rc, label, A, nS, tag) {
     A = A || P.opening.v;
     const asm = G.assembly(Dg, Rc, A, nS), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
-    const rC = P.jupe.D.v / 2, rDm = P.dome.D.v / 2, matched = Math.abs(Rc - Dg / 2) < 0.01;
+    const rC = G.lipD(asm.dD) / 2, rDm = P.dome.D.v / 2, matched = Math.abs(Rc - Dg / 2) < 0.01;
     const dims = [
       dim([-g.R, g.center], [g.R, g.center], -g.R - 18, lab('Globe Ø' + Dg, 'C')),
       dim([-g.a, 0], [g.a, 0], -g.d * 0.35 - 30, lab('Ouverture / opening Ø' + A, 'C')),
-      dim([-rDm, ft.apexOut], [rDm, ft.apexOut], 14 + P.molete.H.v, lab('Lèvre Ø' + P.jupe.D.v + ', coupelle Ø' + P.dome.D.v, 'P')),
+      dim([-rDm, ft.apexOut], [rDm, ft.apexOut], 14 + P.molete.H.v, lab('Lèvre Ø' + G.lipD(asm.dD) + ', coupelle Ø' + P.dome.D.v, 'P')),
       dim([g.R, 0], [g.R, ft.apexOut], -12, lab(f1(ft.apexOut), 'K')),
       dim([-asm.dD / 2, asm.zDrumBot], [-asm.dD / 2, asm.zDrumTop], 10, lab(String(P.disque.H.v), 'C')),
       dim([P.douille.D.v / 2, asm.zDouilleBot], [P.douille.D.v / 2, asm.zDrumBot], -g.R * 0.7, lab(f1(asm.zDrumBot - asm.zDouilleBot), 'K')),
@@ -803,9 +806,9 @@ document.getElementById('sheets').addEventListener('click',e=>{const b=e.target.
 // pièces
 const c=(d,R)=>known.filter(g=>G.drumFor(g.A)===d&&cupFor(g.D)===R).length;
 const parts=[
-['Tambour à lèvre Ø155 / R170','Entre dans l’ouverture, la lèvre s’assoit sur le verre (Ø340–350)','Laiton CuZn37, 0,8 mm [M]','Ø155 × 25 [P/C], lèvre Ø230 R170 [P], 12 trous Ø8 [P], 4 inserts M4 sertis côté intérieur [M]','1',c(155,170),'fab'],
-['Tambour à lèvre Ø155 / R205','Idem, globes Ø400 et Ø450','Laiton CuZn37, 0,8 mm [M]','Ø155 × 25, lèvre Ø230 R205 [P], 12 trous Ø8, 4 inserts M4','1',c(155,205),'fab'],
-['Tambour à lèvre Ø110 / R170','Idem, petites ouvertures 113–125','Laiton CuZn37, 0,8 mm [M]','Ø110 × 25 [C], lèvre Ø230 R170, 12 trous Ø8, 4 inserts M4','1',c(110,170),'fab'],
+['Tambour à lèvre Ø155 / R170','Entre dans l’ouverture, la lèvre s’assoit sur le verre (Ø340–350)','Laiton CuZn37, 0,8 mm [M]','Ø155 × 25 [P/C], lèvre Ø205 R170 [P], 12 trous Ø8 [P], 4 inserts M4 sertis côté intérieur [M]','1',c(155,170),'fab'],
+['Tambour à lèvre Ø155 / R205','Idem, globes Ø400 et Ø450','Laiton CuZn37, 0,8 mm [M]','Ø155 × 25, lèvre Ø205 R205 [P], 12 trous Ø8, 4 inserts M4','1',c(155,205),'fab'],
+['Tambour à lèvre Ø110 / R170','Idem, petites ouvertures 113–125','Laiton CuZn37, 0,8 mm [M]','Ø110 × 25 [C], lèvre Ø170 R170 [C], 12 trous Ø8, 4 inserts M4','1',c(110,170),'fab'],
 ['Coupelle R171','Finit le rond du globe, ventile (Ø340–350)','Laiton CuZn37, 1,0 mm [M], brossé','Ø240 [P], trou central Ø14 + 6 × Ø10 sur Ø80 [M]','1',n175,'fab'],
 ['Coupelle R206','Idem, Ø400–450','Laiton CuZn37, 1,0 mm [M], brossé','Ø240 [P], 7 trous [M]','1',n210,'fab'],
 ['Tige creuse à deux diamètres','Porte douille, tambour, coupelle et anneau, passe le câble','Laiton','M12 sur 70 [P] puis Ø9 sur 85, M9 en bout, alésage Ø7 [M], 160 de long','1',known.length,'fab'],
@@ -819,19 +822,17 @@ const parts=[
 document.getElementById('ptab').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]==='fab'?'<span class="chip mk">Sur mesure</span>':'<span class="chip by">Existante</span>'}</td></tr>`).join('');
 const todo=[
 ['Écrous six pans','le relevé donne 9 mm sur plats : impossible pour un M12 (19 mm en standard). Une clé plate tranche'],
-['Pas des filetages','M12 et M9 : pas standard (1,75 et 1,25) ou fin de lustrerie (×1) ? Un écrou du commerce essayé dessus suffit'],
-['Tige','60 filetés + 85 fins = 145, pour 150 au total : où sont les 5 mm ? Épaulement, chanfrein ?'],
-['Lèvre','20 mm de large pour 5 mm de retombée : elle est plus plate que la coupelle (R ≈ 198). Le bord de la coupelle Ø222 pose-t-il sur le verre ou sur la lèvre ?'],
+['Pas des filetages','M12 et M9 : comptez les filets sur 10 mm à la règle. Environ 6 filets = pas standard (1,75 pour M12, 1,25 pour M9, 8 filets) ; 10 filets = pas fin de lustrerie (×1)'],
 ['Globe d’origine','Ø du globe et de l’ouverture, s’il est retrouvé, et épaisseur du verre au bord'],
 ['Rosace','Ø de l’ouverture du dessous'],
 ['Poids','pesez un Ø450, le plus lourd, pour confirmer la tôle de 0,8 mm et les vis M4']];
 const cmp=[
 ['Tambour','Ø157 × 22, tôle 0,8','Ø155 × 25 (Ø110 pour les petites ouvertures), tôle 0,8','Ø155 entre dans 40 ouvertures sur 48 avec 2,5 mm de jeu par côté ; 25 de haut pour descendre les vis'],
-['Lèvre','Ø200, 20 de large, 5 de retombée','Ø230 bombée R170 ou R205','recouvrir le verre jusqu’à l’ouverture 185'],
+['Lèvre','Ø200, 20 de large, 5 de retombée','Ø205 (Ø170 sur le petit tambour), bombée R170 ou R205','25 de large au lieu de 20 : appui d’au moins 10 mm sur le verre jusqu’à l’ouverture 185'],
 ['Fond','24 trous Ø6 sur Ø115, centre Ø12','12 trous Ø8 sur Ø113, centre Ø12,5','votre choix de 12 trous plus gros'],
 ['Vis, inserts','M4 × 28, tête Ø6 × 8, bout conique ; inserts sertis Ø8 × 5','M4 × 55 (Ø155), M4 × 35 (Ø110), même tête, mêmes inserts','votre demande de 55 mm'],
 ['Coupelle','Ø222, flèche 34 (R ≈ 198), 1 mm, bord droit, centre Ø14, 6 × Ø10 sur Ø80','Ø240, R171 ou R206, 1 mm, mêmes trous','recouvrement ≥ 20 mm de chaque côté'],
-['Tige','150 : M12 sur 60, Ø9 sur 85, M9 sur 10, alésage Ø7','160 : M12 sur 70, le reste identique','tambour plus haut et lèvre plus large'],
+['Tige','150 : M12 sur 65 (60 visibles + 5 dans les écrous et le fond), Ø9 sur 85, M9 sur 10, alésage Ø7','160 : M12 sur 70, le reste identique','tambour plus haut (25 au lieu de 22)'],
 ['Écrous','moleté M12 Ø18 × 10 ; six pans M12 ép. 3','identiques','—'],
 ['Douille','E27 Ø45 × 102, vissée sur la tige M12','identique','—'],
 ['Anneau','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans','identique','—'],
@@ -841,8 +842,8 @@ document.getElementById('todo').innerHTML=todo.map(t=>`<li><b>${t[0]}</b> : ${t[
 // calculateur
 const cD=document.getElementById('cD'),cA=document.getElementById('cA'),calc=document.getElementById('calc');
 function runCalc(){const Dg=+cD.value,A=+cA.value;if(!(A>60&&A<Dg-20)){calc.textContent='Ouverture hors limites';return}
-const dD=G.drumFor(A),Rc=cupFor(Dg),f=G.fit(Dg,A,Rc),reach=G.screwReach(Dg,A,dD,Rc),gap=Math.max(f.gapEdge,f.gapRim),ov=115-A/2,play=A-dD;
-calc.innerHTML=`<p><span class="big">Tambour Ø${dD} · lèvre R${Rc}</span></p><p>Jeu d’entrée ${f1(play)} mm${play<3?' <span class="chip mk">trop juste</span>':''} · course de vis ${f1(reach)} mm (M4×${G.screwL(dD)})${reach>G.screwL(dD)-8?' <span class="chip mk">vis trop courte</span>':''} · vis ${f1(reach+dD/2-A/2)} mm au-delà du bord · jour sous la lèvre ${f1(gap)} mm, au bord de la coupelle ${f1(f.gapDome)} mm · recouvrement de la lèvre ${f1(ov)} mm${ov<20?' <span class="chip mk">moins de 20 mm</span>':''}</p>`}
+const dD=G.drumFor(A),Rc=cupFor(Dg),f=G.fit(Dg,A,Rc),reach=G.screwReach(Dg,A,dD,Rc),gap=Math.max(f.gapEdge,f.gapRim),ov=G.lipD(dD)/2-A/2,play=A-dD;
+calc.innerHTML=`<p><span class="big">Tambour Ø${dD} · lèvre R${Rc}</span></p><p>Jeu d’entrée ${f1(play)} mm${play<3?' <span class="chip mk">trop juste</span>':''} · course de vis ${f1(reach)} mm (M4×${G.screwL(dD)})${reach>G.screwL(dD)-8?' <span class="chip mk">vis trop courte</span>':''} · vis ${f1(reach+dD/2-A/2)} mm au-delà du bord · jour sous la lèvre ${f1(gap)} mm, au bord de la coupelle ${f1(f.gapDome)} mm · recouvrement de la lèvre ${f1(ov)} mm${ov<10?' <span class="chip mk">moins de 10 mm</span>':''}</p>`}
 cD.addEventListener('change',runCalc);cA.addEventListener('input',runCalc);runCalc();
 }
 </script>
@@ -887,13 +888,13 @@ function build(){
   else if(p.kind==='torus'){m=new THREE.Mesh(new THREE.TorusGeometry(p.R,p.r,16,48),M.brass);m.position.y=p.z}
   if(p.ang!==undefined){const g=new THREE.Group();g.add(m);g.rotation.y=-p.ang;group.add(g)}else group.add(m);
  }
- const f=asm.ft,gap=Math.max(f.gapRim,f.gapEdge),rL=G.P.jupe.D.v/2;
+ const f=asm.ft,gap=Math.max(f.gapRim,f.gapEdge),rL=G.lipD(asm.dD)/2;
  if(gap>0.05){const r=f.gapRim>f.gapEdge?rL:asm.g.a,z=f.zc+Math.sqrt(c.R*c.R-r*r)-gap/2;const ring=new THREE.Mesh(new THREE.TorusGeometry(r,1.2,8,96),gapMat);ring.rotation.x=Math.PI/2;ring.position.y=z;group.add(ring)}
  scene.add(group);
  const other=null;
  hud.textContent=c.n+' · ouverture Ø'+c.A+' · tambour Ø'+asm.dD+(gap>0.05?` · jour sous la lèvre ${f1(gap)} mm (anneau rouge)`:' · aucun jour sous la lèvre')+' · filin raccourci';
  document.getElementById('fitbox').innerHTML=`<p><span class="big">${f1(Math.max(gap,f.gapDome))} mm</span>jour maximal (lèvre ${f1(gap)} mm, bord de la coupelle ${f1(f.gapDome)} mm)</p>
- <p>Globe Ø${c.D}, ouverture Ø${c.A}, tambour Ø${asm.dD} à lèvre R${f1(c.R)} Ø230, coupelle Ø240, ${nS} vis moletées M4×${asm.VL} (course ${f1(asm.tip-asm.dD/2)} mm, bout des vis ${f1(asm.tip-asm.g.a)} mm au-delà du bord de l’ouverture). Sommet de la coupelle à ${f1(f.apexOut)} mm au-dessus de l’ouverture · lèvre en contact sur le verre au rayon ${f1(f.contactR)} mm${f.contactR>rL-1?' (bord de la lèvre)':f.contactR<asm.g.a+0.5?' (bord de l’ouverture)':''}.</p>`;
+ <p>Globe Ø${c.D}, ouverture Ø${c.A}, tambour Ø${asm.dD} à lèvre R${f1(c.R)} Ø${G.lipD(asm.dD)}, coupelle Ø240, ${nS} vis moletées M4×${asm.VL} (course ${f1(asm.tip-asm.dD/2)} mm, bout des vis ${f1(asm.tip-asm.g.a)} mm au-delà du bord de l’ouverture). Sommet de la coupelle à ${f1(f.apexOut)} mm au-dessus de l’ouverture · lèvre en contact sur le verre au rayon ${f1(f.contactR)} mm${f.contactR>rL-1?' (bord de la lèvre)':f.contactR<asm.g.a+0.5?' (bord de l’ouverture)':''}.</p>`;
  document.querySelectorAll('#cfg button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
  return asm;
 }

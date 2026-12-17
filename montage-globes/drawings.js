@@ -136,8 +136,8 @@
   function tambourSheet(dD, R, nS) {
     nS = nS || P.disque.nScrews.v;
     const fam = famOf(dD, R), ops = fam.map(g => g.A), reachs = fam.map(g => G.screwReach(g.D, g.A, dD, R));
-    const ft = G.fit(2 * R, 170, R), dj = G.drumJupeProfile(ft, dD), pr = shiftPts(dj.pts, -dj.zB);
-    const d = P.disque, v = P.vis, rD = dD / 2, t = d.t.v, H = d.H.v, r1 = P.jupe.D.v / 2, ins = d.insert, zs = H + G.screwZ(dD);
+    const ft = G.fit(2 * R, dD < 140 ? 120 : 170, R, G.lipD(dD)), dj = G.drumJupeProfile(ft, dD), pr = shiftPts(dj.pts, -dj.zB);
+    const d = P.disque, v = P.vis, rD = dD / 2, t = d.t.v, H = d.H.v, r1 = G.lipD(dD) / 2, ins = d.insert, zs = H + G.screwZ(dD);
     const hTot = Math.max.apply(null, pr.map(p => p[1])), zRim = Math.min.apply(null, pr.filter(p => p[0] > r1 - 0.01).map(p => p[1]));
     const insR = (sg, cls) => rect(sg * (rD - t - ins.L), zs - ins.d / 2, sg * (rD + 0.3), zs + ins.d / 2, cls);
     const front = [{ t: 'poly', pts: half(pr, 1), cls: 'brass' }, { t: 'poly', pts: half(pr, -1), cls: 'brass' },
@@ -161,7 +161,7 @@
       views: [
         { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [
           dim([-rD, 0], [rD, 0], -14, lab('Ø' + dD, dD < 140 ? 'C' : 'P')),
-          dim([-r1, zRim], [r1, zRim], hTot - zRim + 16, lab('Ø' + P.jupe.D.v + ' lèvre / lip', 'P')),
+          dim([-r1, zRim], [r1, zRim], hTot - zRim + 16, lab('Ø' + G.lipD(dD) + ' lèvre / lip', dD < 140 ? 'C' : 'P')),
           dim([r1, 0], [r1, hTot], -14, lab('H ' + f1(hTot), 'K')),
           note(-r1, hTot + 34, lab('Lèvre bombée R' + R + ' (face intérieure), d’une pièce avec le tambour / domed lip, one piece with drum', 'P'), { size: 0.72 }),
           note(-r1, hTot + 26, lab(nS + ' inserts sertis M4 Ø' + ins.d + '×' + ins.L + ' côté intérieur, vis horizontales / ' + nS + ' crimped M4 inserts facing inward', 'M'), { size: 0.72 })] },
@@ -171,7 +171,7 @@
           dim([-r1, hTot], [-rD, hTot], 6, lab(f1(r1 - rD), 'K')),
           note(-rD + 8, -10, lab('tôle / sheet t ' + f1(t), 'M'), { size: 0.72 })] },
         { name: 'Vue de dessus (ouvert en haut)', nameEn: 'Top view (open top)', shapes: top, dims: [
-          dim([-r1, 0], [r1, 0], -r1 - 10, lab('Ø' + P.jupe.D.v, 'P')),
+          dim([-r1, 0], [r1, 0], -r1 - 10, lab('Ø' + G.lipD(dD), dD < 140 ? 'C' : 'P')),
           note(-r1 * 0.75, -r1 - 24, lab(nv + ' trous d’aération Ø' + d.vent.d + ' sur Ø' + f1(2 * vr), 'P') + ' / vent holes', { size: 0.72 }),
           note(-r1 * 0.75, -r1 - 32, lab('trou central Ø' + d.hole.v + ' (tige M12)', 'P'), { size: 0.72 })] }
       ],
@@ -272,7 +272,7 @@
       { name: 'Coupe A-A', nameEn: 'Section A-A', shapes: lv.side, dims: [] },
       { name: 'Dessus', nameEn: 'Top', shapes: [circ(0, 0, rT, 'brass2'), circ(0, 0, rt, 'outline'), circ(0, 0, rb, 'outline')], dims: [] }],
       info: [['Bas / bottom', 'M12 : douille, 2 écrous sur le fond, coupelle, écrou moleté [M]'], ['Haut / top', 'Ø9, M9 sur ' + tg.top.v + ' pour la noix de l’anneau [M]'],
-        ['Longueur', f1(L) + ' (original 150, dont M12 sur 60) [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
+        ['Longueur', f1(L) + ' (original 150, dont M12 sur 65) [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
         ['Fabrication', 'métallier, même finition [C]'], ['Pourquoi 70 / why', 'l’écrou moleté reste sur le filetage avec le tambour Ø155 [=]']] });
   }
   function anneauSheet() {
@@ -338,11 +338,11 @@
   function ensembleSheet(Dg, Rc, label, A, nS, tag) {
     A = A || P.opening.v;
     const asm = G.assembly(Dg, Rc, A, nS), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
-    const rC = P.jupe.D.v / 2, rDm = P.dome.D.v / 2, matched = Math.abs(Rc - Dg / 2) < 0.01;
+    const rC = G.lipD(asm.dD) / 2, rDm = P.dome.D.v / 2, matched = Math.abs(Rc - Dg / 2) < 0.01;
     const dims = [
       dim([-g.R, g.center], [g.R, g.center], -g.R - 18, lab('Globe Ø' + Dg, 'C')),
       dim([-g.a, 0], [g.a, 0], -g.d * 0.35 - 30, lab('Ouverture / opening Ø' + A, 'C')),
-      dim([-rDm, ft.apexOut], [rDm, ft.apexOut], 14 + P.molete.H.v, lab('Lèvre Ø' + P.jupe.D.v + ', coupelle Ø' + P.dome.D.v, 'P')),
+      dim([-rDm, ft.apexOut], [rDm, ft.apexOut], 14 + P.molete.H.v, lab('Lèvre Ø' + G.lipD(asm.dD) + ', coupelle Ø' + P.dome.D.v, 'P')),
       dim([g.R, 0], [g.R, ft.apexOut], -12, lab(f1(ft.apexOut), 'K')),
       dim([-asm.dD / 2, asm.zDrumBot], [-asm.dD / 2, asm.zDrumTop], 10, lab(String(P.disque.H.v), 'C')),
       dim([P.douille.D.v / 2, asm.zDouilleBot], [P.douille.D.v / 2, asm.zDrumBot], -g.R * 0.7, lab(f1(asm.zDrumBot - asm.zDouilleBot), 'K')),

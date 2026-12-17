@@ -17,8 +17,10 @@
     glassT: { v: 4, s: 'Q' },                        // épaisseur du verre
     opening: { v: 170, min: 113, max: 185, s: 'C' },  // ouverture du globe
     // Lèvre : retour bombé embouti/repoussé d'une pièce avec le tambour, posé sur le dessus du globe.
-    // Ø230 : recouvre le verre d'au moins 20 mm au-delà de l'ouverture la plus grande (185) — demande de Max.
-    jupe: { D: { v: 230, s: 'P' }, t: { v: 0.8, s: 'M' }, over: { v: 20, s: 'C' } },
+    // La lèvre empêche seulement le tambour de tomber dans le globe (la coupelle repose sur le verre, précision de Max).
+    // Original : 20 à 22 mm de large. Ø205 sur le tambour Ø155 (25 de large, ≥ 10 mm sur le verre à l'ouverture 185),
+    // Ø170 sur le tambour Ø110 (validé par Max, ≥ 22 mm sur le verre à l'ouverture 125).
+    jupe: { D: { v: 205, s: 'P' }, Dsmall: { v: 170, s: 'C' }, t: { v: 0.8, s: 'M' } },
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     // Original mesuré : Ø157 × 22, tôle 0,8, lèvre Ø200 (20 de large, 5 de retombée), 24 trous Ø6 sur Ø115, trou central Ø12.
     disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
@@ -57,7 +59,7 @@
 
   /* Jupe de rayon de bombage Rc (face intérieure) posée sur un globe Dg : on la descend jusqu'au contact. */
   function fit(Dg, A, Rc, Dc) {
-    Dc = Dc || P.jupe.D.v;
+    Dc = Dc || lipD(drumFor(A));
     const g = globe(Dg, A, P.glassT.v), rr = Dc / 2;
     let zc = -Infinity, cr = g.a;
     for (let i = 0; i <= 600; i++) {
@@ -92,7 +94,7 @@
   /* Tambour à jupe, d'une seule pièce : fond percé + paroi + jupe bombée. */
   function drumJupeProfile(ft, dD) {
     const d = P.disque, rD = dD / 2, t = d.t.v, tJ = P.jupe.t.v, R = ft.Rc;
-    const zTop = ft.zc + sq(R * R - rD * rD), zB = zTop - d.H.v, r0 = d.hole.v / 2, r1 = P.jupe.D.v / 2;
+    const zTop = ft.zc + sq(R * R - rD * rD), zB = zTop - d.H.v, r0 = d.hole.v / 2, r1 = lipD(dD) / 2;
     const pts = [[r0, zB], [rD, zB], [rD, zTop]];
     for (let i = 1; i <= 30; i++) { const r = rD + (r1 - rD) * i / 30; pts.push([r, ft.zc + sq(R * R - r * r)]); }
     for (let i = 30; i >= 0; i--) { const r = (rD - t) + (r1 - rD + t) * i / 30; pts.push([r, ft.zc + sq((R + tJ) ** 2 - r * r)]); }
@@ -104,6 +106,7 @@
   /* Rayon intérieur du verre à la hauteur z */
   function innerR(g, z) { const Ri = g.R - g.tw, h = z - g.center; return sq(Ri * Ri - h * h); }
 
+  function lipD(dD) { return dD < 140 ? P.jupe.Dsmall.v : P.jupe.D.v; }
   function drumFor(A) { return A < 140 ? P.disque.Dsmall.v : P.disque.D.v; }
   function cupFor(Dg) { return Dg < 380 ? 170 : 205; }
   function screwL(dD) { return dD < 140 ? P.vis.Lsmall.v : P.vis.L.v; }
@@ -113,7 +116,7 @@
   /* Pièces positionnées pour un montage (globe Dg, jupe de rayon Rc, ouverture A, nS vis, tambour dD) */
   function assembly(Dg, Rc, A, nS, dD) {
     A = A || P.opening.v; nS = nS || P.disque.nScrews.v; dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc);
+    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD));
     const dq = P.disque, v = P.vis, VL = screwL(dD), rD = dD / 2, t = dq.t.v, ins = dq.insert;
     const dj = drumJupeProfile(ft, dD), zT = dj.zTop, zB = dj.zB, zS = zT + screwZ(dD);
     const parts = [];
@@ -166,10 +169,10 @@
   /* Course de vis nécessaire : du tambour au verre, à la hauteur des vis */
   function screwReach(Dg, A, dD, Rc) {
     dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
+    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD)), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
     return innerR(g, zT + screwZ(dD)) - dD / 2;
   }
 
-  const G = { S, P, globe, fit, innerR, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
+  const G = { S, P, globe, fit, innerR, lipD, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(this);

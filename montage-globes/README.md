@@ -5,9 +5,9 @@ Dossier pour Max. **Avant-projet : rien ne part en devis sans validation de Max.
 Version 6, d’après les pièces originales, les précisions de Max et son relevé de l’original (cotes marquées [M]),
 recalculée d'après le cahier des globes (transcription du 16/12, à valider) : 48 globes lus, XLIX et L vides.
 
-Principe : un tambour à lèvre, embouti et repoussé d'une seule pièce, entre dans l'ouverture du globe, et sa lèvre bombée Ø230
-s'assoit sur le verre (recouvrement ≥ 20 mm). 4 vis moletées horizontales, serrées de l'intérieur, appuient sous le bord du verre.
-Une coupelle brossée Ø240 à 7 trous se pose sur la lèvre, serrée par un écrou moleté sur une tige creuse sur mesure.
+Principe : un tambour à lèvre, embouti et repoussé d'une seule pièce, entre dans l'ouverture du globe, et sa lèvre bombée Ø205 (Ø170 sur le petit tambour)
+s'assoit sur le verre pour qu'il ne tombe pas dedans à la pose (appui ≥ 10 mm). 4 vis moletées horizontales, serrées de l'intérieur, appuient sous le bord du verre.
+Une coupelle brossée Ø240 à 7 trous recouvre la lèvre et vient sur le verre, serrée par un écrou moleté sur une tige creuse sur mesure.
 Suspension : anneau à noix vissé sur la tige, filin jusqu'au crochet du plafond, rosace avec tube et bague de serrage.
 
 À fabriquer : 3 tambours à lèvre (Ø155/R170 × 15, Ø155/R205 × 25, Ø110/R170 × 8), 2 coupelles (R171 et R206), 1 tige.
