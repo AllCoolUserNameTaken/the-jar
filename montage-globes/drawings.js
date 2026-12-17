@@ -230,15 +230,15 @@
         { name: 'Vue de face', nameEn: 'Front view', shapes: fv.concat(mol, nut), dims: [
           dim([0, -d / 2], [L, -d / 2], -6, lab('L ' + L, 'P')), dim([-hh, -hd / 2], [0, -hd / 2], -6, lab(String(hh), 'M')),
           dim([mx - mr, my + mo.H.v], [mx + mr, my + mo.H.v], 6, lab('Ø' + mo.D.v, 'M')), dim([mx + mr, my], [mx + mr, my + mo.H.v], -6, lab(String(mo.H.v), 'M')),
-          dim([nx - e.s.v / 2, my + e.h.v], [nx + e.s.v / 2, my + e.h.v], 6, lab('s' + e.s.v, 'Q')),
+          dim([nx - e.s.v / 2, my + e.h.v], [nx + e.s.v / 2, my + e.h.v], 6, lab('s' + e.s.v, 'M')),
           note(-hh, -hd / 2 - 14, lab('Vis M4×' + L + ' (tambour Ø155) et M4×' + Ls + ' (Ø110), tête moletée Ø' + hd + '×' + hh + ', bout conique / M4 knurled thumb screws, cone point', 'M'), { size: 0.7 }),
           note(mx - mr, my + mo.H.v + 14, 'Écrou moleté M12, face conique / knurled nut ' + TAG.M, { size: 0.7 }),
-          note(nx - e.s.v / 2, my - 6, 'Écrou M12 ép. 3 / thin hex nut ' + TAG.M + ', sur plats À CONFIRMER (relevé 9)', { size: 0.7 })] },
+          note(nx - e.s.v / 2, my - 6, 'Écrou mince M12 ép. 3, clé de 18 / thin hex nut ' + TAG.M, { size: 0.7 })] },
         { name: 'Vue de côté', nameEn: 'Side view', shapes: sv, dims: [note(-hd / 2, -hd / 2 - 5, 'tête moletée / knurled head', { size: 0.7 })] },
         { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [] }
       ],
       info: [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'commerce, ou métallier pour la même finition'],
-        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous, 1 rondelle'], ['Filetages / threads', 'M4 et M12 [M] — pas M12 (1,75 ou 1) à vérifier']]
+        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous, 1 rondelle'], ['Filetages / threads', 'pas standard ISO : M4 × 0,7, M12 × 1,75 [C]']]
     });
   }
 

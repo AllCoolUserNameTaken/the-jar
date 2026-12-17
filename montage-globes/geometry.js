@@ -35,8 +35,8 @@
     // Original mesuré : Ø222, flèche 34 (rayon ≈ 198), 1 mm, bord droit, trou central Ø14, 6 trous Ø10 sur Ø80.
     dome: { D: { v: 240, s: 'P' }, t: { v: 1.0, s: 'M' }, hole: { v: 14, s: 'M' }, vent: { n: 6, r: 40, d: 10, s: 'M' } },
     molete: { D: { v: 18, s: 'M' }, H: { v: 10, s: 'M' } },          // écrou rond moleté M12, face conique
-    // Écrous six pans M12 sous et sur le fond. Relevé : sur plats 9 mm, impossible pour un M12 (19 attendu) : À CONFIRMER.
-    ecrou: { s: { v: 19, s: 'Q' }, h: { v: 3, s: 'M' } },
+    // Écrous six pans M12 minces sous et sur le fond, clé de 18 (Max). Tous les filetages en pas standard (choix de Max).
+    ecrou: { s: { v: 18, s: 'M' }, h: { v: 3, s: 'M' } },
     nipple: { v: 10, s: 'P' },                                       // bout de tige vissé dans la douille (pas de raccord sur l'original)
     douille: { D: { v: 45, s: 'M' }, L: { v: 102, s: 'M' } },        // douille E27 métal, taraudée M12
     // Tige creuse sur mesure, mesurée : 150 de long, M12 sur 60 (douille, tambour, coupelle, écrou moleté),

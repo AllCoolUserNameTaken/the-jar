@@ -231,8 +231,8 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
     // Original mesuré : Ø222, flèche 34 (rayon ≈ 198), 1 mm, bord droit, trou central Ø14, 6 trous Ø10 sur Ø80.
     dome: { D: { v: 240, s: 'P' }, t: { v: 1.0, s: 'M' }, hole: { v: 14, s: 'M' }, vent: { n: 6, r: 40, d: 10, s: 'M' } },
     molete: { D: { v: 18, s: 'M' }, H: { v: 10, s: 'M' } },          // écrou rond moleté M12, face conique
-    // Écrous six pans M12 sous et sur le fond. Relevé : sur plats 9 mm, impossible pour un M12 (19 attendu) : À CONFIRMER.
-    ecrou: { s: { v: 19, s: 'Q' }, h: { v: 3, s: 'M' } },
+    // Écrous six pans M12 minces sous et sur le fond, clé de 18 (Max). Tous les filetages en pas standard (choix de Max).
+    ecrou: { s: { v: 18, s: 'M' }, h: { v: 3, s: 'M' } },
     nipple: { v: 10, s: 'P' },                                       // bout de tige vissé dans la douille (pas de raccord sur l'original)
     douille: { D: { v: 45, s: 'M' }, L: { v: 102, s: 'M' } },        // douille E27 métal, taraudée M12
     // Tige creuse sur mesure, mesurée : 150 de long, M12 sur 60 (douille, tambour, coupelle, écrou moleté),
@@ -613,15 +613,15 @@ footer{padding:28px 0 50px;color:var(--mut);font-size:14px}
         { name: 'Vue de face', nameEn: 'Front view', shapes: fv.concat(mol, nut), dims: [
           dim([0, -d / 2], [L, -d / 2], -6, lab('L ' + L, 'P')), dim([-hh, -hd / 2], [0, -hd / 2], -6, lab(String(hh), 'M')),
           dim([mx - mr, my + mo.H.v], [mx + mr, my + mo.H.v], 6, lab('Ø' + mo.D.v, 'M')), dim([mx + mr, my], [mx + mr, my + mo.H.v], -6, lab(String(mo.H.v), 'M')),
-          dim([nx - e.s.v / 2, my + e.h.v], [nx + e.s.v / 2, my + e.h.v], 6, lab('s' + e.s.v, 'Q')),
+          dim([nx - e.s.v / 2, my + e.h.v], [nx + e.s.v / 2, my + e.h.v], 6, lab('s' + e.s.v, 'M')),
           note(-hh, -hd / 2 - 14, lab('Vis M4×' + L + ' (tambour Ø155) et M4×' + Ls + ' (Ø110), tête moletée Ø' + hd + '×' + hh + ', bout conique / M4 knurled thumb screws, cone point', 'M'), { size: 0.7 }),
           note(mx - mr, my + mo.H.v + 14, 'Écrou moleté M12, face conique / knurled nut ' + TAG.M, { size: 0.7 }),
-          note(nx - e.s.v / 2, my - 6, 'Écrou M12 ép. 3 / thin hex nut ' + TAG.M + ', sur plats À CONFIRMER (relevé 9)', { size: 0.7 })] },
+          note(nx - e.s.v / 2, my - 6, 'Écrou mince M12 ép. 3, clé de 18 / thin hex nut ' + TAG.M, { size: 0.7 })] },
         { name: 'Vue de côté', nameEn: 'Side view', shapes: sv, dims: [note(-hd / 2, -hd / 2 - 5, 'tête moletée / knurled head', { size: 0.7 })] },
         { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [] }
       ],
       info: [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'commerce, ou métallier pour la même finition'],
-        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous, 1 rondelle'], ['Filetages / threads', 'M4 et M12 [M] — pas M12 (1,75 ou 1) à vérifier']]
+        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous, 1 rondelle'], ['Filetages / threads', 'pas standard ISO : M4 × 0,7, M12 × 1,75 [C]']]
     });
   }
 
@@ -814,15 +814,14 @@ const parts=[
 ['Tige creuse à deux diamètres','Porte douille, tambour, coupelle et anneau, passe le câble','Laiton','M12 sur 70 [P] puis Ø9 sur 85, M9 en bout, alésage Ø7 [M], 160 de long','1',known.length,'fab'],
 ['Vis moletées','Serrées à la main de l’intérieur, en appui sous le bord du verre','Laiton','M4×55 (Ø155) ou M4×35 (Ø110), tête Ø6 × 8, bout conique [C/P/M]','4 (ou 3)',known.length*4,'buy'],
 ['Écrou moleté M12','Serre la coupelle','Laiton','Ø18 × 10, face conique [M]','1',known.length,'buy'],
-['Écrous M12 + rondelle','Fixent la tige au fond du tambour','Laiton, rondelle transparente','ép. 3 [M], sur plats à revérifier','2 + 1',known.length*2,'buy'],
+['Écrous M12 + rondelle','Fixent la tige au fond du tambour','Laiton, rondelle transparente','minces, clé de 18, ép. 3 [M], M12 × 1,75','2 + 1',known.length*2,'buy'],
 ['Douille E27 métal','Porte l’ampoule, vissée sur la tige sous le tambour','Acier, isolant carton','E27 Ø45 × 102, entrée M12 [M]','1',known.length,'buy'],
 ['Anneau à noix','Vissé en haut de la tige, crans de réglage d’équilibre','Laiton','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans [M]','1',known.length,'buy'],
 ['Filin + crochet','Suspend le luminaire au plafond','Câble acier Ø1,5, boucle sertie [M]','1000 à l’origine, longueur au choix du client [C]','1',known.length,'buy'],
 ['Rosace + tube + bague','Cache le crochet, la bague bloque le filin','Laiton','modèle du fournisseur ; tube Ø13 × 145, bague Ø17 × 7, vis M3 [M]','1',known.length,'buy']];
 document.getElementById('ptab').innerHTML=parts.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]==='fab'?'<span class="chip mk">Sur mesure</span>':'<span class="chip by">Existante</span>'}</td></tr>`).join('');
 const todo=[
-['Écrous six pans','le relevé donne 9 mm sur plats : impossible pour un M12 (19 mm en standard). Une clé plate tranche'],
-['Pas des filetages','M12 et M9 : comptez les filets sur 10 mm à la règle. Environ 6 filets = pas standard (1,75 pour M12, 1,25 pour M9, 8 filets) ; 10 filets = pas fin de lustrerie (×1)'],
+['Pas des filetages','tout en pas standard ISO (M4 × 0,7, M12 × 1,75), votre choix. Reste à fixer l’entrée de la douille et le filetage de la noix, voir ci-contre'],
 ['Globe d’origine','Ø du globe et de l’ouverture, s’il est retrouvé, et épaisseur du verre au bord'],
 ['Rosace','Ø de l’ouverture du dessous'],
 ['Poids','pesez un Ø450, le plus lourd, pour confirmer la tôle de 0,8 mm et les vis M4']];
@@ -833,7 +832,7 @@ const cmp=[
 ['Vis, inserts','M4 × 28, tête Ø6 × 8, bout conique ; inserts sertis Ø8 × 5','M4 × 55 (Ø155), M4 × 35 (Ø110), même tête, mêmes inserts','votre demande de 55 mm'],
 ['Coupelle','Ø222, flèche 34 (R ≈ 198), 1 mm, bord droit, centre Ø14, 6 × Ø10 sur Ø80','Ø240, R171 ou R206, 1 mm, mêmes trous','recouvrement ≥ 20 mm de chaque côté'],
 ['Tige','150 : M12 sur 65 (60 visibles + 5 dans les écrous et le fond), Ø9 sur 85, M9 sur 10, alésage Ø7','160 : M12 sur 70, le reste identique','tambour plus haut (25 au lieu de 22)'],
-['Écrous','moleté M12 Ø18 × 10 ; six pans M12 ép. 3','identiques','—'],
+['Écrous','moleté M12 Ø18 × 10 ; six pans M12 minces, clé de 18, ép. 3','identiques, en pas standard','votre choix : pas standard partout'],
 ['Douille','E27 Ø45 × 102, vissée sur la tige M12','identique','—'],
 ['Anneau','Ø80, jonc 8, noix Ø20 × 15 M9, 5 crans','identique','—'],
 ['Rosace, filin','Ø120 × 100, tube Ø13 × 145, bague Ø17 × 7 + vis M3 ; filin Ø1,5 serti, 1000','rosace du fournisseur, tube et bague identiques','—']];
