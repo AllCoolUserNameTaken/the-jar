@@ -253,10 +253,10 @@
   function douilleSheet() {
     const dl = P.douille, r = dl.D.v / 2, L = dl.L.v;
     const pts = [[5, L], [r - 1, L], [r, L - 2], [r, 0], [r - 1, 0], [r - 1, L - 3], [5, L - 3]];
-    return simpleSheet('douille', 'Douille E27 métal, entrée taraudée M10 ISO — À COMMANDER TARAUDÉE', 'E27 metal lamp holder, M10 ISO coarse tapped entry — TO ORDER TAPPED', pts,
+    return simpleSheet('douille', 'Douille E27 métal, entrée M10 — EXISTANTE (achat)', 'E27 metal lamp holder, M10 entry — OFF-THE-SHELF', pts,
       [dim([-r, 0], [r, 0], -8, lab('Ø' + dl.D.v, 'M')), dim([r, 0], [r, L], -10, lab('L ' + L, 'M')), note(-r, L + 8, lab('Vissée directement sur le bout M10 de la tige, sans raccord', 'C'), { size: 0.75 })],
       [circ(0, 0, r, 'steel'), circ(0, 0, 5, 'outline')],
-      [['Matière / material', 'acier zingué, isolant carton (original)'], ['Achat / sourcing', 'à faire tarauder (le commerce est en M10×1)'], ['Qté par montage / qty', '1'], ['Norme', 'E27, entrée M10 × 1,5 ISO [C]']], 'steel');
+      [['Matière / material', 'acier zingué, isolant carton (original)'], ['Achat / sourcing', 'commerce'], ['Qté par montage / qty', '1'], ['Norme', 'E27, entrée M10 [C]']], 'steel');
   }
   function tigeSheet() {
     const a = G.assembly(350, 170, 170), tg = P.tige, rT = tg.d.v / 2, rt = tg.dThin.v / 2;
@@ -282,7 +282,7 @@
     const front = [{ t: 'poly', pts: ring(Rm + r), cls: 'brass' }, { t: 'poly', pts: ring(Rm - r), cls: 'glass' }, ...notches, rect(-ol / 2, 0, ol / 2, oh, 'brass2'), rect(-2.5, 0, 2.5, oh, 'hidden'), line([0, -6], [0, an.D.v + oh], 'axis')];
     const side = [rect(-r, zc - Rm - r, r, zc + Rm + r, 'cut'), rect(-ol / 2, 0, ol / 2, oh, 'cut'), rect(-4.5, 0, 4.5, oh * 0.7, 'glass'), line([0, -6], [0, an.D.v + oh], 'axis')];
     return sheet({ id: 'anneau', title: 'Anneau à noix et crans de réglage — EXISTANT (achat)', titleEn: 'Suspension loop with tapped ball and levelling notches — OFF-THE-SHELF', views: [
-      { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [dim([-Rm - r, zc], [Rm + r, zc], -zc - 8, lab('Ø' + an.D.v, 'M')), dim([Rm - r, zc], [Rm + r, zc], 6, lab(String(an.w.v), 'M')), dim([ol / 2, 0], [ol / 2, oh], -6, lab('noix Ø' + ol + ' × ' + oh, 'M')), note(10, -14, lab('noix taraudée M10 ISO et percée (câble), vissée en haut de la tige, ' + an.crans.v + ' crans', 'M'), { size: 0.7 })] },
+      { name: 'Vue de face', nameEn: 'Front view', shapes: front, dims: [dim([-Rm - r, zc], [Rm + r, zc], -zc - 8, lab('Ø' + an.D.v, 'M')), dim([Rm - r, zc], [Rm + r, zc], 6, lab(String(an.w.v), 'M')), dim([ol / 2, 0], [ol / 2, oh], -6, lab('noix Ø' + ol + ' × ' + oh, 'M')), note(10, -14, lab('noix M10 percée (câble), vissée en haut de la tige, ' + an.crans.v + ' crans', 'M'), { size: 0.7 })] },
       { name: 'Vue de côté — coupe', nameEn: 'Side view — section', shapes: side, dims: [] },
       { name: 'Vue de dessus', nameEn: 'Top view', shapes: [rect(-Rm - r, -r, Rm + r, r, 'brass'), circ(0, 0, ol / 2, 'brass2')], dims: [] }],
       info: [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'commerce ou métallier'], ['Qté par montage / qty', '1'], ['Crans en haut', 'réglage de l’équilibre : la boucle du filin se cale dans un cran [C]']] });
