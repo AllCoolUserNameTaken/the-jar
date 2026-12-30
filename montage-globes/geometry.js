@@ -20,7 +20,7 @@
     // La lèvre empêche seulement le tambour de tomber dans le globe (la coupelle repose sur le verre, précision de Max).
     // Original : 20 à 22 mm de large. Ø205 sur le tambour Ø155 (25 de large, ≥ 10 mm sur le verre à l'ouverture 185),
     // Ø170 sur le tambour Ø110 (validé par Max, ≥ 22 mm sur le verre à l'ouverture 125).
-    jupe: { D: { v: 205, s: 'P' }, Dsmall: { v: 170, s: 'C' }, t: { v: 0.8, s: 'M' } },
+    jupe: { D: { v: 205, s: 'P' }, Dsmall: { v: 170, s: 'C' }, t: { v: 0.8, s: 'M' }, R: { v: 195, s: 'C' }, Rsmall: { v: 170, s: 'C' } },  // un seul bombage par tambour
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     // Original mesuré : Ø157 × 22, tôle 0,8, lèvre Ø200 (20 de large, 5 de retombée), 24 trous Ø6 sur Ø115, trou central Ø12.
     disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
@@ -43,7 +43,7 @@
     // puis Ø9 sur 85 jusqu'à la noix, filetée M9 sur les 10 derniers mm. Alésage Ø7 pour le câble.
     // v6.2, choix de Max : tout en ISO pas standard. Bout bas M10 × 1,5 (douille), corps M12 × 1,75, partie haute Ø10 filetée M10 × 1,5 (noix).
     // Proposition v6 : M12 sur 70 (au lieu de 60) pour que l'écrou moleté reste sur le filetage avec le tambour Ø155 à lèvre, 160 de long au total.
-    tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 70, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
+    tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 73, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
     anneau: { D: { v: 80, s: 'M' }, w: { v: 8, s: 'M' }, olive: { v: 20, s: 'M' }, oliveH: { v: 15, s: 'M' }, crans: { v: 5, s: 'M' } },
     filin: { show: { v: 120, s: 'Q' }, d: { v: 1.5, s: 'M' }, L: { v: 1000, s: 'M' } },  // longueur réelle au choix du client
     // Rosace mesurée : Ø120 × 100 de haut, ouverture non mesurée ; tube Ø13 × 145 ; collier Ø17 × 7, vis pointeau M3.
@@ -102,12 +102,22 @@
     pts.push([rD - t, zB + t], [r0, zB + t]);
     return { pts, zTop, zB };
   }
-  function domeProfile(ft) { return capProfile(ft.zc, ft.Rc + P.jupe.t.v, P.dome.t.v, P.dome.hole.v / 2, P.dome.D.v / 2); }
+  function domeProfile(ft) { return capProfile(ft.zcCup ?? ft.zc, (ft.Rcup ?? ft.Rc) + P.jupe.t.v, P.dome.t.v, P.dome.hole.v / 2, P.dome.D.v / 2); }
+  /* Montage : tambour à lèvre unique (rayon lipR) posé sur le verre, coupelle de rayon Rc posée sur le verre ou, si elle touche avant, sur la lèvre. */
+  function seat(Dg, A, Rc, dD) {
+    dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
+    const Rl = lipR(dD), ft = fit(Dg, A, Rl, lipD(dD)), tJ = P.jupe.t.v, tD = P.dome.t.v, Ri = Rc + tJ, g = globe(Dg, A, P.glassT.v);
+    const fg = fit(Dg, A, Ri, P.dome.D.v), rD = dD / 2, r1 = lipD(dD) / 2;
+    let zl = -Infinity; for (let i = 0; i <= 100; i++) { const r = rD - P.disque.t.v + (r1 - rD + P.disque.t.v) * i / 100; zl = Math.max(zl, ft.zc + sq((Rl + tJ) ** 2 - r * r) - sq(Ri * Ri - r * r)); }
+    const zcCup = Math.max(fg.zc, zl), rr = P.dome.D.v / 2;
+    return Object.assign({}, ft, { Rcup: Rc, zcCup, cupOnLip: zl > fg.zc, apexIn: zcCup + Ri, apexOut: zcCup + Ri + tD,
+      gapDome: zcCup + sq(Ri * Ri - rr * rr) - (g.center + sq(g.R * g.R - rr * rr)) }); }
 
   /* Rayon intérieur du verre à la hauteur z */
   function innerR(g, z) { const Ri = g.R - g.tw, h = z - g.center; return sq(Ri * Ri - h * h); }
 
   function lipD(dD) { return dD < 140 ? P.jupe.Dsmall.v : P.jupe.D.v; }
+  function lipR(dD) { return dD < 140 ? P.jupe.Rsmall.v : P.jupe.R.v; }
   function drumFor(A) { return A < 140 ? P.disque.Dsmall.v : P.disque.D.v; }
   function cupFor(Dg) { return Dg < 380 ? 170 : 205; }
   function screwL(dD) { return dD < 140 ? P.vis.Lsmall.v : P.vis.L.v; }
@@ -117,7 +127,7 @@
   /* Pièces positionnées pour un montage (globe Dg, jupe de rayon Rc, ouverture A, nS vis, tambour dD) */
   function assembly(Dg, Rc, A, nS, dD) {
     A = A || P.opening.v; nS = nS || P.disque.nScrews.v; dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD));
+    const g = globe(Dg, A, P.glassT.v), ft = seat(Dg, A, Rc, dD);
     const dq = P.disque, v = P.vis, VL = screwL(dD), rD = dD / 2, t = dq.t.v, ins = dq.insert;
     const dj = drumJupeProfile(ft, dD), zT = dj.zTop, zB = dj.zB, zS = zT + screwZ(dD);
     const parts = [];
@@ -134,8 +144,8 @@
     }
     const dm = domeProfile(ft);
     parts.push({ id: 'dome', kind: 'lathe', mat: 'brass', pts: dm });
-    const dv = P.dome.vent, Rd = ft.Rc + P.jupe.t.v + P.dome.t.v;
-    for (let k = 0; k < dv.n; k++) parts.push({ id: 'dome', kind: 'dot', ang: k * 2 * Math.PI / dv.n, r: dv.r, d: dv.d, z: ft.zc + sq(Rd * Rd - dv.r * dv.r) + 0.4 });
+    const dv = P.dome.vent, Rd = ft.Rcup + P.jupe.t.v + P.dome.t.v;
+    for (let k = 0; k < dv.n; k++) parts.push({ id: 'dome', kind: 'dot', ang: k * 2 * Math.PI / dv.n, r: dv.r, d: dv.d, z: ft.zcCup + sq(Rd * Rd - dv.r * dv.r) + 0.4 });
     // douille + cache, écrous, tige
     const dl = P.douille, e = P.ecrou, zNb = zB - e.h.v;
     parts.push({ id: 'ecrou', kind: 'nut', mat: 'brass2', s: e.s.v, z0: zB + t, z1: zB + t + e.h.v });
@@ -170,10 +180,10 @@
   /* Course de vis nécessaire : du tambour au verre, à la hauteur des vis */
   function screwReach(Dg, A, dD, Rc) {
     dD = dD || drumFor(A); Rc = Rc || cupFor(Dg);
-    const g = globe(Dg, A, P.glassT.v), ft = fit(Dg, A, Rc, lipD(dD)), zT = ft.zc + sq(Rc * Rc - (dD / 2) ** 2);
+    const g = globe(Dg, A, P.glassT.v), Rl = lipR(dD), ft = fit(Dg, A, Rl, lipD(dD)), zT = ft.zc + sq(Rl * Rl - (dD / 2) ** 2);
     return innerR(g, zT + screwZ(dD)) - dD / 2;
   }
 
-  const G = { S, P, globe, fit, innerR, lipD, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
+  const G = { S, P, globe, fit, seat, innerR, lipD, lipR, drumFor, cupFor, screwL, screwZ, ventN, assembly, globeProfile, capProfile, drumJupeProfile, domeProfile, screwReach };
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.G = G;
 })(this);

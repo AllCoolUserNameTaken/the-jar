@@ -25,7 +25,7 @@ function bbox(pts) { const r = Math.max(...pts.map(p => p[0])), z = pts.map(p =>
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 const P = G.P, keep = { d: P.disque.t.v, j: P.jupe.t.v };
 const list = [];
-for (const [ref, dD, R, A, Dg] of [['A1', 155, 170, 170, 340], ['A2', 155, 205, 176, 410], ['A3', 110, 170, 120, 340]]) {
+for (const [ref, dD, R, A, Dg] of [['A1', 155, 195, 176, 390], ['A2', 110, 170, 120, 340]]) {
   const ft = G.fit(Dg, A, R, G.lipD(dD));                 // position réelle (le calage ne dépend pas des épaisseurs)
   P.disque.t.v = T; P.jupe.t.v = T;
   const pts = G.drumJupeProfile(ft, dD).pts;

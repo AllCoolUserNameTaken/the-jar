@@ -130,7 +130,7 @@
 
 
   /* ---------- planches pièces ---------- */
-  const famOf = (dD, R) => GL.filter(g => G.drumFor(g.A) === dD && G.cupFor(g.D) === R);
+  const famOf = (dD) => GL.filter(g => g.D && G.drumFor(g.A) === dD);
 
   /* Tambour à jupe : une seule pièce (fond percé + paroi + jupe bombée brasée), 4 douilles taraudées serties */
   function tambourSheet(dD, R, nS) {
@@ -338,7 +338,7 @@
   function ensembleSheet(Dg, Rc, label, A, nS, tag) {
     A = A || P.opening.v;
     const asm = G.assembly(Dg, Rc, A, nS), g = asm.g, ft = asm.ft, fv = ensembleViews(asm, false), sv = ensembleViews(asm, true);
-    const rC = G.lipD(asm.dD) / 2, rDm = P.dome.D.v / 2, matched = Math.abs(Rc - Dg / 2) < 0.01;
+    const rC = G.lipD(asm.dD) / 2, rDm = P.dome.D.v / 2, matched = Math.abs(ft.Rc - Dg / 2) < 0.01;
     const dims = [
       dim([-g.R, g.center], [g.R, g.center], -g.R - 18, lab('Globe Ø' + Dg, 'C')),
       dim([-g.a, 0], [g.a, 0], -g.d * 0.35 - 30, lab('Ouverture / opening Ø' + A, 'C')),
@@ -352,7 +352,7 @@
     if (!matched) {
       const r = ft.gapRim > ft.gapEdge ? rC : g.a, gp = Math.max(ft.gapRim, ft.gapEdge);
       dims.push(note(-g.R, g.bottom - 48, 'JOUR / GAP max ' + f1(gp) + ' mm ' + (ft.gapRim > ft.gapEdge ? 'au bord de la lèvre (r=' + rC + ')' : 'au bord de l’ouverture (r=' + f1(g.a) + ')') + ' [=]', { size: 0.95, cls: 'warn' }));
-      fv.shapes.push(circ(r, ft.zc + Math.sqrt(Rc * Rc - r * r) - gp / 2, 8, 'gap'), circ(-r, ft.zc + Math.sqrt(Rc * Rc - r * r) - gp / 2, 8, 'gap'));
+      fv.shapes.push(circ(r, ft.zc + Math.sqrt(ft.Rc * ft.Rc - r * r) - gp / 2, 8, 'gap'), circ(-r, ft.zc + Math.sqrt(ft.Rc * ft.Rc - r * r) - gp / 2, 8, 'gap'));
     }
     const dv = P.dome.vent;
     const top = [circ(0, 0, g.R, 'glass'), circ(0, 0, g.a, 'hidden'), circ(0, 0, asm.dD / 2, 'hidden'), circ(0, 0, rDm, 'brass'), circ(0, 0, rC, 'hidden'),
@@ -379,13 +379,12 @@
       { key: 'ensemble-350-petite', group: 'Ensembles recommandés', svg: ensembleSheet(350, 170, '350-petite', 120, 4, 'petite ouverture') },
       { key: 'ensemble-400', group: 'Ensembles recommandés', svg: ensembleSheet(400, 205, '400', 185, 4, 'plus grande ouverture (XXXVII)') },
       { key: 'ensemble-450', group: 'Ensembles recommandés', svg: ensembleSheet(450, 205, '450', 170, 4, 'recommandé') },
-      { key: 'tambour-155-R170', group: 'Pièces à fabriquer', svg: tambourSheet(155, 170) },
-      { key: 'tambour-155-R205', group: 'Pièces à fabriquer', svg: tambourSheet(155, 205) },
+      { key: 'tambour-155-R195', group: 'Pièces à fabriquer', svg: tambourSheet(155, 195) },
       { key: 'tambour-110-R170', group: 'Pièces à fabriquer', svg: tambourSheet(110, 170) },
       { key: 'coupelle-R171', group: 'Pièces à fabriquer', svg: domeSheet(170) },
       { key: 'coupelle-R206', group: 'Pièces à fabriquer', svg: domeSheet(205) },
       { key: 'tige', group: 'Pièces à fabriquer', svg: tigeSheet() },
-      { key: 'tambour-155-R205-3vis', group: 'Variante proposée', svg: tambourSheet(155, 205, 3) },
+      { key: 'tambour-155-R195-3vis', group: 'Variante proposée', svg: tambourSheet(155, 195, 3) },
       { key: 'visserie', group: 'Pièces du commerce', svg: visserieSheet() },
       { key: 'douille', group: 'Pièces du commerce', svg: douilleSheet() },
       { key: 'anneau', group: 'Pièces du commerce', svg: anneauSheet() },

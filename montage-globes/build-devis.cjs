@@ -4,7 +4,7 @@ const P = G.P, here = __dirname, out = path.join(here, 'devis');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const N = GL.length;
 const cnt = f => GL.filter(f).length;
-const nD = (d, R) => cnt(g => G.drumFor(g.A) === d && G.cupFor(g.D) === R);
+const nD = d => cnt(g => G.drumFor(g.A) === d);
 const nC170 = cnt(g => G.cupFor(g.D) === 170), nC205 = N - nC170;
 const nBig = cnt(g => G.drumFor(g.A) === 155), nSmall = N - nBig;
 // planches en mode devis : sans marques internes ni légende de statut
@@ -17,15 +17,14 @@ const t = P.disque.t.v, tc = P.dome.t.v, tg = P.tige;
 const blankDrum = (dD) => { const r = dD / 2, rl = G.lipD(dD) / 2, H = P.disque.H.v; const A = Math.PI * r * r + 2 * Math.PI * r * H + Math.PI * (rl * rl - r * r); return Math.ceil((2 * Math.sqrt(A / Math.PI) + 10) / 10) * 10; };
 const blankCup = (R) => { const r = P.dome.D.v / 2, h = R - Math.sqrt(R * R - r * r); return Math.ceil((Math.sqrt(8 * R * h) + 10) / 10) * 10; };
 const parts = [
- { ref: 'A1', fr: 'Tambour à lèvre Ø155, lèvre bombée R170', en: 'Drum Ø155 with domed lip R170', make: 1, proc: ['Embouti puis repoussé, une seule pièce, sans soudure. Perçage.', 'Deep-drawn then spun, one piece, no welding. Drilling.'], mat: `CuZn37, tôle ${String(t).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${t} mm`, blank: `flan Ø${blankDrum(155)}`, blankEn: `blank disc Ø${blankDrum(155)}`, qs: 1, qt: nD(155, 170), sheet: 'tambour-155-R170' },
- { ref: 'A2', fr: 'Tambour à lèvre Ø155, lèvre bombée R205', en: 'Drum Ø155 with domed lip R205', make: 1, proc: ['Idem A1, bombage R205.', 'Same as A1, lip radius R205.'], mat: `CuZn37, tôle ${String(t).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${t} mm`, blank: `flan Ø${blankDrum(155)}`, blankEn: `blank disc Ø${blankDrum(155)}`, qs: 1, qt: nD(155, 205), sheet: 'tambour-155-R205' },
- { ref: 'A3', fr: 'Tambour à lèvre Ø110, lèvre bombée R170', en: 'Drum Ø110 with domed lip R170', make: 1, proc: ['Idem A1, tambour Ø110, lèvre Ø170.', 'Same as A1, drum Ø110, lip Ø170.'], mat: `CuZn37, tôle ${String(t).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${t} mm`, blank: `flan Ø${blankDrum(110)}`, blankEn: `blank disc Ø${blankDrum(110)}`, qs: 1, qt: nD(110, 170), sheet: 'tambour-110-R170' },
+ { ref: 'A1', fr: 'Tambour à lèvre Ø155, lèvre bombée R195', en: 'Drum Ø155 with domed lip R195', make: 1, proc: ['Embouti puis repoussé, une seule pièce, sans soudure. Perçage.', 'Deep-drawn then spun, one piece, no welding. Drilling.'], mat: `CuZn37, tôle ${String(t).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${t} mm`, blank: `flan Ø${blankDrum(155)}`, blankEn: `blank disc Ø${blankDrum(155)}`, qs: 1, qt: nD(155), sheet: 'tambour-155-R195' },
+ { ref: 'A2', fr: 'Tambour à lèvre Ø110, lèvre bombée R170', en: 'Drum Ø110 with domed lip R170', make: 1, proc: ['Idem A1, tambour Ø110, lèvre Ø170.', 'Same as A1, drum Ø110, lip Ø170.'], mat: `CuZn37, tôle ${String(t).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${t} mm`, blank: `flan Ø${blankDrum(110)}`, blankEn: `blank disc Ø${blankDrum(110)}`, qs: 1, qt: nD(110), sheet: 'tambour-110-R170' },
  { ref: 'B1', fr: 'Coupelle Ø240, rayon intérieur R171', en: 'Cover dome Ø240, inner radius R171', make: 1, proc: ['Repoussée, bord droit. 1 trou central Ø14 + 6 trous Ø10 sur Ø80. Dessus brossé.', 'Spun, plain rim. 1 centre hole Ø14 + 6 holes Ø10 on Ø80 PCD. Brushed top.'], mat: `CuZn37, tôle ${String(tc).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${tc} mm`, blank: `flan Ø${blankCup(171)}`, blankEn: `blank disc Ø${blankCup(171)}`, qs: 1, qt: nC170, sheet: 'coupelle-R171' },
  { ref: 'B2', fr: 'Coupelle Ø240, rayon intérieur R206', en: 'Cover dome Ø240, inner radius R206', make: 1, proc: ['Idem B1, rayon R206.', 'Same as B1, radius R206.'], mat: `CuZn37, tôle ${String(tc).replace('.', ',')} mm`, matEn: `CuZn37 brass sheet ${tc} mm`, blank: `flan Ø${blankCup(206)}`, blankEn: `blank disc Ø${blankCup(206)}`, qs: 1, qt: nC205, sheet: 'coupelle-R206' },
- { ref: 'C', fr: 'Tige creuse', en: 'Hollow stem', make: 1, proc: [`Tournée et alésée Ø${tg.bore.v}. M10 sur 10, M12 sur 60, Ø10 avec M10 sur 10 en tête.`, `Turned, bored Ø${tg.bore.v}. M10 × 10 long, M12 × 60 long, Ø10 with M10 × 10 at top.`], mat: 'CuZn39Pb3, rond Ø12', matEn: 'CuZn39Pb3 brass round bar Ø12', blank: `débit ${tg.L.v + 5} mm`, blankEn: `cut length ${tg.L.v + 5} mm`, qs: 1, qt: N, sheet: 'tige' },
+ { ref: 'C', fr: 'Tige creuse', en: 'Hollow stem', make: 1, proc: [`Tournée et alésée Ø${tg.bore.v}. M10 sur 10, M12 sur 63, Ø10 avec M10 sur 10 en tête.`, `Turned, bored Ø${tg.bore.v}. M10 × 10 long, M12 × 63 long, Ø10 with M10 × 10 at top.`], mat: 'CuZn39Pb3, rond Ø12', matEn: 'CuZn39Pb3 brass round bar Ø12', blank: `débit ${tg.L.v + 5} mm`, blankEn: `cut length ${tg.L.v + 5} mm`, qs: 1, qt: N, sheet: 'tige' },
  { ref: 'D', fr: 'Insert à sertir M4, Ø8 × 5', en: 'Crimp insert M4, Ø8 × 5', make: 0, proc: ['Serti dans la paroi du tambour, côté intérieur.', 'Crimped into the drum wall, inside.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 4, qt: 4 * N, sheet: 'visserie' },
- { ref: 'E1', fr: 'Vis à tête moletée M4 × 55, tête Ø6 × 8, bout conique', en: 'Knurled thumb screw M4 × 55, head Ø6 × 8, cone point', make: 0, proc: ['Pour tambours A1 et A2.', 'For drums A1 and A2.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 4, qt: 4 * nBig, sheet: 'visserie' },
- { ref: 'E2', fr: 'Vis à tête moletée M4 × 35, tête Ø6 × 8, bout conique', en: 'Knurled thumb screw M4 × 35, head Ø6 × 8, cone point', make: 0, proc: ['Pour tambour A3.', 'For drum A3.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 4, qt: 4 * nSmall, sheet: 'visserie' },
+ { ref: 'E1', fr: 'Vis à tête moletée M4 × 55, tête Ø6 × 8, bout conique', en: 'Knurled thumb screw M4 × 55, head Ø6 × 8, cone point', make: 0, proc: ['Pour tambour A1.', 'For drum A1.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 4, qt: 4 * nBig, sheet: 'visserie' },
+ { ref: 'E2', fr: 'Vis à tête moletée M4 × 35, tête Ø6 × 8, bout conique', en: 'Knurled thumb screw M4 × 35, head Ø6 × 8, cone point', make: 0, proc: ['Pour tambour A2.', 'For drum A2.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 4, qt: 4 * nSmall, sheet: 'visserie' },
  { ref: 'F', fr: 'Écrou rond moleté M12, Ø18 × 10, face conique', en: 'Round knurled nut M12, Ø18 × 10, chamfered face', make: 0, proc: ['Serre la coupelle.', 'Clamps the cover dome.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 1, qt: N, sheet: 'visserie' },
  { ref: 'G', fr: 'Écrou hexagonal mince M12, clé de 18, ép. 3', en: 'Thin hex nut M12, 18 A/F, 3 thick', make: 0, proc: ['Un dessus, un dessous du fond du tambour.', 'One above, one below the drum bottom.'], mat: 'laiton', matEn: 'brass', blank: '', blankEn: '', qs: 2, qt: 2 * N, sheet: 'visserie' },
  { ref: 'H', fr: 'Douille E27 métal, Ø45 × 102, entrée M10', en: 'E27 metal lamp holder, Ø45 × 102, M10 entry', make: 0, proc: ['Vissée sur le bout M10 de la tige.', 'Screwed onto the M10 end of the stem.'], mat: 'métal', matEn: 'metal', blank: '', blankEn: '', qs: 1, qt: N, sheet: 'douille' },
@@ -34,13 +33,13 @@ const parts = [
  { ref: 'L', fr: 'Filin acier Ø1,5, boucle sertie et crochet', en: 'Steel wire rope Ø1.5, crimped loop and hook', make: 0, proc: ['Longueur standard 1000 mm.', 'Standard length 1000 mm.'], mat: 'acier', matEn: 'steel', blank: '', blankEn: '', qs: 1, qt: N, sheet: 'rosace' },
 ];
 const sheetPage = {}; let pg = 4;
-const order = ['ensemble-350', 'ensemble-350-petite', 'ensemble-400', 'ensemble-450', 'tambour-155-R170', 'tambour-155-R205', 'tambour-110-R170', 'coupelle-R171', 'coupelle-R206', 'tige', 'visserie', 'douille', 'anneau', 'rosace'];
+const order = ['ensemble-350', 'ensemble-350-petite', 'ensemble-400', 'ensemble-450', 'tambour-155-R195', 'tambour-110-R170', 'coupelle-R171', 'coupelle-R206', 'tige', 'visserie', 'douille', 'anneau', 'rosace'];
 for (const k of order) sheetPage[k] = pg++;
 const sheetTitle = {
  'ensemble-350': ['Ensemble : globe Ø350, tambour A1, coupelle B1', 'Assembly: Ø350 globe, drum A1, dome B1'],
- 'ensemble-350-petite': ['Ensemble : globe Ø350 petite ouverture, tambour A3, coupelle B1', 'Assembly: Ø350 globe small opening, drum A3, dome B1'],
- 'ensemble-400': ['Ensemble : globe Ø400, tambour A2, coupelle B2', 'Assembly: Ø400 globe, drum A2, dome B2'],
- 'ensemble-450': ['Ensemble : globe Ø450, tambour A2, coupelle B2', 'Assembly: Ø450 globe, drum A2, dome B2'],
+ 'ensemble-350-petite': ['Ensemble : globe Ø350 petite ouverture, tambour A2, coupelle B1', 'Assembly: Ø350 globe small opening, drum A2, dome B1'],
+ 'ensemble-400': ['Ensemble : globe Ø400, tambour A1, coupelle B2', 'Assembly: Ø400 globe, drum A1, dome B2'],
+ 'ensemble-450': ['Ensemble : globe Ø450, tambour A1, coupelle B2', 'Assembly: Ø450 globe, drum A1, dome B2'],
 };
 for (const p of parts) if (!sheetTitle[p.sheet]) sheetTitle[p.sheet] = [p.ref + ' — ' + p.fr, p.en];
 sheetTitle.visserie = ['D, E1, E2, F, G — Visserie', 'Fasteners']; sheetTitle.rosace = ['K, L — Rosace, tube, bague et filin', 'Canopy, tube, collar and wire rope'];
@@ -79,7 +78,7 @@ tr.sep td{background:#f2ece0;font-weight:700;font-size:9pt}
 <div class="band"><h1>Montage laiton pour suspensions à globe de verre<br><i style="color:#fff3d6">Brass fitting for glass globe pendant lamps</i></h1>
 <p>Demande de prix · Request for quotation — ${today}</p></div>
 <div class="cover"><div>
-<div class="kpi"><div><b>${N}</b>ensembles complets<br><span class="en">complete sets</span></div><div><b>6</b>pièces sur mesure<br><span class="en">custom parts</span></div><div><b>9</b>pièces standard<br><span class="en">standard parts</span></div></div>
+<div class="kpi"><div><b>${N}</b>ensembles complets<br><span class="en">complete sets</span></div><div><b>${parts.filter(p => p.make).length}</b>pièces sur mesure<br><span class="en">custom parts</span></div><div><b>${parts.filter(p => !p.make).length}</b>pièces standard<br><span class="en">standard parts</span></div></div>
 <h3>Le produit · <span class="en">The product</span></h3>
 <p>Un tambour en laiton entre dans l’ouverture d’un globe en verre soufflé. Sa lèvre bombée s’appuie sur le verre, et 4 vis moletées horizontales, serrées à la main de l’intérieur, viennent sous le bord du verre. Une coupelle bombée recouvre l’ensemble. Une tige creuse porte la douille, le tambour, la coupelle et l’anneau de suspension. Le luminaire est suspendu par un filin et une rosace.</p>
 <p class="en">A brass drum fits into the opening of a hand-blown glass globe. Its domed lip rests on the glass, and 4 horizontal knurled screws, hand-tightened from inside, bear under the glass rim. A domed cover sits over it. A hollow stem carries the lamp holder, the drum, the cover and the hanging loop. The lamp hangs from a wire rope through a canopy.</p>
@@ -98,7 +97,7 @@ tr.sep td{background:#f2ece0;font-weight:700;font-size:9pt}
 <div><h3>Français</h3><ol>
 <li><b>Matière :</b> laiton CuZn37 pour les pièces en tôle, laiton de décolletage pour la tige.</li>
 <li><b>Épaisseurs :</b> tambours en tôle de 0,8 mm, coupelles en tôle de 1,0 mm.</li>
-<li><b>Tambours (A1, A2, A3) :</b> le tambour et sa lèvre bombée forment une seule pièce, emboutie puis repoussée, sans soudure. 4 inserts M4 sertis dans la paroi, côté intérieur, à 90°. Fond percé de 12 trous d’aération et d’un trou central pour la tige.</li>
+<li><b>Tambours (A1, A2) :</b> le tambour et sa lèvre bombée forment une seule pièce, emboutie puis repoussée, sans soudure. 4 inserts M4 sertis dans la paroi, côté intérieur, à 90°. Fond percé de 12 trous d’aération et d’un trou central pour la tige.</li>
 <li><b>Coupelles (B1, B2) :</b> repoussées, bord droit, dessus brossé. Trou central Ø14 et 6 trous Ø10 sur un cercle Ø80.</li>
 <li><b>Filetages :</b> tous en métrique ISO à pas standard : M4 × 0,7, M10 × 1,5, M12 × 1,75.</li>
 <li><b>Finition :</b> laiton brossé pour toutes les pièces visibles. Vernis incolore en option : merci de le chiffrer à part.</li>
@@ -109,7 +108,7 @@ tr.sep td{background:#f2ece0;font-weight:700;font-size:9pt}
 <div><h3 class="en">English</h3><ol class="en">
 <li><b>Material:</b> CuZn37 brass for sheet parts, free-cutting brass for the stem.</li>
 <li><b>Thickness:</b> drums in 0.8 mm sheet, cover domes in 1.0 mm sheet.</li>
-<li><b>Drums (A1, A2, A3):</b> drum and domed lip are one single part, deep-drawn then spun, no welding. 4 M4 inserts crimped into the wall, on the inside, at 90°. Bottom drilled with 12 vent holes and a centre hole for the stem.</li>
+<li><b>Drums (A1, A2):</b> drum and domed lip are one single part, deep-drawn then spun, no welding. 4 M4 inserts crimped into the wall, on the inside, at 90°. Bottom drilled with 12 vent holes and a centre hole for the stem.</li>
 <li><b>Cover domes (B1, B2):</b> spun, plain rim, brushed top. Centre hole Ø14 and 6 holes Ø10 on a Ø80 pitch circle.</li>
 <li><b>Threads:</b> all ISO metric coarse: M4 × 0.7, M10 × 1.5, M12 × 1.75.</li>
 <li><b>Finish:</b> brushed brass on all visible parts. Clear lacquer as an option: please quote separately.</li>

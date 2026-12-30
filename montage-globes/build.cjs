@@ -29,7 +29,7 @@ function rodTris(p, n) { const t = [], c = Math.cos(p.ang), s = Math.sin(p.ang),
     t.push([P(p.r0, a0), P(p.r1, a0), P(p.r1, a1)], [P(p.r0, a0), P(p.r1, a1), P(p.r0, a1)]); } return t; }
 fs.rmSync(path.join(here, 'stl'), { recursive: true, force: true });
 fs.mkdirSync(path.join(here, 'stl'), { recursive: true });
-for (const [dD, R, A] of [[155, 170, 170], [155, 205, 176], [110, 170, 120]]) { const a = G.assembly(2 * R, R, A, 4, dD); let tris = [];
+for (const [dD, R, A] of [[155, 195, 176], [110, 170, 120]]) { const a = G.assembly(2 * R, G.cupFor(2 * R), A, 4, dD); let tris = [];
   for (const p of a.parts) { if (p.id !== 'tambour') continue;
     if (p.kind === 'lathe') tris = tris.concat(latheTris(p.pts, 180));
     else if (p.kind === 'rod') tris = tris.concat(rodTris(p, 24)); }
