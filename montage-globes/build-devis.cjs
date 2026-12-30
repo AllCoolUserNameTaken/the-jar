@@ -86,7 +86,7 @@ tr.sep td{background:#f2ece0;font-weight:700;font-size:9pt}
 <h3>Ce que nous demandons · <span class="en">What we ask</span></h3>
 <ul><li>Prix unitaire par référence, pour les quantités de la liste. <span class="en">Unit price per item, for the listed quantities.</span></li>
 <li>Coût d’outillage éventuel (formes de repoussage). <span class="en">Any tooling cost (spinning chucks).</span></li>
-<li>Un échantillon de chaque pièce sur mesure avant la série, avec photos. <span class="en">One sample of each custom part before production, with photos.</span></li>
+<li>Pas d’échantillon. Photos des premières pièces de chaque référence, avec les cotes principales mesurées, avant de lancer la série. <span class="en">No samples. Photos of the first-off parts of each reference, with the main dimensions measured, before running the full batch.</span></li>
 <li>Délai et frais d’expédition. <span class="en">Lead time and shipping cost.</span></li></ul>
 </div><div>${S['ensemble-400']}</div></div>
 <div class="foot"><span>Montage laiton · Brass fitting — RFQ</span><span>1</span></div>
