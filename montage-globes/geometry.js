@@ -23,14 +23,14 @@
     jupe: { D: { v: 200, s: 'C' }, Dsmall: { v: 150, s: 'C' }, t: { v: 0.8, s: 'M' }, R: { v: 195, s: 'C' }, Rsmall: { v: 170, s: 'C' } },  // un seul bombage par tambour
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     // Original mesuré : Ø157 × 22, tôle 0,8, lèvre Ø200 (20 de large, 5 de retombée), 24 trous Ø6 sur Ø115, trou central Ø12.
-    disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
+    disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 27, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
               vent: { n: 12, nSmall: 12, rk: 0.73, d: 8, s: 'P' },
               insert: { d: 8, L: 5, s: 'M' }, nScrews: { v: 4, s: 'M' } },
     // Vis de serrage : vis moletées horizontales, tête à l'intérieur du tambour, à 90°.
     // Axe des vis sous le haut du tambour : plus bas = le bout des vis passe plus loin sous le bord du verre.
     // Original mesuré : M4 × 28, tête moletée Ø6 × 8, bout conique.
     vis: { d: { v: 4, s: 'M' }, L: { v: 55, s: 'C' }, Lsmall: { v: 35, s: 'P' }, head: { v: 6, s: 'M' }, headH: { v: 8, s: 'M' },
-           z: { v: -16, s: 'C' }, zSmall: { v: -14, s: 'P' } },
+           z: { v: -18, s: 'C' }, zSmall: { v: -14, s: 'P' } },
     // Dôme (coupelle) : bombé brossé, trou central + 6 trous d'aération, posé sur la lèvre, serré par l'écrou moleté
     // Original mesuré : Ø222, flèche 34 (rayon ≈ 198), 1 mm, bord droit, trou central Ø14, 6 trous Ø10 sur Ø80.
     dome: { D: { v: 240, s: 'P' }, t: { v: 1.0, s: 'M' }, hole: { v: 14, s: 'M' }, vent: { n: 6, r: 40, d: 10, s: 'M' } },
@@ -43,7 +43,7 @@
     // puis Ø9 sur 85 jusqu'à la noix, filetée M9 sur les 10 derniers mm. Alésage Ø7 pour le câble.
     // Choix de Max le 31/12 : corps M12 × 1,75 ISO, bouts M10 × 1 (pas luminaire) pour la douille, la bague de terre et la noix.
     // Proposition v6 : M12 sur 70 (au lieu de 60) pour que l'écrou moleté reste sur le filetage avec le tambour Ø155 à lèvre, 160 de long au total.
-    tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 73, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
+    tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 75, s: 'C' }, L: { v: 162, s: 'C' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
     anneau: { D: { v: 80, s: 'M' }, w: { v: 8, s: 'M' }, olive: { v: 20, s: 'M' }, oliveH: { v: 15, s: 'M' }, crans: { v: 5, s: 'M' } },
     filin: { show: { v: 120, s: 'Q' }, d: { v: 1.5, s: 'M' }, L: { v: 1000, s: 'M' } },  // longueur réelle au choix du client
     // Rosace mesurée : Ø120 × 100 de haut, ouverture non mesurée ; tube Ø13 × 145 ; collier Ø17 × 7, vis pointeau M3.

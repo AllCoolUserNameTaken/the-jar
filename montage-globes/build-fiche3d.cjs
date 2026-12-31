@@ -29,7 +29,7 @@ ul{margin:0;padding-left:5mm}li{margin:.8mm 0}.g{display:grid;grid-template-colu
 <li><b>Pas de trous</b> (vis, aération) : volontairement absents, ils ne servent pas à l'essai.</li>
 <li><b>Contrôle après impression :</b> mesurer au pied à coulisse le Ø extérieur de la paroi de chaque tambour et le Ø de chaque coupelle.</li></ul>
 <div class="w"><b>Taille de plateau :</b> les coupelles B1 et B2 font Ø240 mm. Il faut un plateau d'au moins 245 × 245 mm. Sinon, merci de nous le dire avant d'imprimer, plutôt que de réduire l'échelle ou de couper la pièce.</div>
-<div class="w"><b>Matière estimée :</b> environ 350 cm³ au total, soit environ 430 g de PLA à 100 % de remplissage.</div>
+<div class="w"><b>Matière estimée :</b> environ 355 cm³ au total, soit environ 440 g de PLA à 100 % de remplissage.</div>
 <h2>Vues en coupe</h2><div class="g">${cards}</div>
 <div class="f">Fichiers STL binaires, unités mm, maillages fermés (vérifiés étanches). Contact : ______________________</div></html>`;
 fs.writeFileSync(path.join(dir, 'fiche.html'), html);
