@@ -18,9 +18,9 @@
     opening: { v: 170, min: 113, max: 185, s: 'C' },  // ouverture du globe
     // Lèvre : retour bombé embouti/repoussé d'une pièce avec le tambour, posé sur le dessus du globe.
     // La lèvre empêche seulement le tambour de tomber dans le globe (la coupelle repose sur le verre, précision de Max).
-    // Original : 20 à 22 mm de large. Ø205 sur le tambour Ø155 (25 de large, ≥ 10 mm sur le verre à l'ouverture 185),
-    // Ø170 sur le tambour Ø110 (validé par Max, ≥ 22 mm sur le verre à l'ouverture 125).
-    jupe: { D: { v: 205, s: 'P' }, Dsmall: { v: 170, s: 'C' }, t: { v: 0.8, s: 'M' }, R: { v: 195, s: 'C' }, Rsmall: { v: 170, s: 'C' } },  // un seul bombage par tambour
+    // Original : 20 à 22 mm de large. Ø200 sur le tambour Ø155 (22,5 de large, 7,5 mm sur le verre à l'ouverture 185), choix de Max le 31/12,
+    // Ø150 sur le tambour Ø110 (20 de large, ≥ 12,5 mm sur le verre à l'ouverture 125), choix de Max le 31/12.
+    jupe: { D: { v: 200, s: 'C' }, Dsmall: { v: 150, s: 'C' }, t: { v: 0.8, s: 'M' }, R: { v: 195, s: 'C' }, Rsmall: { v: 170, s: 'C' } },  // un seul bombage par tambour
     // Tambour : cylindre ouvert en haut, fond percé, plongé dans l'ouverture du globe
     // Original mesuré : Ø157 × 22, tôle 0,8, lèvre Ø200 (20 de large, 5 de retombée), 24 trous Ø6 sur Ø115, trou central Ø12.
     disque: { D: { v: 155, s: 'P' }, Dsmall: { v: 110, s: 'C' }, H: { v: 25, s: 'C' }, t: { v: 0.8, s: 'M' }, hole: { v: 12.5, s: 'P' },
@@ -30,7 +30,7 @@
     // Axe des vis sous le haut du tambour : plus bas = le bout des vis passe plus loin sous le bord du verre.
     // Original mesuré : M4 × 28, tête moletée Ø6 × 8, bout conique.
     vis: { d: { v: 4, s: 'M' }, L: { v: 55, s: 'C' }, Lsmall: { v: 35, s: 'P' }, head: { v: 6, s: 'M' }, headH: { v: 8, s: 'M' },
-           z: { v: -18, s: 'P' }, zSmall: { v: -14, s: 'P' } },
+           z: { v: -16, s: 'C' }, zSmall: { v: -14, s: 'P' } },
     // Dôme (coupelle) : bombé brossé, trou central + 6 trous d'aération, posé sur la lèvre, serré par l'écrou moleté
     // Original mesuré : Ø222, flèche 34 (rayon ≈ 198), 1 mm, bord droit, trou central Ø14, 6 trous Ø10 sur Ø80.
     dome: { D: { v: 240, s: 'P' }, t: { v: 1.0, s: 'M' }, hole: { v: 14, s: 'M' }, vent: { n: 6, r: 40, d: 10, s: 'M' } },
@@ -41,7 +41,7 @@
     douille: { D: { v: 45, s: 'M' }, L: { v: 102, s: 'M' } },        // douille E27 métal, taraudée M12
     // Tige creuse sur mesure, mesurée : 150 de long, M12 sur 60 (douille, tambour, coupelle, écrou moleté),
     // puis Ø9 sur 85 jusqu'à la noix, filetée M9 sur les 10 derniers mm. Alésage Ø7 pour le câble.
-    // v6.2, choix de Max : tout en ISO pas standard. Bout bas M10 × 1,5 (douille), corps M12 × 1,75, partie haute Ø10 filetée M10 × 1,5 (noix).
+    // Choix de Max le 31/12 : corps M12 × 1,75 ISO, bouts M10 × 1 (pas luminaire) pour la douille, la bague de terre et la noix.
     // Proposition v6 : M12 sur 70 (au lieu de 60) pour que l'écrou moleté reste sur le filetage avec le tambour Ø155 à lèvre, 160 de long au total.
     tige: { d: { v: 12, s: 'M' }, dThin: { v: 10, s: 'C' }, dEnd: { v: 10, s: 'C' }, Lthick: { v: 73, s: 'P' }, L: { v: 160, s: 'P' }, top: { v: 10, s: 'M' }, bore: { v: 7, s: 'M' } },
     anneau: { D: { v: 80, s: 'M' }, w: { v: 8, s: 'M' }, olive: { v: 20, s: 'M' }, oliveH: { v: 15, s: 'M' }, crans: { v: 5, s: 'M' } },

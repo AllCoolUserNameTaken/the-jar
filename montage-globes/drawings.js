@@ -238,7 +238,7 @@
         { name: 'Vue de dessus', nameEn: 'Top view', shapes: top, dims: [] }
       ],
       info: [['Matière / material', 'laiton / brass'], ['Achat / sourcing', 'commerce, ou métallier pour la même finition'],
-        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous, 1 rondelle'], ['Filetages / threads', 'ISO pas standard : M4 × 0,7, M10 × 1,5, M12 × 1,75 [C]']]
+        ['Qté / qty', '4 vis, 1 écrou moleté, 2 écrous'], ['Filetages / threads', 'M4 × 0,7 et M12 × 1,75 ISO ; M10 × 1 (pas luminaire) aux bouts de la tige [C]']]
     });
   }
 
@@ -253,10 +253,10 @@
   function douilleSheet() {
     const dl = P.douille, r = dl.D.v / 2, L = dl.L.v;
     const pts = [[5, L], [r - 1, L], [r, L - 2], [r, 0], [r - 1, 0], [r - 1, L - 3], [5, L - 3]];
-    return simpleSheet('douille', 'Douille E27 métal, entrée M10 — EXISTANTE (achat)', 'E27 metal lamp holder, M10 entry — OFF-THE-SHELF', pts,
-      [dim([-r, 0], [r, 0], -8, lab('Ø' + dl.D.v, 'M')), dim([r, 0], [r, L], -10, lab('L ' + L, 'M')), note(-r, L + 8, lab('Vissée directement sur le bout M10 de la tige, sans raccord', 'C'), { size: 0.75 })],
+    return simpleSheet('douille', 'Douille E27 métal, entrée M10 × 1 — EXISTANTE (achat)', 'E27 metal lamp holder, M10 × 1 entry — OFF-THE-SHELF', pts,
+      [dim([-r, 0], [r, 0], -8, lab('Ø' + dl.D.v, 'M')), dim([r, 0], [r, L], -10, lab('L ' + L, 'M')), note(-r, L + 16, lab('Vissée directement sur le bout M10 × 1 de la tige, sans raccord', 'C'), { size: 0.75 }), note(-r, L + 8, lab('Bague de terre M10 × 1 entre l’écrou et la douille, ou douille avec borne de terre / earth ring or earthed lamp holder', 'C'), { size: 0.75 })],
       [circ(0, 0, r, 'steel'), circ(0, 0, 5, 'outline')],
-      [['Matière / material', 'acier zingué, isolant carton (original)'], ['Achat / sourcing', 'commerce'], ['Qté par montage / qty', '1'], ['Norme', 'E27, entrée M10 [C]']], 'steel');
+      [['Matière / material', 'acier zingué, isolant carton (original)'], ['Achat / sourcing', 'commerce'], ['Qté par montage / qty', '1'], ['Norme', 'E27, entrée M10 × 1 [C]']], 'steel');
   }
   function tigeSheet() {
     const a = G.assembly(350, 170, 170), tg = P.tige, rT = tg.d.v / 2, rt = tg.dThin.v / 2;
@@ -267,13 +267,13 @@
     for (let z = L - Lthr + 1; z < L - 0.5; z += 1.2) sh.push(line([-rt, z], [rt, z + 0.6], 'thin'));
     return sheet({ id: 'tige', title: 'Tige creuse', titleEn: 'Custom hollow stem', views: [
       { name: 'Vue de face', nameEn: 'Front view', shapes: lv.front.concat(sh), dims: [
-        dim([rT, nE], [rT, Lb], -8, lab('M12 · ' + f1(Lb - nE), 'P')), dim([rE, 0], [rE, nE], -16, lab('M10 · ' + nE, 'C')), dim([rt, Lb], [rt, L], -10, lab('Ø' + tg.dThin.v + ' · ' + f1(L - Lb), 'C')),
-        dim([-rT, 0], [-rT, L], 10, lab('L ' + f1(L), 'P')), note(-rT - 26, L - 4, lab('M10 sur ' + tg.top.v, 'C'), { size: 0.7 })] },
+        dim([rT, nE], [rT, Lb], -8, lab('M12 · ' + f1(Lb - nE), 'P')), dim([rE, 0], [rE, nE], -16, lab('M10×1 · ' + nE, 'C')), dim([rt, Lb], [rt, L], -10, lab('Ø' + tg.dThin.v + ' · ' + f1(L - Lb), 'C')),
+        dim([-rT, 0], [-rT, L], 10, lab('L ' + f1(L), 'P')), note(-rT - 30, L - 4, lab('M10×1 sur ' + tg.top.v, 'C'), { size: 0.7 })] },
       { name: 'Coupe A-A', nameEn: 'Section A-A', shapes: lv.side, dims: [] },
       { name: 'Dessus', nameEn: 'Top', shapes: [circ(0, 0, rT, 'brass2'), circ(0, 0, rt, 'outline'), circ(0, 0, rb, 'outline')], dims: [] }],
-      info: [['Bas / bottom', 'M10 sur ' + nE + ' pour la douille, puis M12 : 2 écrous, coupelle, écrou moleté [C]'], ['Haut / top', 'Ø10, M10 sur ' + tg.top.v + ' pour la noix [C]'],
-        ['Longueur', f1(L) + ' (original 150) · ISO pas standard [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
-        ['Fabrication', 'métallier, même finition [C]'], ['Pourquoi 70 / why', 'l’écrou moleté reste sur le filetage avec le tambour Ø155 [=]']] });
+      info: [['Bas / bottom', 'M10 × 1 sur ' + nE + ' pour la bague de terre et la douille, puis M12 × 1,75 : 2 écrous, coupelle, écrou moleté [C]'], ['Haut / top', 'Ø10, M10 × 1 sur ' + tg.top.v + ' pour la noix [C]'],
+        ['Longueur', f1(L) + ' (original 150) [P]'], ['Creuse / hollow', 'alésage Ø' + tg.bore.v + ' pour le câble [M]'],
+        ['Fabrication', 'métallier, même finition [C]'], ['Pourquoi M12 sur ' + f1(Lb - nE) + ' / why', 'l’écrou moleté reste sur le filetage avec le tambour Ø155 [=]']] });
   }
   function anneauSheet() {
     const an = P.anneau, Rm = (an.D.v - an.w.v) / 2, r = an.w.v / 2, n = 48, ol = an.olive.v, oh = an.oliveH.v, zc = oh + Rm - 1;

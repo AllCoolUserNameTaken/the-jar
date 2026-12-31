@@ -22,14 +22,14 @@ ul{margin:0;padding-left:5mm}li{margin:.8mm 0}.g{display:grid;grid-template-colu
 <table><tr><th>Réf.</th><th>Pièce</th><th>Fichier STL</th><th>Encombrement (mm)</th><th>Qté</th></tr>${rows}</table>
 <h2>Consignes d'impression</h2><ul>
 <li><b>Échelle 1:1, sans aucun redimensionnement.</b> Ce sont des maquettes pour vérifier l'emboîtement sur des globes en verre : les diamètres extérieurs doivent être exacts.</li>
-<li><b>Cotes à respecter</b> (tolérance visée ± 0,3 mm) : paroi extérieure des tambours Ø155 (A1) et Ø110 (A2), bord des lèvres Ø205 (A1) et Ø170 (A2), bord des coupelles Ø240 (B1, B2).</li>
+<li><b>Cotes à respecter</b> (tolérance visée ± 0,3 mm) : paroi extérieure des tambours Ø155 (A1) et Ø110 (A2), bord des lèvres Ø200 (A1) et Ø150 (A2), bord des coupelles Ø240 (B1, B2).</li>
 <li><b>Matière :</b> PLA ou PETG, couleur indifférente. Toutes les parois font 2 mm : à imprimer pleines.</li>
 <li><b>Hauteur de couche :</b> 0,2 mm suffit. L'aspect n'a pas d'importance.</li>
 <li><b>Orientation et supports :</b> au choix de l'imprimeur. Les lèvres et les dômes sont en surplomb, des supports seront sans doute nécessaires.</li>
 <li><b>Pas de trous</b> (vis, aération) : volontairement absents, ils ne servent pas à l'essai.</li>
 <li><b>Contrôle après impression :</b> mesurer au pied à coulisse le Ø extérieur de la paroi de chaque tambour et le Ø de chaque coupelle.</li></ul>
 <div class="w"><b>Taille de plateau :</b> les coupelles B1 et B2 font Ø240 mm. Il faut un plateau d'au moins 245 × 245 mm. Sinon, merci de nous le dire avant d'imprimer, plutôt que de réduire l'échelle ou de couper la pièce.</div>
-<div class="w"><b>Matière estimée :</b> environ 365 cm³ au total, soit environ 450 g de PLA à 100 % de remplissage.</div>
+<div class="w"><b>Matière estimée :</b> environ 350 cm³ au total, soit environ 430 g de PLA à 100 % de remplissage.</div>
 <h2>Vues en coupe</h2><div class="g">${cards}</div>
 <div class="f">Fichiers STL binaires, unités mm, maillages fermés (vérifiés étanches). Contact : ______________________</div></html>`;
 fs.writeFileSync(path.join(dir, 'fiche.html'), html);
