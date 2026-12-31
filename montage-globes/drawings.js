@@ -360,8 +360,8 @@
     for (let k = 0; k < dv.n; k++) { const a = k * 2 * Math.PI / dv.n; top.push(circ(dv.r * Math.cos(a), dv.r * Math.sin(a), dv.d / 2, 'outline')); }
     const nS2 = nS || P.disque.nScrews.v; for (let k = 0; k < nS2; k++) { const a = k * 2 * Math.PI / nS2, r0 = asm.tip - asm.VL - P.vis.headH.v; top.push(line([r0 * Math.cos(a), r0 * Math.sin(a)], [asm.tip * Math.cos(a), asm.tip * Math.sin(a)], 'hidden')); }
     return sheet({
-      id: 'ensemble-' + label, title: 'Ensemble — globe Ø' + Dg + ', ouverture Ø' + A + ', tambour Ø' + asm.dD + ', lèvre R' + f1(Rc) + ' — ' + tag,
-      titleEn: 'Assembly — Ø' + Dg + ' globe, Ø' + A + ' opening, drum Ø' + asm.dD + ' with lip R' + f1(Rc) + ' — glass shown transparent',
+      id: 'ensemble-' + label, title: 'Ensemble — globe Ø' + Dg + ', ouverture Ø' + A + ', tambour Ø' + asm.dD + ', lèvre R' + f1(ft.Rc) + ', coupelle R' + f1(Rc + P.jupe.t.v) + ' — ' + tag,
+      titleEn: 'Assembly — Ø' + Dg + ' globe, Ø' + A + ' opening, drum Ø' + asm.dD + ' with lip R' + f1(ft.Rc) + ', dome R' + f1(Rc + P.jupe.t.v) + ' — glass shown transparent',
       views: [
         { name: 'Vue de face (verre transparent)', nameEn: 'Front view (glass transparent)', shapes: fv.shapes, dims },
         { name: 'Vue de côté — coupe A-A', nameEn: 'Side view — section A-A', shapes: sv.shapes, dims: [] },
