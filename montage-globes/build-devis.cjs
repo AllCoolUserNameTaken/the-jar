@@ -139,4 +139,14 @@ ${order.map(k => `<section class="pg sheet"><div class="hd"><div><b>${esc(sheetT
 </body></html>`;
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'montage-globes-RFQ.html'), html);
+// Plans des pièces à fabriquer seules (pour le métallier)
+{ const mk = parts.filter(p => p.make), keys = [...new Set(mk.map(p => p.sheet))], n = keys.length + 1;
+  const head = html.slice(0, html.indexOf('</head>') + 7).replace(/<title>[^<]*<\/title>/, '<title>Plans des pièces à fabriquer / Drawings of custom parts</title>');
+  const idx = `<section class="pg"><div class="band"><h1>Plans des pièces à fabriquer</h1><h1 class="en">Drawings of the custom parts</h1><p>Montage laiton pour suspensions à globe de verre · Brass fitting for glass globe pendant lamps — ${N} ensembles / sets</p></div>
+<table><tr><th>Réf.</th><th>Pièce · <i>Part</i></th><th>Matière · <i>Material</i></th><th>Débit · <i>Blank</i></th><th>Qté · <i>Qty</i></th><th>Plan · <i>Sheet</i></th></tr>
+${mk.map(p => `<tr><td class="ref">${p.ref}</td><td><b>${esc(p.fr)}</b><br><i>${esc(p.en)}</i></td><td>${esc(p.mat)}<br><i>${esc(p.matEn)}</i></td><td>${esc(p.blank)}<br><i>${esc(p.blankEn)}</i></td><td class="n"><b>${p.qt}</b></td><td class="n">${keys.indexOf(p.sheet) + 2}</td></tr>`).join('')}</table>
+<p style="margin-top:5mm">Cotes en mm, projection européenne (1er dièdre). Finition laiton brossé. <i>Dimensions in mm, first-angle projection. Brushed brass finish.</i></p>
+<div class="foot"><span>Montage laiton · Plans des pièces à fabriquer</span><span>1 / ${n}</span></div></section>`;
+  const sh = keys.map((k, i) => `<section class="pg sheet"><div class="hd"><div><b>${esc(sheetTitle[k][0])}</b><br><span>${esc(sheetTitle[k][1])}</span></div><span>Plan ${i + 2} / ${n}</span></div><div class="bd">${S[k]}</div><div class="foot"><span>Montage laiton · Plans des pièces à fabriquer</span><span>${i + 2} / ${n}</span></div></section>`).join('\n');
+  fs.writeFileSync(path.join(out, 'plans-pieces.html'), head + '<body>' + idx + sh + '</body></html>'); }
 console.log('parts', parts.map(p => p.ref + ':' + p.qt + (p.blank ? ' ' + p.blank : '')).join(' | '));
